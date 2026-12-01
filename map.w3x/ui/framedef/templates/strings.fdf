@@ -31,3 +31,14 @@ Frame "TEXT" "FTextLarge" {
 	FontShadowColor 0.0 0.0 0.0 0.9,
 	FontShadowOffset 0.001 -0.001,
 }
+
+Frame "TEXT" "FTextExtraLarge" {
+	UseActiveContext,
+	DecorateFileNames,
+	LayerStyle "IGNORETRACKEVENTS",
+	FontFlags "FIXEDSIZE",
+	FrameFont "MasterFont", 0.01777, "",
+	FontColor 1.0 1.0 1.0 1.0,
+	FontShadowColor 0.0 0.0 0.0 0.9,
+	FontShadowOffset 0.001 -0.001,
+}

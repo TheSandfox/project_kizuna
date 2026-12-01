@@ -13,7 +13,6 @@ ui\framedef\templates\menubuttontemplates.fdf
 ui\framedef\templates\strings.fdf
 ui\framedef\pivot.fdf
 ui\framedef\portrait.fdf
-ui\framedef\unitinfo.fdf
 ui\framedef\minimap.fdf
 ui\framedef\statindicator.fdf
 ui\framedef\slotchanger.fdf
@@ -21,3 +20,5 @@ ui\framedef\menubutton.fdf
 ui\framedef\abilitycontainer.fdf
 ui\framedef\powerupui.fdf
 ui\framedef\warpui.fdf
+ui\framedef\toastpopup.fdf
+ui\framedef\trashcan.fdf

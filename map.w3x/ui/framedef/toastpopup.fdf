@@ -1,0 +1,67 @@
+IncludeFile "UI\FrameDef\templates\strings.fdf",
+IncludeFile "UI\FrameDef\templates\bordertemplates.fdf",
+IncludeFile "UI\FrameDef\templates\menubuttontemplates.fdf",
+
+// 컨테이너
+Frame "FRAME" "CToastPopup" {
+  LayerStyle "IGNORETRACKEVENTS",
+  Width 0.8,
+  Height 0.13333,
+  // 중앙
+  Frame "BACKDROP" "CToastPopupBackdrop" {
+    Width 0.8,
+    Height 0.13333,
+    SetPoint CENTER, "CToastPopup", CENTER, 0.0, 0.0,
+    BackdropBackground "textures\shadow.blp",
+  }
+  // // 그라디언트 좌측
+  // Frame "BACKDROP" "CToastPopupGradientLeft" {
+  //   SetPoint TOPLEFT, "CToastPopup", TOPLEFT, 0.0, 0.0,
+  //   SetPoint BOTTOMRIGHT, "CToastPopupBackdrop", BOTTOMLEFT, 0.0, 0.0,
+  //   BackdropBackground "replaceabletextures\teamcolor\teamcolor00.blp",
+  // }
+  // // 그라디언트 우측
+  // Frame "BACKDROP" "CToastPopupGradientRight" {
+  //   SetPoint TOPLEFT, "CToastPopupBackdrop", TOPRIGHT, 0.0, 0.0,
+  //   SetPoint BOTTOMRIGHT, "CToastPopup", BOTTOMRIGHT, 0.0, 0.0,
+  //   BackdropBackground "replaceabletextures\teamcolor\teamcolor00.blp",
+  // }
+  Frame "FRAME" "CToastPopupMiddle" {
+    Width 0.5,
+    Height 0.13333,
+    SetPoint CENTER, "CToastPopup", CENTER, 0.0, 0.0,
+    LayerStyle "IGNORETRACKEVENTS",
+    // 썸네일
+    Frame "BACKDROP" "CToastPopupThumbFrame" {
+      SetPoint LEFT, "CToastPopupMiddle", LEFT, 0.0, 0.0,
+      Width 0.05333,
+      Height 0.05333,
+      BackdropBackground "replaceabletextures\teamcolor\teamcolor20.blp",
+
+      Frame "BACKDROP" "CToastPopupThumb" {
+        Width 0.05333,
+        Height 0.05333,
+        SetPoint CENTER, "CToastPopupThumbFrame", CENTER, 0.0, 0.0,
+        BackdropBackground "textures\help\help_00.blp",
+      }
+    }
+    // 타이틀
+    Frame "TEXT" "CToastPopupTitle" INHERITS "FTextExtraLarge" {
+      LayerStyle "IGNORETRACKEVENTS",
+      Height 0.01777,
+      SetPoint LEFT, "CToastPopupThumbFrame", RIGHT, 0.01333, 0.0,
+      SetPoint RIGHT, "CToastPopupMiddle", RIGHT, 0.0, 0.0,
+      FontJustificationV JUSTIFYMIDDLE,
+      FontJustificationH JUSTIFYCENTER,
+      Text "제목",
+    }
+  }
+
+  // 내용
+  // Frame "TEXT" "CToastPopupText" INHERITS "FTextSmall" {
+  //   SetPoint TOPLEFT, "CToastPopupThumbFrame", TOPRIGHT, 0.00888, -0.03555,
+  //   FontJustificationV JUSTIFYTOP,
+  //   FontJustificationH JUSTIFYLEFT,
+  //   Text " - 내용",
+  // }
+}
