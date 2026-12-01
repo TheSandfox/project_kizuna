@@ -1,5 +1,6 @@
 globals
 	constant boolean CONFIG_DEBUG = false
+	constant real CONFIG_TIMER_TICK = 0.025
 	constant real CONFIG_MAX_X = 10240
 	constant real CONFIG_MIN_X = -10240
 	constant real CONFIG_MAX_Y = 10240
@@ -28,9 +29,10 @@ globals
 	constant integer CONFIG_INPUT_LAYER_DEFAULT = 0
 	constant integer CONFIG_INPUT_LAYER_SLOT_CHANGER = 1
 	constant integer CONFIG_INPUT_LAYER_POWERUP_UI = 2
-	constant integer CONFIG_INPUT_LAYER_WARP_UI = 3
-	constant integer CONFIG_INPUT_LAYER_ABILITY_ONLY = 4
-	constant integer CONFIG_INPUT_LAYER_EXTRA_BEHAVIOR = 5
+	constant integer CONFIG_INPUT_LAYER_TRASHCAN = 3
+	constant integer CONFIG_INPUT_LAYER_WARP_UI = 4
+	constant integer CONFIG_INPUT_LAYER_ABILITY_ONLY = 5
+	constant integer CONFIG_INPUT_LAYER_EXTRA_BEHAVIOR = 6
 	constant integer CONFIG_POWERUP_ITEM_MAX = 5
 	constant real CONFIG_POWERUP_STAT_AMOUNT = 5.0
 	constant string CONFIG_ORDER_STRING_FOLLOW = "channel"

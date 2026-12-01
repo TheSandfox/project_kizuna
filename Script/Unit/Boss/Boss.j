@@ -309,6 +309,7 @@ library Boss requires Frame
 		static method create takes integer id, integer level, real x, real y returns thistype
 			local thistype this = allocate(id,x,y)
 			call issueImmediateOrder("stop")
+			set .class = UDG_UNIT_CLASS_NAME[ENUM_UNIT_CLASS_BOSS]
 			/*존*/
 			set .zone = Rect(x-(.ZONE_SIZE/2.),y-(.ZONE_SIZE/2.),x+(.ZONE_SIZE/2.),y+(.ZONE_SIZE/2.))
 			/*타이머*/

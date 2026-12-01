@@ -1,10 +1,12 @@
 library Waygate requires User
 
 	globals
-		private trigger REMOVE_ACTOR = null
-		private integer REMOVE_ACTOR_ID = -1
-		private boolean CLOSE_FROM_FRAME = false
+		// private trigger REMOVE_ACTOR = null
+		// private integer REMOVE_ACTOR_ID = -1
+		// private boolean CLOSE_FROM_FRAME = false
 
+		private real P_CHANNELING_TIME = 1.5 /*워프 정신집중시간*/
+		private integer P_UNIT_ID = 'ns00'
 		private integer P_MINIMAP_SIZE = 512
 		private trigger P_END_FREEZE_CALLBACK = null
 		private player P_END_FREEZE_CALLBACK_PLAYER = null
@@ -39,18 +41,19 @@ struct WarpWarp extends UnitActor
 		endmethod
 
 		static method create takes Unit caster, real x, real y, boolean move returns thistype
-			local thistype this = allocate(caster,0,x,y,0,3.,true)
+			local thistype this = allocate(caster,0,x,y,0,P_CHANNELING_TIME,true)
 			set .move = move
 			set .suspend_rclick = true
 			set .suspend_stop = true
-			set .suspend_ability = true
 			set .ef = Effect.create(EFFECT_PATH1,.caster.x,.caster.y,.0,270.)
 			set .progress_bar = ProgressBar.create("차원문 이동",.caster.owner)
+			call User.addInputLayer(caster.owner,CONFIG_INPUT_LAYER_EXTRA_BEHAVIOR)
 			return this
 		endmethod
 
 		method onDestroy takes nothing returns nothing
 			call .ef.kill()
+			call User.removeInputLayer(caster.owner,CONFIG_INPUT_LAYER_EXTRA_BEHAVIOR)
 		endmethod
 
 	endstruct
@@ -270,7 +273,7 @@ struct WarpWarp extends UnitActor
 		endmethod
 
 		static method create takes real x, real y returns thistype
-			local thistype this = allocate('NS03',x,y,1.25)
+			local thistype this = allocate(P_UNIT_ID,x,y,1.25)
 			// set .level = 10
 			call setAnim("Stand Alternate")
 			return this

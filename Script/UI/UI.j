@@ -25,6 +25,11 @@ library UI requires User, Frame, Waygate
 		framehandle FRAME_UNRIDE_ICON_BACKDROP = null
 		framehandle FRAME_UNGRAB_ICON = null
 		framehandle FRAME_UNGRAB_ICON_BACKDROP = null
+		framehandle FRAME_TOAST_POPUP = null
+		framehandle FRAME_TOAST_POPUP_THUMB = null
+		framehandle FRAME_TOAST_POPUP_TITLE = null
+		framehandle FRAME_TOAST_POPUP_TEXT = null
+		framehandle FRAME_TRASHCAN = null
 		framehandle array FRAME_ABILITY_ICON[10]
 
 		private constant integer MINIMAP_OFFSET_X =	0 	//전체화면 좌측으로부터
@@ -60,6 +65,9 @@ library UI requires User, Frame, Waygate
 		private constant integer P_SLOT_CHANGER_WIDTH = 720//(64*10)+16
 		private constant integer P_SLOT_CHANGER_HEIGHT = 240
 		private constant integer P_SLOT_CHANGER_OFFSET_Y = 240 /*FROM BOTTOM*/
+		private constant integer P_TRASHCAN_WIDTH = 720//(64*10)+16
+		private constant integer P_TRASHCAN_HEIGHT = 240
+		private constant integer P_TRASHCAN_OFFSET_Y = 240 /*FROM BOTTOM*/
 		private constant integer P_MENU_BUTTON_WIDTH = 160
 		private constant integer P_MENU_BUTTON_HEIGHT = 40
 		private constant integer ABILITY_ERROR_OFFSET_Y = 268-96 /*FROM BOTTOM*/
@@ -537,8 +545,20 @@ library UI requires User, Frame, Waygate
 			call BlzFrameSetPointPixel(FRAME_WARP_UI,FRAMEPOINT_TOPLEFT,FRAME_ORIGIN,FRAMEPOINT_CENTER,-P_WARP_UI_SIZE/2,P_WARP_UI_SIZE/2 + P_WARP_UI_OFFSET_Y)
 			call BlzFrameSetPointPixel(FRAME_WARP_UI,FRAMEPOINT_BOTTOMRIGHT,FRAME_ORIGIN,FRAMEPOINT_CENTER,P_WARP_UI_SIZE/2,-P_WARP_UI_SIZE/2 + P_WARP_UI_OFFSET_Y)
 			set FRAME_WARP_UI_MINIMAP = BlzGetFrameByName("CWarpUIMinimap",0)
-			call BlzFrameSetTexture(FRAME_WARP_UI_MINIMAP,"war3mapmap.blp",0,true)
+			call BlzFrameSetTexture(FRAME_WARP_UI_MINIMAP,"war3mapmapmap.blp",0,true)
 			call BlzFrameSetVisible(FRAME_WARP_UI,false)
+			/*토스트팝업*/
+			set FRAME_TOAST_POPUP = BlzCreateFrame("CToastPopup",FRAME_GAME_UI[CONFIG_FRAME_LEVEL_POPUP],0,0)
+			call BlzFrameSetPointPixel(FRAME_TOAST_POPUP,FRAMEPOINT_TOP,FRAME_ORIGIN,FRAMEPOINT_TOP,0,32)
+			set FRAME_TOAST_POPUP_THUMB = BlzGetFrameByName("CToastPopupThumb",0)
+			set FRAME_TOAST_POPUP_TITLE = BlzGetFrameByName("CToastPopupTitle",0)
+			set FRAME_TOAST_POPUP_TEXT = BlzGetFrameByName("CToastPopupText",0)
+			call BlzFrameSetVisible(FRAME_TOAST_POPUP,false)
+			/*쓰레기통*/
+			set FRAME_TRASHCAN = BlzCreateSimpleFrame("CTrashcan",FRAME_GAME_UI[CONFIG_FRAME_LEVEL_WINDOW],0)
+			call BlzFrameSetPointPixel(FRAME_TRASHCAN,FRAMEPOINT_TOPLEFT,FRAME_ORIGIN,FRAMEPOINT_BOTTOM,-P_TRASHCAN_WIDTH/2,P_TRASHCAN_HEIGHT+P_TRASHCAN_OFFSET_Y)
+			call BlzFrameSetPointPixel(FRAME_TRASHCAN,FRAMEPOINT_BOTTOMRIGHT,FRAME_ORIGIN,FRAMEPOINT_BOTTOM,P_TRASHCAN_WIDTH/2,P_TRASHCAN_OFFSET_Y)
+			call BlzFrameSetVisible(FRAME_TRASHCAN,false)
 			/*어빌리티 에러*/
 			set ABILITY_ERROR = BlzCreateFrame("MyText",FRAME_GAME_UI[CONFIG_FRAME_LEVEL_POPUP],0,0)
 			call BlzFrameSetPoint(ABILITY_ERROR,FRAMEPOINT_BOTTOM,FRAME_ORIGIN,FRAMEPOINT_BOTTOM,0.,Math.px2Size(ABILITY_ERROR_OFFSET_Y))
@@ -616,7 +636,6 @@ library UI requires User, Frame, Waygate
 
 endlibrary
 
-//! import "PowerupUI.j"
 //! import "CloseUI.j"
 //! import "SlotChanger.j"
 //! import "Numberpad.j"
@@ -624,3 +643,5 @@ endlibrary
 //! import "Scouter.j"
 //! import "CameraSetup.j"
 //! import "BuffIndicator.j"
+//! import "ToastPopup.j"
+//! import "Trashcan.j"

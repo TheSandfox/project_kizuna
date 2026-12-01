@@ -32,14 +32,19 @@ globals
 	string array UDG_POWERUP_TYPE_ICON
 	string array UDG_POWERUP_ITEM_TYPE_NAME
 	string array UDG_POWERUP_ITEM_TYPE_COLOR
+	string array UDG_POWERUP_ITEM_TYPE_FX
 	string array UDG_BIOME_NAME
+	integer array UDG_BIOME_LANDMARK_ID
+	integer array UDG_BIOME_LANDMARK_EVOLVE_ID
+	integer array UDG_BIOME_GATHERABLE_ID
+	integer array UDG_BIOME_BOSS_ID
 	rect array UDG_RECT_RECT
 endglobals
 
 function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_NAME[ENUM_STAT_MAXHP] = "최대체력"
 	set UDG_STAT_COLOR[ENUM_STAT_MAXHP] = "|cff00ff00"
-	set UDG_STAT_ICON[ENUM_STAT_MAXHP] = "Icons\\tooltips\\stat_hp.blp"
+	set UDG_STAT_ICON[ENUM_STAT_MAXHP] = "Icons/tooltips/stat_hp.blp"
 	set UDG_STAT_DESC[ENUM_STAT_MAXHP] = "체력 최대치가 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_MAXHP] = 20.0
 	set UDG_STAT_CLAMP[ENUM_STAT_MAXHP] = true
@@ -48,7 +53,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_MAXHP] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_MAXMP] = "최대마나"
 	set UDG_STAT_COLOR[ENUM_STAT_MAXMP] = "|cff0099ff"
-	set UDG_STAT_ICON[ENUM_STAT_MAXMP] = "Icons\\tooltips\\stat_mp.blp"
+	set UDG_STAT_ICON[ENUM_STAT_MAXMP] = "Icons/tooltips/stat_mp.blp"
 	set UDG_STAT_DESC[ENUM_STAT_MAXMP] = "마나 최대치가 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_MAXMP] = 10.0
 	set UDG_STAT_CLAMP[ENUM_STAT_MAXMP] = true
@@ -57,7 +62,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_MAXMP] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_ATTACK] = "공격력"
 	set UDG_STAT_COLOR[ENUM_STAT_ATTACK] = "|cffff9900"
-	set UDG_STAT_ICON[ENUM_STAT_ATTACK] = "Icons\\tooltips\\stat_attack.blp"
+	set UDG_STAT_ICON[ENUM_STAT_ATTACK] = "Icons/tooltips/stat_attack.blp"
 	set UDG_STAT_DESC[ENUM_STAT_ATTACK] = "일부 공격의 피해량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_ATTACK] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_ATTACK] = true
@@ -66,7 +71,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_ATTACK] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_DEFENSE] = "방어력"
 	set UDG_STAT_COLOR[ENUM_STAT_DEFENSE] = "|cffffcc99"
-	set UDG_STAT_ICON[ENUM_STAT_DEFENSE] = "Icons\\tooltips\\stat_defense.blp"
+	set UDG_STAT_ICON[ENUM_STAT_DEFENSE] = "Icons/tooltips/stat_defense.blp"
 	set UDG_STAT_DESC[ENUM_STAT_DEFENSE] = "받는 물리피해가 감소합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_DEFENSE] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_DEFENSE] = false
@@ -75,7 +80,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_DEFENSE] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_MAGICPOWER] = "주문력"
 	set UDG_STAT_COLOR[ENUM_STAT_MAGICPOWER] = "|cff9999ff"
-	set UDG_STAT_ICON[ENUM_STAT_MAGICPOWER] = "Icons\\tooltips\\stat_magicpower.blp"
+	set UDG_STAT_ICON[ENUM_STAT_MAGICPOWER] = "Icons/tooltips/stat_magicpower.blp"
 	set UDG_STAT_DESC[ENUM_STAT_MAGICPOWER] = "일부 공격의 피해량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_MAGICPOWER] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_MAGICPOWER] = true
@@ -84,7 +89,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_MAGICPOWER] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_RESISTANCE] = "저항력"
 	set UDG_STAT_COLOR[ENUM_STAT_RESISTANCE] = "|cff00ff99"
-	set UDG_STAT_ICON[ENUM_STAT_RESISTANCE] = "Icons\\tooltips\\stat_resistance.blp"
+	set UDG_STAT_ICON[ENUM_STAT_RESISTANCE] = "Icons/tooltips/stat_resistance.blp"
 	set UDG_STAT_DESC[ENUM_STAT_RESISTANCE] = "받는 마법피해가 감소합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_RESISTANCE] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_RESISTANCE] = false
@@ -93,7 +98,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_RESISTANCE] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_ACCURACY] = "정확도"
 	set UDG_STAT_COLOR[ENUM_STAT_ACCURACY] = "|cffff00ff"
-	set UDG_STAT_ICON[ENUM_STAT_ACCURACY] = "Icons\\tooltips\\stat_accuracy.blp"
+	set UDG_STAT_ICON[ENUM_STAT_ACCURACY] = "Icons/tooltips/stat_accuracy.blp"
 	set UDG_STAT_DESC[ENUM_STAT_ACCURACY] = "적에게 가할 수 있는 최소피해가 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_ACCURACY] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_ACCURACY] = true
@@ -102,7 +107,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_ACCURACY] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_EVASION] = "회피치"
 	set UDG_STAT_COLOR[ENUM_STAT_EVASION] = "|cff99ccff"
-	set UDG_STAT_ICON[ENUM_STAT_EVASION] = "Icons\\tooltips\\stat_evasion.blp"
+	set UDG_STAT_ICON[ENUM_STAT_EVASION] = "Icons/tooltips/stat_evasion.blp"
 	set UDG_STAT_DESC[ENUM_STAT_EVASION] = "적에게 받을 수 있는 최소피해가 감소합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_EVASION] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_EVASION] = true
@@ -111,7 +116,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_EVASION] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_ARMOR_PENET] = "방어관통"
 	set UDG_STAT_COLOR[ENUM_STAT_ARMOR_PENET] = "|cffff6600"
-	set UDG_STAT_ICON[ENUM_STAT_ARMOR_PENET] = "Icons\\tooltips\\stat_armorpenet.blp"
+	set UDG_STAT_ICON[ENUM_STAT_ARMOR_PENET] = "Icons/tooltips/stat_armorpenet.blp"
 	set UDG_STAT_DESC[ENUM_STAT_ARMOR_PENET] = "물리공격의 방어력 무시량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_ARMOR_PENET] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_ARMOR_PENET] = true
@@ -120,7 +125,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_ARMOR_PENET] = 0.5
 	set UDG_STAT_NAME[ENUM_STAT_MAGIC_PENET] = "저항관통"
 	set UDG_STAT_COLOR[ENUM_STAT_MAGIC_PENET] = "|cff9999dd"
-	set UDG_STAT_ICON[ENUM_STAT_MAGIC_PENET] = "Icons\\tooltips\\stat_magicpenet.blp"
+	set UDG_STAT_ICON[ENUM_STAT_MAGIC_PENET] = "Icons/tooltips/stat_magicpenet.blp"
 	set UDG_STAT_DESC[ENUM_STAT_MAGIC_PENET] = "마법공격의 저항력 무시량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_MAGIC_PENET] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_MAGIC_PENET] = true
@@ -129,7 +134,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_MAGIC_PENET] = 0.5
 	set UDG_STAT_NAME[ENUM_STAT_SPELL_BOOST] = "스킬가속"
 	set UDG_STAT_COLOR[ENUM_STAT_SPELL_BOOST] = "|cffff99ff"
-	set UDG_STAT_ICON[ENUM_STAT_SPELL_BOOST] = "Icons\\tooltips\\stat_spellboost.blp"
+	set UDG_STAT_ICON[ENUM_STAT_SPELL_BOOST] = "Icons/tooltips/stat_spellboost.blp"
 	set UDG_STAT_DESC[ENUM_STAT_SPELL_BOOST] = "스킬의 재사용대기시간이 감소합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_SPELL_BOOST] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_SPELL_BOOST] = false
@@ -138,7 +143,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_SPELL_BOOST] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_MOVEMENT_SPEED] = "이동속도"
 	set UDG_STAT_COLOR[ENUM_STAT_MOVEMENT_SPEED] = "|cffffff99"
-	set UDG_STAT_ICON[ENUM_STAT_MOVEMENT_SPEED] = "Icons\\tooltips\\tooltip_movespeed.blp"
+	set UDG_STAT_ICON[ENUM_STAT_MOVEMENT_SPEED] = "Icons/tooltips/tooltip_movespeed.blp"
 	set UDG_STAT_DESC[ENUM_STAT_MOVEMENT_SPEED] = "초당 이동할 수 있는 거리입니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_MOVEMENT_SPEED] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_MOVEMENT_SPEED] = true
@@ -147,7 +152,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_MOVEMENT_SPEED] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_ATTACK_SPEED] = "공격속도"
 	set UDG_STAT_COLOR[ENUM_STAT_ATTACK_SPEED] = "|cffffff99"
-	set UDG_STAT_ICON[ENUM_STAT_ATTACK_SPEED] = "Icons\\tooltips\\tooltip_attackspeed.blp"
+	set UDG_STAT_ICON[ENUM_STAT_ATTACK_SPEED] = "Icons/tooltips/tooltip_attackspeed.blp"
 	set UDG_STAT_DESC[ENUM_STAT_ATTACK_SPEED] = "무기공격의 간격이 감소합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_ATTACK_SPEED] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_ATTACK_SPEED] = false
@@ -156,7 +161,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_ATTACK_SPEED] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_LUCK] = "행운"
 	set UDG_STAT_COLOR[ENUM_STAT_LUCK] = "|cff00cc00"
-	set UDG_STAT_ICON[ENUM_STAT_LUCK] = "Icons\\tooltips\\stat_luck.blp"
+	set UDG_STAT_ICON[ENUM_STAT_LUCK] = "Icons/tooltips/stat_luck.blp"
 	set UDG_STAT_DESC[ENUM_STAT_LUCK] = "여러 확률적 요소에 기여합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_LUCK] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_LUCK] = false
@@ -165,7 +170,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_LUCK] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_ATTACK_RANGE] = "공격 사거리"
 	set UDG_STAT_COLOR[ENUM_STAT_ATTACK_RANGE] = "|cff00ffff"
-	set UDG_STAT_ICON[ENUM_STAT_ATTACK_RANGE] = "Icons\\tooltips\\tooltip_attackrange.blp"
+	set UDG_STAT_ICON[ENUM_STAT_ATTACK_RANGE] = "Icons/tooltips/tooltip_attackrange.blp"
 	set UDG_STAT_DESC[ENUM_STAT_ATTACK_RANGE] = "공격 사거리가 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_ATTACK_RANGE] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_ATTACK_RANGE] = true
@@ -174,7 +179,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_ATTACK_RANGE] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_HPREGEN] = "체력재생"
 	set UDG_STAT_COLOR[ENUM_STAT_HPREGEN] = "|cff00dd00"
-	set UDG_STAT_ICON[ENUM_STAT_HPREGEN] = "Icons\\tooltips\\stat_hpregen.blp"
+	set UDG_STAT_ICON[ENUM_STAT_HPREGEN] = "Icons/tooltips/stat_hpregen.blp"
 	set UDG_STAT_DESC[ENUM_STAT_HPREGEN] = "초당 체력 재생량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_HPREGEN] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_HPREGEN] = true
@@ -183,7 +188,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_HPREGEN] = 0.2
 	set UDG_STAT_NAME[ENUM_STAT_MPREGEN] = "마나재생"
 	set UDG_STAT_COLOR[ENUM_STAT_MPREGEN] = "|cff0088dd"
-	set UDG_STAT_ICON[ENUM_STAT_MPREGEN] = "Icons\\tooltips\\stat_mpregen.blp"
+	set UDG_STAT_ICON[ENUM_STAT_MPREGEN] = "Icons/tooltips/stat_mpregen.blp"
 	set UDG_STAT_DESC[ENUM_STAT_MPREGEN] = "초당 마나 재생량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_MPREGEN] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_MPREGEN] = false
@@ -192,7 +197,7 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_MPREGEN] = 0.1
 	set UDG_STAT_NAME[ENUM_STAT_HEAL_AMP] = "받는 회복량"
 	set UDG_STAT_COLOR[ENUM_STAT_HEAL_AMP] = "|cffff3333"
-	set UDG_STAT_ICON[ENUM_STAT_HEAL_AMP] = "Icons\\tooltips\\tooltip_healamp.blp"
+	set UDG_STAT_ICON[ENUM_STAT_HEAL_AMP] = "Icons/tooltips/tooltip_healamp.blp"
 	set UDG_STAT_DESC[ENUM_STAT_HEAL_AMP] = "받는 회복량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_HEAL_AMP] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_HEAL_AMP] = false
@@ -201,16 +206,16 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_HEAL_AMP] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_RODONG] = "노동력"
 	set UDG_STAT_COLOR[ENUM_STAT_RODONG] = "|cffcc9966"
-	set UDG_STAT_ICON[ENUM_STAT_RODONG] = "Icons\\tooltips\\stat_rodong.blp"
+	set UDG_STAT_ICON[ENUM_STAT_RODONG] = "Icons/tooltips/stat_rodong.blp"
 	set UDG_STAT_DESC[ENUM_STAT_RODONG] = "지역재건, 채집의 효율이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_RODONG] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_RODONG] = false
 	set UDG_STAT_DEFAULT_VALUE[ENUM_STAT_RODONG] = 0.0
 	set UDG_STAT_DEFAULT_VALUE_LEVEL[ENUM_STAT_RODONG] = 0.0
-	set UDG_STAT_SCALE[ENUM_STAT_RODONG] = 1.0
+	set UDG_STAT_SCALE[ENUM_STAT_RODONG] = 5.0
 	set UDG_STAT_NAME[ENUM_STAT_LOVE] = "매력"
 	set UDG_STAT_COLOR[ENUM_STAT_LOVE] = "|cffff3333"
-	set UDG_STAT_ICON[ENUM_STAT_LOVE] = "Icons\\tooltips\\stat_love.blp"
+	set UDG_STAT_ICON[ENUM_STAT_LOVE] = "Icons/tooltips/stat_love.blp"
 	set UDG_STAT_DESC[ENUM_STAT_LOVE] = "다른 대상과 주고받는 회복량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_LOVE] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_LOVE] = false
@@ -219,16 +224,16 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_LOVE] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_INSIGHT] = "통찰"
 	set UDG_STAT_COLOR[ENUM_STAT_INSIGHT] = "|cff6666dd"
-	set UDG_STAT_ICON[ENUM_STAT_INSIGHT] = "Icons\\tooltips\\stat_insight.blp"
+	set UDG_STAT_ICON[ENUM_STAT_INSIGHT] = "Icons/tooltips/stat_insight.blp"
 	set UDG_STAT_DESC[ENUM_STAT_INSIGHT] = "획득하는 경험치량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_INSIGHT] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_INSIGHT] = false
 	set UDG_STAT_DEFAULT_VALUE[ENUM_STAT_INSIGHT] = 0.0
 	set UDG_STAT_DEFAULT_VALUE_LEVEL[ENUM_STAT_INSIGHT] = 0.0
-	set UDG_STAT_SCALE[ENUM_STAT_INSIGHT] = 1.0
+	set UDG_STAT_SCALE[ENUM_STAT_INSIGHT] = 2.0
 	set UDG_STAT_NAME[ENUM_STAT_GREED] = "탐욕"
 	set UDG_STAT_COLOR[ENUM_STAT_GREED] = "|cffffcc00"
-	set UDG_STAT_ICON[ENUM_STAT_GREED] = "Icons\\tooltips\\stat_greed.blp"
+	set UDG_STAT_ICON[ENUM_STAT_GREED] = "Icons/tooltips/stat_greed.blp"
 	set UDG_STAT_DESC[ENUM_STAT_GREED] = "획득하는 금화량이 증가합니다"
 	set UDG_STAT_NORMAL_VALUE[ENUM_STAT_GREED] = 1.0
 	set UDG_STAT_CLAMP[ENUM_STAT_GREED] = false
@@ -237,16 +242,16 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_STAT_SCALE[ENUM_STAT_GREED] = 1.0
 	set UDG_STAT_NAME[ENUM_STAT_UNIT_LEVEL] = "레벨"
 	set UDG_STAT_COLOR[ENUM_STAT_UNIT_LEVEL] = "|cffffff00"
-	set UDG_STAT_ICON[ENUM_STAT_UNIT_LEVEL] = "Icons\\tooltips\\tooltip_unitlevel.blp"
+	set UDG_STAT_ICON[ENUM_STAT_UNIT_LEVEL] = "Icons/tooltips/tooltip_unitlevel.blp"
 	set UDG_STAT_NAME[ENUM_STAT_SKILL_LEVEL] = "스킬레벨"
 	set UDG_STAT_COLOR[ENUM_STAT_SKILL_LEVEL] = "|cffffff00"
-	set UDG_STAT_ICON[ENUM_STAT_SKILL_LEVEL] = "Icons\\tooltips\\tooltip_skilllevel.blp"
+	set UDG_STAT_ICON[ENUM_STAT_SKILL_LEVEL] = "Icons/tooltips/tooltip_skilllevel.blp"
 	set UDG_STAT_NAME[ENUM_STAT_COOLDOWN] = "재사용 대기시간"
 	set UDG_STAT_COLOR[ENUM_STAT_COOLDOWN] = "|cff00ffff"
-	set UDG_STAT_ICON[ENUM_STAT_COOLDOWN] = "Icons\\tooltips\\tooltip_cooldown.blp"
+	set UDG_STAT_ICON[ENUM_STAT_COOLDOWN] = "Icons/tooltips/tooltip_cooldown.blp"
 	set UDG_STAT_NAME[ENUM_STAT_SUMMON_DURATION] = "소환 지속시간"
 	set UDG_STAT_COLOR[ENUM_STAT_SUMMON_DURATION] = "|cffc3dbff"
-	set UDG_STAT_ICON[ENUM_STAT_SUMMON_DURATION] = "Icons\\tooltips\\tooltip_summonduration.blp"
+	set UDG_STAT_ICON[ENUM_STAT_SUMMON_DURATION] = "Icons/tooltips/tooltip_summonduration.blp"
 	set UDG_STAT_NAME[ENUM_STAT_CONSTANT] = "고정값"
 	set UDG_STAT_COLOR[ENUM_STAT_CONSTANT] = "|cffffffff"
 	set UDG_STAT_NAME[ENUM_STAT_PHYSICAL] = "물리"
@@ -361,28 +366,30 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_TIER_COLOR[ENUM_TIER_5] = "|cffff9900"
 	set UDG_ABILITY_UPGRADE_TYPE_NAME[ENUM_ABILITY_UPGRADE_TYPE_RED] = "빨간 파편"
 	set UDG_ABILITY_UPGRADE_TYPE_COLOR[ENUM_ABILITY_UPGRADE_TYPE_RED] = "|cffff3300"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_RED] = "icons\\tooltips\\gem_red.blp"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_RED] = "icons\\tooltips\\gem_red.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_RED] = "icons/tooltips/gem_red.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_RED] = "icons/tooltips/gem_red.blp"
 	set UDG_ABILITY_UPGRADE_TYPE_NAME[ENUM_ABILITY_UPGRADE_TYPE_BLUE] = "파란 파편"
 	set UDG_ABILITY_UPGRADE_TYPE_COLOR[ENUM_ABILITY_UPGRADE_TYPE_BLUE] = "|cff0099cc"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_BLUE] = "icons\\tooltips\\gem_blue.blp"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_BLUE] = "icons\\tooltips\\gem_blue.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_BLUE] = "icons/tooltips/gem_blue.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_BLUE] = "icons/tooltips/gem_blue.blp"
 	set UDG_ABILITY_UPGRADE_TYPE_NAME[ENUM_ABILITY_UPGRADE_TYPE_PURPLE] = "보라 파편"
 	set UDG_ABILITY_UPGRADE_TYPE_COLOR[ENUM_ABILITY_UPGRADE_TYPE_PURPLE] = "|cff990099"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_PURPLE] = "icons\\tooltips\\gem_purple.blp"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_PURPLE] = "icons\\tooltips\\gem_purple.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_PURPLE] = "icons/tooltips/gem_purple.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_PURPLE] = "icons/tooltips/gem_purple.blp"
 	set UDG_ABILITY_UPGRADE_TYPE_NAME[ENUM_ABILITY_UPGRADE_TYPE_GREEN] = "초록 파편"
 	set UDG_ABILITY_UPGRADE_TYPE_COLOR[ENUM_ABILITY_UPGRADE_TYPE_GREEN] = "|cff00cc00"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_GREEN] = "icons\\tooltips\\gem_green.blp"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_GREEN] = "icons\\tooltips\\gem_green.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_GREEN] = "icons/tooltips/gem_green.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_GREEN] = "icons/tooltips/gem_green.blp"
 	set UDG_ABILITY_UPGRADE_TYPE_NAME[ENUM_ABILITY_UPGRADE_TYPE_ORANGE] = "주황 파편"
 	set UDG_ABILITY_UPGRADE_TYPE_COLOR[ENUM_ABILITY_UPGRADE_TYPE_ORANGE] = "|cffffcc00"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_ORANGE] = "icons\\tooltips\\gem_orange.blp"
-	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_ORANGE] = "icons\\tooltips\\gem_orange.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_ORANGE] = "icons/tooltips/gem_orange.blp"
+	set UDG_ABILITY_UPGRADE_TYPE_ICON[ENUM_ABILITY_UPGRADE_TYPE_ORANGE] = "icons/tooltips/gem_orange.blp"
 	set UDG_UNIT_CLASS_NAME[ENUM_UNIT_CLASS_UNDEAD] = "언데드"
 	set UDG_UNIT_CLASS_COLOR[ENUM_UNIT_CLASS_UNDEAD] = "|cff00ffff"
 	set UDG_UNIT_CLASS_NAME[ENUM_UNIT_CLASS_MONSTER] = "괴물"
 	set UDG_UNIT_CLASS_COLOR[ENUM_UNIT_CLASS_MONSTER] = "|cff00ffff"
+	set UDG_UNIT_CLASS_NAME[ENUM_UNIT_CLASS_BOSS] = "보스"
+	set UDG_UNIT_CLASS_COLOR[ENUM_UNIT_CLASS_BOSS] = "|cff00ffff"
 	set UDG_UNIT_CLASS_NAME[ENUM_UNIT_CLASS_MECHANICAL] = "기계"
 	set UDG_UNIT_CLASS_COLOR[ENUM_UNIT_CLASS_MECHANICAL] = "|cff00ffff"
 	set UDG_UNIT_CLASS_NAME[ENUM_UNIT_CLASS_PLANT] = "식물"
@@ -497,29 +504,62 @@ function InitEnumLookup takes nothing returns nothing
 	set UDG_MENU_HOTKEY[ENUM_MENU_POWERUP_UI] = OSKEY_T
 	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_LEVEL] = "레벨업"
 	set UDG_POWERUP_TYPE_COLOR[ENUM_POWERUP_TYPE_LEVEL] = "|cffc3dbff"
-	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_LEVEL] = "ReplaceableTextures\\CommandButtons\\BTNTomeBrown.blp"
-	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_LEVEL] = "ReplaceableTextures\\CommandButtons\\BTNTomeBrown.blp"
-	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_GATHER_LUMBER] = "벌목"
+	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_LEVEL] = "ReplaceableTextures/CommandButtons/BTNTomeBrown.blp"
+	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_GATHER_LUMBER] = "채집 보상"
 	set UDG_POWERUP_TYPE_COLOR[ENUM_POWERUP_TYPE_GATHER_LUMBER] = "|cffc3dbff"
-	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_GATHER_LUMBER] = "ReplaceableTextures\\CommandButtons\\BTNOrcMeleeUpOne.blp"
-	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_GATHER_LUMBER] = "ReplaceableTextures\\CommandButtons\\BTNOrcMeleeUpOne.blp"
-	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_GATHER_ORE] = "채광"
+	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_GATHER_LUMBER] = "ReplaceableTextures/CommandButtons/BTNBundleOfLumber.blp"
+	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_GATHER_ORE] = "채집 보상"
 	set UDG_POWERUP_TYPE_COLOR[ENUM_POWERUP_TYPE_GATHER_ORE] = "|cffc3dbff"
-	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_GATHER_ORE] = "ReplaceableTextures\\CommandButtons\\BTNGatherGold.blp"
-	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_GATHER_ORE] = "ReplaceableTextures\\CommandButtons\\BTNGatherGold.blp"
-	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_BOSS] = "보스토벌"
+	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_GATHER_ORE] = "ReplaceableTextures/CommandButtons/BTNGatherGold.blp"
+	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_BOSS] = "보스토벌 보상"
 	set UDG_POWERUP_TYPE_COLOR[ENUM_POWERUP_TYPE_BOSS] = "|cffc3dbff"
-	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_BOSS] = "ReplaceableTextures\\CommandButtons\\BTNSpy.blp"
-	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_BOSS] = "ReplaceableTextures\\CommandButtons\\BTNSpy.blp"
+	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_BOSS] = "ReplaceableTextures/CommandButtons/BTNSpy.blp"
+	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_DRESSUP] = "의상 획득"
+	set UDG_POWERUP_TYPE_COLOR[ENUM_POWERUP_TYPE_DRESSUP] = "|cffc3dbff"
+	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_DRESSUP] = "ReplaceableTextures/CommandButtons/BTNSorceress.blp"
+	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_LANDMARK] = "랜드마크 재건 보상"
+	set UDG_POWERUP_TYPE_COLOR[ENUM_POWERUP_TYPE_LANDMARK] = "|cffc3dbff"
+	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_LANDMARK] = "ReplaceableTextures/CommandButtons/BTNRallypoint.blp"
+	set UDG_POWERUP_TYPE_NAME[ENUM_POWERUP_TYPE_CHEAT] = "테스트버전 신속모드"
+	set UDG_POWERUP_TYPE_COLOR[ENUM_POWERUP_TYPE_CHEAT] = "|cffffaaaa"
+	set UDG_POWERUP_TYPE_ICON[ENUM_POWERUP_TYPE_CHEAT] = "ReplaceableTextures/CommandButtons/BTNSelectHeroon.blp"
 	set UDG_POWERUP_ITEM_TYPE_NAME[ENUM_POWERUP_ITEM_TYPE_STAT] = "능력치증가"
 	set UDG_POWERUP_ITEM_TYPE_COLOR[ENUM_POWERUP_ITEM_TYPE_STAT] = "|cffc3dbff"
+	set UDG_POWERUP_ITEM_TYPE_FX[ENUM_POWERUP_ITEM_TYPE_STAT] = "Abilities/Spells/Items/AIam/AIamTarget.mdl"
 	set UDG_POWERUP_ITEM_TYPE_NAME[ENUM_POWERUP_ITEM_TYPE_ABILITY] = "스킬습득"
 	set UDG_POWERUP_ITEM_TYPE_COLOR[ENUM_POWERUP_ITEM_TYPE_ABILITY] = "|cffffff00"
+	set UDG_POWERUP_ITEM_TYPE_FX[ENUM_POWERUP_ITEM_TYPE_ABILITY] = "war3.w3mod:Abilities/Spells/Items/AIam/AIamTarget.mdl"
+	set UDG_POWERUP_ITEM_TYPE_NAME[ENUM_POWERUP_ITEM_TYPE_DRESSUP] = "옷갈아입기"
+	set UDG_POWERUP_ITEM_TYPE_COLOR[ENUM_POWERUP_ITEM_TYPE_DRESSUP] = "|cffffff00"
+	set UDG_POWERUP_ITEM_TYPE_FX[ENUM_POWERUP_ITEM_TYPE_DRESSUP] = "war3.w3mod:Abilities/Spells/Orc/FeralSpirit/feralspiritdone.mdl"
+	set UDG_POWERUP_ITEM_TYPE_NAME[ENUM_POWERUP_ITEM_TYPE_CHEAT] = "테스트 전용"
+	set UDG_POWERUP_ITEM_TYPE_COLOR[ENUM_POWERUP_ITEM_TYPE_CHEAT] = "|cffffaaaa"
+	set UDG_POWERUP_ITEM_TYPE_FX[ENUM_POWERUP_ITEM_TYPE_CHEAT] = "Abilities/Spells/NightElf/BattleRoar/RoarCaster.mdl"
 	set UDG_BIOME_NAME[ENUM_BIOME_STARTER] = "마을"
+	set UDG_BIOME_LANDMARK_ID[ENUM_BIOME_STARTER] = 'lm00'
+	set UDG_BIOME_LANDMARK_EVOLVE_ID[ENUM_BIOME_STARTER] = 'ls00'
+	set UDG_BIOME_GATHERABLE_ID[ENUM_BIOME_STARTER] = 'ga00'
+	set UDG_BIOME_BOSS_ID[ENUM_BIOME_STARTER] = 'B000'
 	set UDG_BIOME_NAME[ENUM_BIOME_FOREST] = "숲"
+	set UDG_BIOME_LANDMARK_ID[ENUM_BIOME_FOREST] = 'lm00'
+	set UDG_BIOME_LANDMARK_EVOLVE_ID[ENUM_BIOME_FOREST] = 'ls01'
+	set UDG_BIOME_GATHERABLE_ID[ENUM_BIOME_FOREST] = 'ga01'
+	set UDG_BIOME_BOSS_ID[ENUM_BIOME_FOREST] = 'B000'
 	set UDG_BIOME_NAME[ENUM_BIOME_MOUNTAIN] = "산지"
+	set UDG_BIOME_LANDMARK_ID[ENUM_BIOME_MOUNTAIN] = 'lm00'
+	set UDG_BIOME_LANDMARK_EVOLVE_ID[ENUM_BIOME_MOUNTAIN] = 'ls02'
+	set UDG_BIOME_GATHERABLE_ID[ENUM_BIOME_MOUNTAIN] = 'ga02'
+	set UDG_BIOME_BOSS_ID[ENUM_BIOME_MOUNTAIN] = 'B000'
 	set UDG_BIOME_NAME[ENUM_BIOME_VOLCANIC] = "화산지대"
+	set UDG_BIOME_LANDMARK_ID[ENUM_BIOME_VOLCANIC] = 'lm00'
+	set UDG_BIOME_LANDMARK_EVOLVE_ID[ENUM_BIOME_VOLCANIC] = 'ls03'
+	set UDG_BIOME_GATHERABLE_ID[ENUM_BIOME_VOLCANIC] = 'ga03'
+	set UDG_BIOME_BOSS_ID[ENUM_BIOME_VOLCANIC] = 'B000'
 	set UDG_BIOME_NAME[ENUM_BIOME_UNDEAD] = "언데드 영토"
+	set UDG_BIOME_LANDMARK_ID[ENUM_BIOME_UNDEAD] = 'lm00'
+	set UDG_BIOME_LANDMARK_EVOLVE_ID[ENUM_BIOME_UNDEAD] = 'ls04'
+	set UDG_BIOME_GATHERABLE_ID[ENUM_BIOME_UNDEAD] = 'ga04'
+	set UDG_BIOME_BOSS_ID[ENUM_BIOME_UNDEAD] = 'B001'
 	set UDG_RECT_RECT[ENUM_RECT_1] = Rect(CONFIG_MIN_X+(4096*0),CONFIG_MAX_Y-(4096*1),CONFIG_MIN_X+(4096*1),CONFIG_MAX_Y-(4096*0))
 	set UDG_RECT_RECT[ENUM_RECT_2] = Rect(CONFIG_MIN_X+(4096*1),CONFIG_MAX_Y-(4096*1),CONFIG_MIN_X+(4096*2),CONFIG_MAX_Y-(4096*0))
 	set UDG_RECT_RECT[ENUM_RECT_3] = Rect(CONFIG_MIN_X+(4096*2),CONFIG_MAX_Y-(4096*1),CONFIG_MIN_X+(4096*3),CONFIG_MAX_Y-(4096*0))

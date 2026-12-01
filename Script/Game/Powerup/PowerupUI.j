@@ -1,4 +1,4 @@
-library PowerupUI requires UI, Ability, Unit, PowerupManager
+library PowerupUI requires UI, Ability, Unit, Powerup
 
 	globals
 		private framehandle P_WIDGET_CONTAINER
@@ -28,44 +28,110 @@ library PowerupUI requires UI, Ability, Unit, PowerupManager
 		static framehandle array P_TITLE
 		static framehandle array P_DESC
 
+		/*파워업아이템유형 - 어빌리티획득*/
+		method refreshAbility takes integer abilityId returns nothing
+			if GetLocalPlayer() == .owner then
+				/*아이콘*/
+				call BlzFrameSetTexture(P_ICON[.index],Ability.getTypeIconPath(abilityId),0,true)
+				/*타이틀*/
+				call BlzFrameSetText(P_TITLE[.index],Ability.getTypeName(abilityId))
+				/*설명*/
+				call BlzFrameSetText(P_DESC[.index],Ability.getTypeTooltip(abilityId))
+			endif
+		endmethod
+		
+		/*파워업아이템유형 - 스탯증가*/
+		method refreshStat takes integer statIndex returns nothing
+			if GetLocalPlayer() == .owner then
+				/*아이콘*/
+				call BlzFrameSetTexture(P_ICON[.index],UDG_STAT_ICON[statIndex],0,true)
+				/*타이틀*/
+				call BlzFrameSetText(P_TITLE[.index],/*
+					*/UDG_STAT_COLOR[statIndex]+UDG_STAT_NAME[statIndex]+"|r |cffffff00+"+I2S(R2I(CONFIG_POWERUP_STAT_AMOUNT*UDG_STAT_NORMAL_VALUE[statIndex]))+"|r"/*
+				*/)
+				/*설명*/
+				call BlzFrameSetText(P_DESC[.index],UDG_STAT_DESC[statIndex])
+			endif
+		endmethod
+
+		/*파워업아이템유형 - 옷갈아입기*/
+		method refreshDressup takes integer skinId returns nothing
+			local integer abilityTypeId = UnitData.getInteger(skinId,ENUM_UNIT_PARAM_INITIAL_ABILITY)
+			if GetLocalPlayer() == .owner then
+				/*아이콘*/
+				call BlzFrameSetTexture(P_ICON[.index],UnitData.getString(skinId,ENUM_UNIT_PARAM_ICON_PATH),0,true)
+				/*타이틀*/
+				call BlzFrameSetText(P_TITLE[.index],/*
+					*/" |cffffff00"+UnitData.getString(skinId,ENUM_UNIT_PARAM_NAME)+"의 옷|r"/*
+				*/)
+				/*설명*/
+				if abilityTypeId > 0 then
+					call BlzFrameSetText(P_DESC[.index],UnitData.getString(skinId,ENUM_UNIT_PARAM_NAME)+"의 옷으로 갈아입습니다. |cffffff00"+/*
+						*/Ability.getTypeName(UnitData.getInteger(skinId,ENUM_UNIT_PARAM_INITIAL_ABILITY))/*
+					*/+"|r 스킬을 습득합니다.")
+				else
+					call BlzFrameSetText(P_DESC[.index],UnitData.getString(skinId,ENUM_UNIT_PARAM_NAME)+"의 옷으로 갈아입습니다.")
+				endif
+			endif
+		endmethod
+
+		/*파워업아이템유형 - 테스트치트*/
+		method refreshCheat takes integer flag returns nothing
+			if GetLocalPlayer() == .owner then
+				if flag == 0 then /*거절*/
+					/*아이콘*/
+					call BlzFrameSetTexture(P_ICON[.index],"ReplaceableTextures/CommandButtons/BTNCritterChicken.blp",0,true)
+					/*타이틀*/
+					call BlzFrameSetText(P_TITLE[.index],UDG_POWERUP_TYPE_COLOR[ENUM_POWERUP_TYPE_CHEAT]+"활성화하지 않는다|r")
+					/*설명*/
+					call BlzFrameSetText(P_DESC[.index],"진득한 똥맛을 음미하겠습니다.")
+				else /*수락*/
+					/*아이콘*/
+					call BlzFrameSetTexture(P_ICON[.index],"ReplaceableTextures/CommandButtons/BTNMetamorphosis.blp",0,true)
+					/*타이틀*/
+					call BlzFrameSetText(P_TITLE[.index],UDG_POWERUP_TYPE_COLOR[ENUM_POWERUP_TYPE_CHEAT]+"활성화한다|r")
+					/*설명*/
+					call BlzFrameSetText(P_DESC[.index],"저에게는 시간이 없습니다.")
+				endif
+			endif
+		endmethod
+
 		/*UI 새로고침*/
 		method refresh takes nothing returns nothing
 			local string s = ""
 			local integer p_item_type = target.getType()
 			local integer p_item_value = target.getValue()
-			if GetLocalPlayer() == .owner then
-				if p_item_type > -1 then /*비어있지 않은 슬롯*/
+			if p_item_type > -1 then /*비어있지 않은 슬롯*/
+				if GetLocalPlayer() == .owner then
 					/*라벨*/
 					call BlzFrameSetVisible(P_TYPE_LABEL[.index],true)
 					call BlzFrameSetText(P_TYPE_LABEL_TEXT[.index],UDG_POWERUP_ITEM_TYPE_COLOR[p_item_type]+UDG_POWERUP_ITEM_TYPE_NAME[p_item_type]+"|r")
 					/*아이콘*/
 					call BlzFrameSetVisible(P_ICON[.index],true)
-					/*스킬획득*/
-					if p_item_type == ENUM_POWERUP_ITEM_TYPE_ABILITY then
-						/*아이콘*/
-						call BlzFrameSetTexture(P_ICON[.index],Ability.getTypeIconPath(p_item_value),0,true)
-						/*타이틀*/
-						call BlzFrameSetText(P_TITLE[.index],Ability.getTypeName(p_item_value))
-						/*설명*/
-						call BlzFrameSetText(P_DESC[.index],Ability.getTypeTooltip(p_item_value))
-						/*스탯증강*/
-					elseif p_item_type == ENUM_POWERUP_ITEM_TYPE_STAT then
-						/*아이콘*/
-						call BlzFrameSetTexture(P_ICON[.index],UDG_STAT_ICON[p_item_value],0,true)
-						/*타이틀*/
-						call BlzFrameSetText(P_TITLE[.index],/*
-							*/UDG_STAT_COLOR[p_item_value]+UDG_STAT_NAME[p_item_value]+"|r |cffffff00+"+I2S(R2I(CONFIG_POWERUP_STAT_AMOUNT*UDG_STAT_NORMAL_VALUE[p_item_value]))+"|r"/*
-						*/)
-						/*설명*/
-						call BlzFrameSetText(P_DESC[.index],UDG_STAT_DESC[p_item_value])
-					endif
+				endif
+				/*스킬획득*/
+				if p_item_type == ENUM_POWERUP_ITEM_TYPE_ABILITY then
+					call refreshAbility(p_item_value)
+				/*스탯증강*/
+				elseif p_item_type == ENUM_POWERUP_ITEM_TYPE_STAT then
+					call refreshStat(p_item_value)
+				/*옷갈아입기*/
+				elseif p_item_type == ENUM_POWERUP_ITEM_TYPE_DRESSUP then
+					call refreshDressup(p_item_value)
+				/*테스트치트*/
+				elseif p_item_type == ENUM_POWERUP_ITEM_TYPE_CHEAT then
+					call refreshCheat(p_item_value)
+				endif
+				if GetLocalPlayer() == .owner then
 					/*타이틀표시*/
 					call BlzFrameSetVisible(P_TITLE[.index],true)
 					/*설명표시*/
 					call BlzFrameSetVisible(P_DESC[.index],true)
 					/*버튼활성화*/
 					call BlzFrameSetVisible(P_BTN[.index],true)
-				else /*빈 슬롯*/
+				endif
+			else /*빈 슬롯*/
+				if GetLocalPlayer() == .owner then
 					/*라벨*/
 					call BlzFrameSetVisible(P_TYPE_LABEL[.index],false)
 					/*아이콘 숨기기*/
@@ -238,7 +304,7 @@ library PowerupUI requires UI, Ability, Unit, PowerupManager
 					if pup.type == ENUM_POWERUP_TYPE_LEVEL then
 						call BlzFrameSetText(P_FRAME_INFO_TEXT,UDG_POWERUP_TYPE_COLOR[pup.type]+"레벨 "+I2S(pup.value)+" 달성 보상|r")
 					else
-						call BlzFrameSetText(P_FRAME_INFO_TEXT,UDG_POWERUP_TYPE_COLOR[pup.type]+UDG_POWERUP_TYPE_NAME[pup.type]+" 보상|r")
+						call BlzFrameSetText(P_FRAME_INFO_TEXT,UDG_POWERUP_TYPE_COLOR[pup.type]+UDG_POWERUP_TYPE_NAME[pup.type]+"|r")
 					endif
 					/*아이콘 변경*/
 					call BlzFrameSetTexture(P_FRAME_ICON_LEFT,UDG_POWERUP_TYPE_ICON[pup.type],0,true)
@@ -468,8 +534,10 @@ library PowerupUI requires UI, Ability, Unit, PowerupManager
 			call BlzFrameSetVertexColor(f,BlzConvertColor(128,255,255,255))
 			/*새로고침버튼*/
 			set P_FRAME_BTN_REROLL = BlzGetFrameByName("CPowerupUIRerollButton",0)
+			/*테스트버전임시*/call BlzFrameSetVisible(P_FRAME_BTN_REROLL,false)
 			/*매각버튼*/
 			set P_FRAME_BTN_SELL = BlzGetFrameByName("CPowerupUISellButton",0)
+			/*테스트버전임시*/call BlzFrameSetVisible(P_FRAME_BTN_SELL,false)
 			/*닫기버튼*/
 			set P_FRAME_BTN_CLOSE = BlzGetFrameByName("CPowerupUICloseButton",0)
 			set P_FRAME_BTN_CLOSE_SECONDARY = BlzGetFrameByName("CPowerupUICloseButton2",0)

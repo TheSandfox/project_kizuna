@@ -1,6 +1,5 @@
-// //! import "NPC\NPC.j"
-//! import "Moolgun/Moolgun.j"
-//! import "NPC/NPC.j"
+//! import "NPC.j"
+//! import "Workable.j" 
 
 // library Interactive
 

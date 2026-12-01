@@ -6,14 +6,14 @@ library Tombstone
 		static constant string EFFECT_PATH1 = "Doodads\\Northrend\\Props\\NorthrendTombstone\\NorthrendTombstone2.mdl"
 		static constant string EFFECT_PATH2 = "Abilities\\Spells\\Orc\\Reincarnation\\ReincarnationTarget.mdl"
 		static constant real TICK = 0.1
-		static constant real HEAL_PER_SEC = 0.04
+		static constant real HEAL_PER_SEC = 0.1
 
 		static trigger DECAY_TRIGGER = null
 		static trigger REVIVE_TRIGGER = null
 		static trigger DEATH_TRIGGER = null
 
 		boolean exists
-		Effect ef
+		AttatchedEffect ef
 		Unit owner
 		timer main_timer
 		framehandle text
@@ -60,15 +60,19 @@ library Tombstone
 			set this = u
 			set .exists = true
 			set .owner = u
-			set .ef = Effect.create(EFFECT_PATH1,.owner.x,.owner.y,0.,270.)
+			set .ef = AttatchedEffect.create(EFFECT_PATH1,.owner)
 			set .main_timer = Timer.new(this)
 			call Timer.start(.main_timer,TICK,true,function thistype.timerAction)
 			set .text = BlzGetFrameByName("CPortraitReviveTimerText",0)
 			// set .text = BlzCreateFrame("MyTextLarge",FRAME_GAME_UI[CONFIG_FRAME_LEVEL_BASIC],0,0)
 			// call BlzFrameSetPoint(.text,FRAMEPOINT_CENTER,FRAME_PORTRAIT_BACKDROP,FRAMEPOINT_CENTER,0.,0.)
+			/*부활타이머*/
 			if GetLocalPlayer() == .owner.owner then
 				call BlzFrameSetText(.text,"")
 			endif
+			/*색상설정*/
+			call .owner.addColor(BlzConvertColorRGBA(0,0,0,255))
+			/**/
 			call refresh()
 			return this
 		endmethod
@@ -78,9 +82,16 @@ library Tombstone
 			set eff.want_remove = true
 			call Timer.pause(.main_timer)
 			call Timer.release(.main_timer)
+			/*정지명령*/
+			call .owner.warp(GetRectCenterX(gg_rct_Spawn),GetRectCenterY(gg_rct_Spawn))
+			call .owner.issueImmediateOrder("stop")
+			/*부활타이머*/
 			if GetLocalPlayer() == .owner.owner then
 				call BlzFrameSetText(.text,"")
 			endif
+			/*색상설정*/
+			call .owner.removeColor(BlzConvertColorRGBA(0,0,0,255))
+			/*참조해제*/
 			set .main_timer = null
 			set .ef.want_remove = true
 			call .ef.destroy()

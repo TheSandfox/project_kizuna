@@ -1579,7 +1579,7 @@ scope Ability10h0 initializer init
 				set .damage = (.owner.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1) * (1+DAMAGE_PER_LEVEL*(level))
 				set .radius_target = VELO*TIMER_TICK*0.5
 				set .velo = VELO
-				set .weapon_type = WEAPON_TYPE_METAL_MEDIUM_BASH
+				set .weapon_type = WEAPON_TYPE_METAL_LIGHT_CHOP
 				call setTarget(target)
 				return this
 			endmethod
@@ -1653,7 +1653,8 @@ scope Ability10i0 initializer init
 		//! runtextmacro abilityParam10i0()
 
 		globals
-			private constant string EFFECT_PATH1 = "Effects\\bullet.mdl"
+			// private constant string EFFECT_PATH1 = "Effects\\bullet.mdl"
+			private constant string EFFECT_PATH1 = "war3.w3mod:Abilities/Weapons/Rifle/RifleImpact.mdl"
 		endglobals
 
 		private struct bullet extends Missile
@@ -1662,6 +1663,7 @@ scope Ability10i0 initializer init
 				local real nx = Math.pPX(caster.x,STARTAT,a)
 				local real ny = Math.pPY(caster.y,STARTAT,a)
 				local thistype this = allocate(caster,EFFECT_PATH1,nx,ny,caster.z+caster.pivot_z,a)
+				set .yaw = a
 				call setDamageFlagById(ID)
 				set .onhit_type = onhit/*첫 타만 온힛판정 판별을 위해 사용*/
 				set .damage = (.owner.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1) * (1+DAMAGE_PER_LEVEL*(level))

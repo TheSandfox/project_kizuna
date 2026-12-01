@@ -315,8 +315,5 @@ endlibrary
 	call plusBaseStatValue(5)
 //! endtextmacro
 
-//! import "AbilityData\\AbilityData.j"
-// //! import "AbilityMix.j"
-// //! import "AbilityTable.j"
-//! import "GenericBuffs/GenericBuffs.j"
-//! import "Powerup.j"
+//! import "AbilityData.j"
+//! import "GenericBuffs.j"

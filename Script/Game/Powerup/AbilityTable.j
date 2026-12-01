@@ -1,0 +1,3 @@
+library AbilityTable
+
+endlibrary

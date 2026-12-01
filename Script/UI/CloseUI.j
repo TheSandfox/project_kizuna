@@ -12,8 +12,8 @@ library CloseUI requires UI
 		static constant integer ORDER_STAT_INDICATOR = 4
 		static constant integer ORDER_SLOT_CHANGER = 5
 		static constant integer ORDER_POWERUP_UI = 6
-		static constant integer ORDER_WARP = 7
-		static constant integer ORDER_ABILITY_MANAGER = 8
+		static constant integer ORDER_TRASHCAN = 7
+		static constant integer ORDER_WARP = 8
 
 		method close takes integer order returns nothing
 			if order == ORDER_NUMBERPAD then
@@ -30,6 +30,10 @@ library CloseUI requires UI
 			endif
 			if order == ORDER_POWERUP_UI then
 				call PowerupUI(this).close()
+				return
+			endif
+			if order == ORDER_TRASHCAN then
+				call TrashcanUI(this).close()
 				return
 			endif
 			if order == ORDER_WARP then

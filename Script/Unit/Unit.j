@@ -57,11 +57,11 @@ library Unit requires UnitData
 		endmethod
 
 		method refreshMaxExp takes nothing returns nothing
-			set .maxexp = 50 + .level * 100 /*알아서잘수정하세요*/
+			set .maxexp = 50 + .level * 50 /*알아서잘수정하세요*/
 		endmethod
 
 		method addExp takes real v returns nothing
-			call super.addExp(v*((100.+getCalculatedStatValue(ENUM_STAT_INSIGHT))/100.))
+			call super.addExp(v*((100.+(getCalculatedStatValue(ENUM_STAT_INSIGHT)*UDG_STAT_SCALE[ENUM_STAT_INSIGHT]))/100.))
 		endmethod
 
 		static method loveShieldCallback takes nothing returns nothing
@@ -211,4 +211,3 @@ endlibrary
 //! import "InteractiveUnit/InteractiveUnit.j"
 //! import "Summon.j"
 //! import "Boss/Boss.j"
-//! import "Monster.j"

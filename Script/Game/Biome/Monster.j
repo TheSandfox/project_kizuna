@@ -187,27 +187,27 @@ library Monster requires Unit
 			/*상태 벗어남*/
 			if oldState == P_TIMERSTATE_DEFAULT then
 				/*초기상태*/
-			elseif oldState == P_TIMERSTATE_DEFAULT then
+			elseif oldState == P_TIMERSTATE_IDLE then
 				/*아이들 상태에서 벗어나는 경우*/
 				call minusStatus(ENUM_STATUS_DISARM)
 				call minusStatValue(ENUM_STAT_MOVEMENT_SPEED,-P_IDLE_SLOW)
-			elseif oldState == P_TIMERSTATE_DEFAULT then
+			elseif oldState == P_TIMERSTATE_COMBAT then
 				/*전투 상태에서 벗어나는 경우*/
-			elseif oldState == P_TIMERSTATE_DEFAULT then
+			elseif oldState == P_TIMERSTATE_BREAK then
 				/*휴식 상태에서 벗어나는 경우*/
 				call minusStatus(ENUM_STATUS_DISARM)
 			endif
 			/*상태 지정*/
 			if newState == P_TIMERSTATE_DEFAULT then
 				/*초기상태(쓸일없을듯?)*/
-			elseif newState == P_TIMERSTATE_DEFAULT then
+			elseif newState == P_TIMERSTATE_IDLE then
 				/*아이들 상태로 진입하는 경우*/
 				call setTarget(0)
 				call plusStatus(ENUM_STATUS_DISARM)
 				call minusStatValue(ENUM_STAT_MOVEMENT_SPEED,P_IDLE_SLOW)
-			elseif newState == P_TIMERSTATE_DEFAULT then
+			elseif newState == P_TIMERSTATE_COMBAT then
 				/*전투 상태로 진입하는 경우*/
-			elseif newState == P_TIMERSTATE_DEFAULT then
+			elseif newState == P_TIMERSTATE_BREAK then
 				/*휴식 상태로 진입하는 경우*/
 				call plusStatus(ENUM_STATUS_DISARM)
 				call issuePointOrder(CONFIG_ORDER_STRING_CUSTOM_MOVE,.camp_x,.camp_y)

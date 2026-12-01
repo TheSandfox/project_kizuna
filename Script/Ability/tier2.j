@@ -827,9 +827,6 @@ scope Ability2070 initializer init
 	//! runtextmacro abilityDataEnd()
 endscope
 
-//!Ability2080 낚시
-//! import "Special\\Fishing.j"
-
 //!Ability2090 돌진v2
 scope Ability2090 initializer init
 

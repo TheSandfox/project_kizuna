@@ -1,9 +1,9 @@
 scope BossB000
 
 	globals
-		private trigger MY_RESPOND = CreateTrigger()
-		private integer MY_RESPOND_VAL = 0
-		private string MY_RESPOND_TYPE = ""
+		private trigger P_CALLBACK = null
+		private integer P_CALLBACK_VAL = 0
+		private string P_CALLBACK_TYPE = ""
 		private constant integer ID1 = 'B000'
 		private constant integer ID2 = 'B001'
 	endglobals
@@ -62,16 +62,17 @@ scope BossB000
 			return this
 		endmethod
 
-		static method myCallback takes nothing returns nothing
-			local thistype this = MY_RESPOND_VAL
-			if MY_RESPOND_TYPE == "divide_end" then
+		static method privateCallback takes nothing returns nothing
+			local thistype this = P_CALLBACK_VAL
+			if P_CALLBACK_TYPE == "divide_end" then
 				set .divide = false
 				set .phase = .phase + 1
 			endif
 		endmethod
 
 		static method onInit takes nothing returns nothing
-			call TriggerAddCondition(MY_RESPOND,function thistype.myCallback)
+			set P_CALLBACK = CreateTrigger()
+			call TriggerAddCondition(P_CALLBACK,function thistype.privateCallback)
 		endmethod
 
 	endstruct

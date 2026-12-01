@@ -1,9 +1,9 @@
 //! import "Camera.j"
 //! import "CustomString.j"
 //! import "Tip.j"
-//! import "CharacterSelect.j"
+// //! import "CharacterSelect.j"
 //! import "Shuffle.j"
-//! import "PowerupManager.j"
+//! import "Powerup/Powerup.j"
 //! import "Interactive/Interactive.j"
 //! import "Biome/Biome.j"
 //! import "UserExtraData.j"
@@ -13,11 +13,12 @@ library Game requires Unit, Ability, UI
 	globals
 		private trigger LEAVE_TRIGGER = CreateTrigger()	
 		private integer TEST_UNIT_ID = 'HR0c'
+		private integer INITIAL_UNIT_ID = 'H000'
 		// private integer TEST_UNIT_ID = 'HR03'
 		private integer DUMMY_UNIT_ID1 = 'U001'
 		private integer DUMMY_UNIT_ID2 = 'U004'
-		constant boolean GAME_DEBUG = true
-		// constant boolean GAME_DEBUG = false
+		// constant boolean GAME_DEBUG = true
+		constant boolean GAME_DEBUG = false
 		private constant real CAMERA_DISTANCE = 2425.0
 	endglobals
 
@@ -57,21 +58,6 @@ library Game requires Unit, Ability, UI
 			call BlzDisplayChatMessage(CONFIG_PLAYER_SYSTEM,0,msg)
 		endmethod
 
-		// static method addLevel takes nothing returns nothing
-		// 	local integer i = 0
-		// 	local Unit u = 0
-		// 	loop
-		// 		exitwhen i >= 4
-		// 		call User.addGold(Player(i),5)
-		// 		set u = User.getFocusUnit(Player(i))
-		// 		if u > 0 then
-		// 			call Effect.createAttatched("Abilities\\Spells\\Other\\Levelup\\LevelupCaster.mdl",u.origin_unit,"origin").setDuration(1.5)
-		// 			set u.level = u.level + 1
-		// 		endif
-		// 		set i = i + 1
-		// 	endloop
-		// endmethod
-
 		/*플레이어별 초기화*/
 		private static method initForPlayer takes player p, integer uid returns nothing
 			local Unit u = Unit.create(p,uid,Math.pPX(GetRectCenterX(gg_rct_Spawn),128,GetRandomReal(0.,360.)),Math.pPY(GetRectCenterY(gg_rct_Spawn),128,GetRandomReal(0.,360.)),270.)
@@ -98,13 +84,8 @@ library Game requires Unit, Ability, UI
 			call SlotChanger.create(p)
 			call StatIndicator.create(p)
 			call WarpUI.create(p)
-			/*초기소지금*/
-			// if GAME_DEBUG then
-			// 	call User.addGold(p,5000)
-			// else
-			// 	call User.addGold(p,5)
-			// endif
-			// set u.level = 5
+			call ToastPopup.create(p)
+			call TrashcanUI.create(p)
 		endmethod
 
 		/*게임초기화*/
@@ -115,18 +96,20 @@ library Game requires Unit, Ability, UI
 			/*카메라*/
 			call Camera.init()
 			/*꿀팁 활성화*/
-			// call Tip.init()
+			call Tip.init()
 			/*플레이어별 초기화*/
 			loop
 				exitwhen i >= CONFIG_PLAYER_MAX
 				if GetPlayerSlotState(Player(i)) == PLAYER_SLOT_STATE_PLAYING and GetPlayerController(Player(i)) == MAP_CONTROL_USER then
-					call initForPlayer(Player(i),TEST_UNIT_ID)
+					call initForPlayer(Player(i),INITIAL_UNIT_ID)
 					call TriggerRegisterPlayerEventLeave(LEAVE_TRIGGER,Player(i))
 				endif
 				set i = i + 1
 			endloop
 			/*바이옴 초기화*/
 			call Biome.init()
+			/*쓰레기통 만들기*/
+			call Trashcan.init()
 			/*탈주트리거*/
 			call TriggerAddCondition(LEAVE_TRIGGER,function thistype.playerLeave)
 		endmethod
@@ -136,12 +119,12 @@ library Game requires Unit, Ability, UI
 			local Unit u = 0
 			local trigger t = null
 			local integer i = 0
-			if GAME_DEBUG then
+			// if GAME_DEBUG then
 				call endSelect()
-			else
+			// else
 				/*캐릭터셀렉트*/
-				call CharacterSelect.init()
-			endif
+				// call CharacterSelect.init()
+			// endif
 			call DestroyTrigger(GetTriggeringTrigger())
 			set t = null
 		endmethod
@@ -216,6 +199,8 @@ library Game requires Unit, Ability, UI
 			call SetPlayerName(CONFIG_PLAYER_SYSTEM,"|cffffcc00시스템|r")
 			/*동맹설정*/
 			call initAlly()
+			/*미니맵텍스쳐*/
+			call BlzChangeMinimapTerrainTex("war3mapMapMap.blp")
 			/**/
 			set t = null
 		endmethod
@@ -249,7 +234,8 @@ library Game requires Unit, Ability, UI
 				call BJDebugMsg("================디버그절취선================")
 			elseif BlzGetTriggerPlayerKey() == OSKEY_7 then
 				/*렙업*/
-				call u.setLevel(u.level + 1)
+				// call u.setLevel(u.level + 1)
+				call ToastPopup.showAll("replaceabletextures/commandbuttons/btnfootman.blp","제제목"," - 내내용\n - 내내내용",gg_snd_Rescue)
 			elseif BlzGetTriggerPlayerKey() == OSKEY_8 then
 				/*렙업*/
 				call u.addExp(55.)
@@ -257,11 +243,12 @@ library Game requires Unit, Ability, UI
 				/*멀티에서쓰면방갈림*/
 				set target = BlzGetMouseFocusUnit()
 				if Unit.get(target) > 0 then
-					call u.damageTarget(Unit.get(target),9999.0,WEAPON_TYPE_WHOKNOWS)
+					set EVT_DEATH_KILLER = u
+					call Unit.get(target).kill()
 				endif
 			elseif BlzGetTriggerPlayerKey() == OSKEY_0 then
 				/*워프를 편 상태에서 바이옴이 깨어나면 종착지 버튼이 바르게 생성되는지 확인*/
-				call Biome.create(ENUM_BIOME_MOUNTAIN,UDG_RECT_RECT[ENUM_RECT_13],UDG_RECT_RECT[ENUM_RECT_8]).awake()
+				call Biome.create(ENUM_BIOME_MOUNTAIN,2,UDG_RECT_RECT[ENUM_RECT_13],UDG_RECT_RECT[ENUM_RECT_8]).awake()
 			endif
 			set target = null
 		endmethod

@@ -47,20 +47,24 @@ function parseExcelToJass(excelFilePath) {
             }
 
             const fullArrName = `${arrName}_${subfix}`;
-            const normalizedType = String(type).trim();
+            let normalizedType = String(type).trim();
+            let formattedValue = value;
 
-            // 1. 변수 선언 정보 수집 (중복 자동 제거)
+            // 타입별 분기
+            if (normalizedType === 'fourcc') {
+                formattedValue = `'${value}'`;
+                normalizedType = 'integer'
+            }
+            else if (normalizedType === 'string') {
+                formattedValue = `"${value}"`;
+            }
+
+            // 변수 선언 정보 수집 (중복 자동 제거)
             if (!arrayDeclarations.has(fullArrName)) {
                 arrayDeclarations.set(fullArrName, normalizedType);
             }
 
-            // 2. 값 포맷팅 (type이 string일 때만 큰따옴표)
-            let formattedValue = value;
-            if (normalizedType.toLowerCase() === 'string') {
-                formattedValue = `"${value}"`;
-            }
-
-            // 3. 할당 구문 생성
+            // 할당 구문 생성
             const line = `\tset ${fullArrName}[${indexVal}] = ${formattedValue}`;
             assignmentLines.push(line);
         }
