@@ -44,12 +44,24 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 
 		/*파워업아이템유형 - 스탯증가*/
 		method refreshStat takes integer statIndex returns nothing
+			local real statAmount = CONFIG_POWERUP_STAT_AMOUNT*UDG_STAT_NORMAL_VALUE[statIndex]
+			local integer digitFormat = UDG_STAT_DIGIT_FORMAT[statIndex]
+			local string formattedAmount = ""
+			if digitFormat == ENUM_DIGIT_FORMAT_INTEGER then
+				set formattedAmount = I2S(MathRound(statAmount))
+			elseif digitFormat == ENUM_DIGIT_FORMAT_RSW1 then
+				set formattedAmount = R2SW(statAmount,1,1)
+			elseif digitFormat == ENUM_DIGIT_FORMAT_RSW2 then
+				set formattedAmount = R2SW(statAmount,2,2)
+			elseif digitFormat == ENUM_DIGIT_FORMAT_PERCENT then
+				set formattedAmount = I2S(MathRound(statAmount*100.))+"%"
+			endif
 			if GetLocalPlayer() == .owner then
 				/*아이콘*/
 				call BlzFrameSetTexture(P_ICON[.index],UDG_STAT_ICON[statIndex],0,true)
 				/*타이틀*/
 				call BlzFrameSetText(P_TITLE[.index],/*
-					*/UDG_STAT_COLOR[statIndex]+UDG_STAT_NAME[statIndex]+"|r |cffffff00+"+I2S(R2I(CONFIG_POWERUP_STAT_AMOUNT*UDG_STAT_NORMAL_VALUE[statIndex]))+"|r"/*
+					*/UDG_STAT_COLOR[statIndex]+UDG_STAT_NAME[statIndex]+"|r |cffffff00+"+formattedAmount+"|r"/*
 				*/)
 				/*설명*/
 				call BlzFrameSetText(P_DESC[.index],UDG_STAT_DESC[statIndex])
@@ -461,20 +473,6 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 			endif
 		endmethod
 
-		/*상위 UI 활성화 시 닫힘*/
-		static method inputLayerChangeCallback takes nothing returns nothing
-			local thistype this = getByPlayer(EVT_INPUT_LAYER_CHANGE_PLAYER)
-			if this <= 0 then
-				return
-			endif
-			if EVT_INPUT_LAYER_CHANGE_LAYER > CONFIG_INPUT_LAYER_POWERUP_UI and /*
-			*/.visible_flag then
-				call DisableTrigger(GetTriggeringTrigger())
-				call visibleForPlayer(false)
-				call EnableTrigger(GetTriggeringTrigger())
-			endif
-		endmethod
-
 		static method menuButtonCallback takes nothing returns nothing
 			local thistype this = getByPlayer(GetTriggerPlayer())
 			if this <= 0 then
@@ -599,10 +597,6 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 			set t = CreateTrigger()
 			call Event.register(t,ENUM_EVENT_POWERUP_ADD)
 			call TriggerAddCondition(t,function thistype.powerupAddCallback)
-			/*인풋레이어 변경시*/
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_INPUT_LAYER_CHANGE)
-			call TriggerAddCondition(t,function thistype.inputLayerChangeCallback)
 			/**/
 			set t = null
 		endmethod

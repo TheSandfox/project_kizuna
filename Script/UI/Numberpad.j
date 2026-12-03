@@ -159,15 +159,6 @@ library Numberpad requires Frame
 			if GetLocalPlayer() == .owner then
 				call BlzFrameSetVisible(NUMBERPAD_CONTAINER,flag)
 			endif
-			if .visible_flag != flag then
-				if flag then
-					/*CLOSEUI*/
-					// call CloseUI(this).add(CloseUI.ORDER_NUMBERPAD)
-				else
-					/*CLOSEUI*/
-					// call CloseUI(this).eraseFor(CloseUI.ORDER_NUMBERPAD)
-				endif
-			endif
 			set .visible_flag = flag
 		endmethod
 

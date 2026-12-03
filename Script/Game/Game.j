@@ -8,7 +8,7 @@
 //! import "Biome/Biome.j"
 //! import "UserExtraData.j"
 
-library Game requires Unit, Ability, UIManager
+library Game requires Unit, Ability, UIManager, Waygate, Trashcan
 
 	globals
 		private trigger LEAVE_TRIGGER = CreateTrigger()	

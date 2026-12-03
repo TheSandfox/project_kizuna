@@ -268,20 +268,6 @@ library SlotChanger requires UI
 			return
 		endmethod
 
-		/*상위 UI 활성화 시 닫힘*/
-		static method inputLayerChangeCallback takes nothing returns nothing
-			local thistype this = getByPlayer(EVT_INPUT_LAYER_CHANGE_PLAYER)
-			if this <= 0 then
-				return
-			endif
-			if EVT_INPUT_LAYER_CHANGE_LAYER > CONFIG_INPUT_LAYER_SLOT_CHANGER and /*
-			*/.visible_flag then
-				call DisableTrigger(GetTriggeringTrigger())
-				call visibleForPlayer(false)
-				call EnableTrigger(GetTriggeringTrigger())
-			endif
-		endmethod
-
 		static method menuButtonCallback takes nothing returns nothing
 			local thistype this = getByPlayer(GetTriggerPlayer())
 			if this <= 0 then
@@ -367,10 +353,6 @@ library SlotChanger requires UI
 			/*키입력*/
 			call Event.register(t,ENUM_EVENT_KEYPRESS)
 			call TriggerAddCondition(t,function thistype.act)
-			/*인풋레이어 변경 시(파워업창 열리면 슬롯체인져를 닫아야함*/
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_INPUT_LAYER_CHANGE)
-			call TriggerAddCondition(t,function thistype.inputLayerChangeCallback)
 			/**/
 			set t = null
 		endmethod

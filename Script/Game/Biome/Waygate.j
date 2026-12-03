@@ -1,16 +1,9 @@
-library Waygate requires User
+library Waygate requires User, PossessiveUI
 
 	globals
-		// private trigger REMOVE_ACTOR = null
-		// private integer REMOVE_ACTOR_ID = -1
-		// private boolean CLOSE_FROM_FRAME = false
-
 		private real P_CHANNELING_TIME = 1.5 /*워프 정신집중시간*/
 		private integer P_UNIT_ID = 'ns00'
 		private integer P_MINIMAP_SIZE = 512
-		private trigger P_END_FREEZE_CALLBACK = null
-		private player P_END_FREEZE_CALLBACK_PLAYER = null
-		private integer array P_FREEZE_ACTOR
 		private framehandle P_WIDGET_CONTAINER = null
 	endglobals
 
@@ -58,21 +51,6 @@ struct WarpWarp extends UnitActor
 
 	endstruct
 
-	struct WarpFreeze extends UnitActor
-
-		static method create takes Unit caster returns thistype
-			local thistype this = allocate(caster,0,0.,0.,0,-1,true)
-			return this
-		endmethod
-
-		method onDestroy takes nothing returns nothing
-			set P_END_FREEZE_CALLBACK_PLAYER = .caster.owner
-			call .caster.issueImmediateOrder("stop")
-			call TriggerEvaluate(P_END_FREEZE_CALLBACK)
-		endmethod
-
-	endstruct
-
 	struct WarpDestination extends array
 
 		static integer S_COUNTER = 0
@@ -83,17 +61,18 @@ struct WarpWarp extends UnitActor
 		real y /*목적지좌표*/
 		trigger press_trigger
 
-		method getFreezeActor takes player p returns UnitActor
-			return P_FREEZE_ACTOR[GetPlayerId(p)]
-		endmethod
-
 		static method pressCallback takes nothing returns nothing
 			local thistype this = Trigger.getData(GetTriggeringTrigger())
-			local UnitActor freeze_actor = getFreezeActor(GetTriggerPlayer())
+			local PossessiveUI ui = PossessiveUI(UI.getByPlayerRaw(GetTriggerPlayer(),ENUM_UI_WARP_UI))
+			local UIPossess actor = 0
 			local Unit caster
-			if freeze_actor > 0 then
-				set caster = freeze_actor.caster
-				call freeze_actor.destroy()
+			if ui <= 0 then
+				return
+			endif
+			set actor = ui.getPossessActor()
+			if actor > 0 then
+				set caster = actor.caster
+				call actor.destroy()
 				call WarpWarp.create(caster,.x,.y,true)
 			endif
 		endmethod
@@ -138,84 +117,28 @@ struct WarpWarp extends UnitActor
 
 	endstruct
 
-	struct WarpUI extends array
+	struct WarpUI extends PossessiveUI
 
 		private static boolean S_INIT_FRAME = false
 		private static framehandle S_BTN_CLOSE = null
-
-		boolean visible_flag
 		
-		method operator owner takes nothing returns player
-			return Player(this)
+		stub method openFilter takes Unit caster returns boolean
+			return caster.is_revive
 		endmethod
 
-		method operator freeze_actor takes nothing returns UnitActor
-			return UnitActor(P_FREEZE_ACTOR[this])
-		endmethod
-
-		method operator freeze_actor= takes UnitActor act returns nothing
-			set P_FREEZE_ACTOR[this] = act
-		endmethod
-		
-		method visibleForPlayer takes boolean flag returns nothing
-			if .visible_flag != flag then
-				if flag then
-					if User.getCurrentInputLayer(.owner) <= CONFIG_INPUT_LAYER_WARP_UI then
-						/*열림*/
-						// call CloseUI(this).add(CloseUI.ORDER_WARP)
-						call User.addInputLayer(.owner,CONFIG_INPUT_LAYER_WARP_UI)
-					else
-						return
-					endif
-				else
-					/*닫힘*/
-					// call CloseUI(this).eraseFor(CloseUI.ORDER_WARP)
-					call User.removeInputLayer(.owner,CONFIG_INPUT_LAYER_WARP_UI)
-					if .freeze_actor > 0 then
-						call DisableTrigger(P_END_FREEZE_CALLBACK)
-						call .freeze_actor.destroy()
-						set .freeze_actor = 0
-						call EnableTrigger(P_END_FREEZE_CALLBACK)
-					endif
-				endif
-			endif
-			set .visible_flag = flag
-			if GetLocalPlayer() == Player(this) then
-				call BlzFrameSetVisible(FRAME_WARP_UI,flag)
+		stub method onVisible takes boolean flag returns nothing
+			call super.onVisible(flag)
+			if GetLocalPlayer() == .owner then
 				call PlaySoundBJ(gg_snd_BigButtonClick)
 			endif
 		endmethod
 
-		method open takes Unit caster returns nothing
-			/*이미 차원문을 연 유닛이 있으면 중단(플레이어별)*/
-			if .freeze_actor > 0 then
-				return
-			endif
-			/*부활 가능한 유닛만 열 수 있음*/
-			if not caster.is_revive then
-				return
-			endif
-			call visibleForPlayer(true)
-			set .freeze_actor = WarpFreeze.create(caster)
-		endmethod
-
-		method close takes nothing returns boolean
-			if .visible_flag then
-				call visibleForPlayer(false)
-				return true
-			else
-				return false
-			endif
-		endmethod
-
 		static method buttonCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(GetTriggerPlayer())
-			if .freeze_actor > 0 then
-				call .freeze_actor.destroy()
-				set .freeze_actor = 0
-			else
-				call visibleForPlayer(false)
+			local thistype this = getByPlayer(GetTriggerPlayer())
+			if this <= 0 then
+				return
 			endif
+			call close()
 		endmethod
 
 		static method initFrames takes nothing returns nothing
@@ -236,9 +159,7 @@ struct WarpWarp extends UnitActor
 		endmethod
 
 		static method create takes player p returns thistype
-			local thistype this = GetPlayerId(p)
-			set .visible_flag = false
-			set .freeze_actor = 0
+			local thistype this = allocate(p,FRAME_WARP_UI,ENUM_UI_WARP_UI,CONFIG_INPUT_LAYER_WARP_UI)
 			if not S_INIT_FRAME then
 				call initFrames()
 				set S_INIT_FRAME = true
@@ -246,19 +167,8 @@ struct WarpWarp extends UnitActor
 			return this
 		endmethod
 
-		static method endFreezeCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(P_END_FREEZE_CALLBACK_PLAYER)
-			if not IsTriggerEnabled(P_END_FREEZE_CALLBACK) then
-				return
-			endif
-			set .freeze_actor = 0
-			call visibleForPlayer(false)
-		endmethod
-
-		static method onInit takes nothing returns nothing
-			/*얼리기 행위자 소멸 시*/
-			set P_END_FREEZE_CALLBACK = CreateTrigger()
-			call TriggerAddCondition(P_END_FREEZE_CALLBACK,function thistype.endFreezeCallback)
+		static method getByPlayer takes player p returns thistype
+			return getByPlayerRaw(p,ENUM_UI_WARP_UI)
 		endmethod
 
 	endstruct
@@ -266,10 +176,7 @@ struct WarpWarp extends UnitActor
 	struct Waygate extends NPC
 
 		method onInteract takes Unit caster returns nothing
-			if User.getCurrentInputLayer(caster.owner) <= CONFIG_INPUT_LAYER_WARP_UI then
-				call WarpUI(GetPlayerId(caster.owner)).open(caster)
-			endif
-			//call warp.create(caster,GetRectCenterX(.target_rect),GetRectCenterY(.target_rect),Math.anglePoints(.x,.y,GetRectCenterX(.target_rect),GetRectCenterY(.target_rect)))
+			call WarpUI.getByPlayer(caster.owner).openRequest(caster)
 		endmethod
 
 		static method create takes real x, real y returns thistype

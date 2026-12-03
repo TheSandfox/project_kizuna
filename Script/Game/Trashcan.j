@@ -1,10 +1,7 @@
-library Trashcan requires UI, Ability
+library Trashcan requires UI, Ability, PossessiveUI
 
   globals 
     private integer P_UNIT_ID = 'ns01' /*쓰레기통 ID*/
-    private trigger P_END_FREEZE_CALLBACK = null
-		private player P_END_FREEZE_CALLBACK_PLAYER = null
-    private integer array P_FREEZE_ACTOR
     private real P_CHANNELING_TIME = 3.5 /*능력버리기 정신집중시간*/
 
     private framehandle P_BTN_CONFIRM = null /*컨펌버튼*/
@@ -58,39 +55,10 @@ library Trashcan requires UI, Ability
 
 	endstruct
 
-  struct TrashcanFreeze extends UnitActor
-
-		static method create takes Unit caster returns thistype
-			local thistype this = allocate(caster,0,0.,0.,0,-1,true)
-			return this
-		endmethod
-
-		method onDestroy takes nothing returns nothing
-			set P_END_FREEZE_CALLBACK_PLAYER = .caster.owner
-			call .caster.issueImmediateOrder("stop")
-			call TriggerEvaluate(P_END_FREEZE_CALLBACK)
-		endmethod
-
-	endstruct
-
-  struct TrashcanUI extends array
+  struct TrashcanUI extends PossessiveUI
 
     private static boolean S_ACTIVATED = false
     private static boolean array S_CHECKED
-
-    boolean visible_flag
-
-    method operator owner takes nothing returns player
-      return Player(this)
-    endmethod
-
-    method operator freeze_actor takes nothing returns UnitActor
-			return UnitActor(P_FREEZE_ACTOR[this])
-		endmethod
-
-		method operator freeze_actor= takes UnitActor act returns nothing
-			set P_FREEZE_ACTOR[this] = act
-		endmethod
 
     method getCheck takes integer slot returns boolean
       return S_CHECKED[(this*CONFIG_ABILITY_SIZE)+slot]
@@ -149,64 +117,22 @@ library Trashcan requires UI, Ability
       call refresh()
     endmethod
 
-    method visibleForPlayer takes boolean flag returns nothing
-			if .visible_flag != flag then
-				if flag then
-					if User.getCurrentInputLayer(.owner) <= CONFIG_INPUT_LAYER_TRASHCAN then
-            /*체크상태 초기화*/
-            call clearCheck()
-						/*열림*/
-						if User.getFocusUnit(.owner) > 0 then
-							call Ability.cancleUnitAbilityAll(User.getFocusUnit(.owner))
-						endif
-						/*CLOSEUI*/
-						// call CloseUI(this).add(CloseUI.ORDER_TRASHCAN)
-						call User.addInputLayer(.owner,CONFIG_INPUT_LAYER_TRASHCAN)
-					else
-						return
-					endif
-				else
-					/*닫힘*/
-					/*CLOSEUI*/
-					// call CloseUI(this).eraseFor(CloseUI.ORDER_TRASHCAN)
-					call User.removeInputLayer(.owner,CONFIG_INPUT_LAYER_TRASHCAN)
-          if .freeze_actor > 0 then
-            call DisableTrigger(P_END_FREEZE_CALLBACK)
-            call .freeze_actor.destroy()
-            set .freeze_actor = 0
-            call EnableTrigger(P_END_FREEZE_CALLBACK)
-          endif
-				endif
-				// call User.enableAbilityHotkey(.owner,not flag)
-			endif
-			if GetLocalPlayer() == Player(this) then
-				call BlzFrameSetVisible(FRAME_TRASHCAN,flag)
-				call PlaySoundBJ(gg_snd_BigButtonClick)
-			endif
-			set .visible_flag = flag
-		endmethod
+    stub method openFilter takes Unit caster returns boolean
+      return caster.is_revive
+    endmethod
 
-    method open takes Unit caster returns nothing
-			/*이미 차원문을 연 유닛이 있으면 중단(플레이어별)*/
-			if .freeze_actor > 0 then
-				return
-			endif
-			/*부활 가능한 유닛만 열 수 있음*/
-			if not caster.is_revive then
-				return
-			endif
-			call visibleForPlayer(true)
-			set .freeze_actor = TrashcanFreeze.create(caster)
-		endmethod
-
-    method close takes nothing returns boolean
-			if .visible_flag then
-				call visibleForPlayer(false)
-				return true
-			else
-				return false
-			endif
-		endmethod
+    stub method onVisible takes boolean flag returns nothing
+      call super.onVisible(flag)
+      if flag then
+        call clearCheck()
+        if User.getFocusUnit(.owner) > 0 then
+          call Ability.cancleUnitAbilityAll(User.getFocusUnit(.owner))
+        endif
+      endif
+      if GetLocalPlayer() == .owner then
+        call PlaySoundBJ(gg_snd_BigButtonClick)
+      endif
+    endmethod
 
     method check takes integer slot, boolean flag returns nothing
       set S_CHECKED[(this*CONFIG_ABILITY_SIZE)+slot] = flag
@@ -218,19 +144,15 @@ library Trashcan requires UI, Ability
     endmethod
 
     method buttonClose takes nothing returns nothing
-      if .freeze_actor > 0 then
-          call .freeze_actor.destroy()
-          set .freeze_actor = 0
-        else
-          call visibleForPlayer(false)
-        endif
+      call close()
     endmethod
 
     method buttonConfirm takes nothing returns nothing
       local Unit caster = 0
       local Array newArr
+      local UIPossess actor = getPossessActor()
       local integer i = 0
-			if .freeze_actor > 0 then
+      if actor > 0 then
         set newArr = Array.create()
         loop
           exitwhen i >= CONFIG_ABILITY_SIZE
@@ -245,8 +167,8 @@ library Trashcan requires UI, Ability
           call newArr.destroy()
           return
         else
-          set caster = freeze_actor.caster
-          call freeze_actor.destroy()
+          set caster = actor.caster
+          call close()
           call TrashcanActor.create(caster,newArr)
         endif
 			endif
@@ -254,8 +176,11 @@ library Trashcan requires UI, Ability
 
     /* 버튼클릭시콜백 */
     static method buttonCallback takes nothing returns nothing
-      local thistype this = GetPlayerId(GetTriggerPlayer())
+      local thistype this = getByPlayer(GetTriggerPlayer())
       local integer i = 0
+      if this <= 0 then
+        return
+      endif
       if BlzGetTriggerFrame() == P_BTN_CONFIRM then
         /* 컨펌 */
         call buttonConfirm()
@@ -315,25 +240,9 @@ library Trashcan requires UI, Ability
       set t = null
     endmethod
 
-    /*상위 UI 활성화 시 닫힘*/
-		static method inputLayerChangeCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(EVT_INPUT_LAYER_CHANGE_PLAYER)
-			if this >= CONFIG_PLAYER_MAX then
-				return
-			endif
-			if EVT_INPUT_LAYER_CHANGE_LAYER > CONFIG_INPUT_LAYER_TRASHCAN and /*
-			*/.visible_flag then
-				call DisableTrigger(GetTriggeringTrigger())
-				call visibleForPlayer(false)
-				call EnableTrigger(GetTriggeringTrigger())
-			endif
-		endmethod
-
     static method create takes player p returns thistype
-			local thistype this = GetPlayerId(p)
+			local thistype this = allocate(p,FRAME_TRASHCAN,ENUM_UI_TRASHCAN,CONFIG_INPUT_LAYER_TRASHCAN)
 			local integer i = 0
-			set .visible_flag = false
-      set .freeze_actor = 0
       /*체크상태초기화*/
 			loop
 				exitwhen i >= 10
@@ -351,26 +260,8 @@ library Trashcan requires UI, Ability
 			return this
 		endmethod
 
-    static method endFreezeCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(P_END_FREEZE_CALLBACK_PLAYER)
-			if not IsTriggerEnabled(P_END_FREEZE_CALLBACK) then
-				return
-			endif
-			set .freeze_actor = 0
-			call visibleForPlayer(false)
-		endmethod
-
-    static method onInit takes nothing returns nothing
-			local trigger t = CreateTrigger()
-			/*인풋레이어 변경 시(파워업창 열리면 슬롯체인져를 닫아야함*/
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_INPUT_LAYER_CHANGE)
-			call TriggerAddCondition(t,function thistype.inputLayerChangeCallback)
-      /*얼리기 행위자 소멸 시*/
-			set P_END_FREEZE_CALLBACK = CreateTrigger()
-			call TriggerAddCondition(P_END_FREEZE_CALLBACK,function thistype.endFreezeCallback)
-			/**/
-			set t = null
+    static method getByPlayer takes player p returns thistype
+      return getByPlayerRaw(p,ENUM_UI_TRASHCAN)
 		endmethod
 
   endstruct
@@ -378,9 +269,7 @@ library Trashcan requires UI, Ability
   struct Trashcan extends NPC
 
 		method onInteract takes Unit caster returns nothing
-			if User.getCurrentInputLayer(caster.owner) <= CONFIG_INPUT_LAYER_TRASHCAN then
-				call TrashcanUI(GetPlayerId(caster.owner)).open(caster)
-			endif
+			call TrashcanUI.getByPlayer(caster.owner).openRequest(caster)
 		endmethod
 
 		static method create takes real x, real y returns thistype

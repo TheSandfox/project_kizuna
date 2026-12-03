@@ -28,18 +28,21 @@ library StatIndicator requires UI
 		player owner
 		integer stat_index
 		integer index
-		integer format		/*0 int, 1 real, 2 percent*/
 		Unit target
 	
 		private static framehandle P_BUTTON_CLOSE = null
 	
 		method refresh takes nothing returns nothing
 			local real r = 0.
+			local real value = 0.
+			local integer digitFormat = 0
 			// local real r2 = 0.
 			local string color = ""
 			// local string tooltip = ""
 			// // call BJDebugMsg("옹")
-			set r = .target.getCalculatedStatValue(.stat_index) - .target.getPureStatValue(.stat_index)
+			set value = .target.getCalculatedStatValue(.stat_index)
+			set digitFormat = UDG_STAT_DIGIT_FORMAT[.stat_index]
+			set r = value - .target.getPureStatValue(.stat_index)
 			if r <= -0.01 then
 				/*음수*/
 				set color = "|cffff0000"
@@ -52,21 +55,25 @@ library StatIndicator requires UI
 			endif
 			/*스탯텍스트*/
 			if GetLocalPlayer() == .owner then
-				if .format == 0 then
+				if digitFormat == ENUM_DIGIT_FORMAT_INTEGER then
 					/*정수*/
-					call BlzFrameSetText(P_STAT_VALUE[.index],color+I2S(MathRound(.target.getCalculatedStatValue(.stat_index)))+"|r")
-				elseif .format == 1 then
-					/*소숫점한개*/
-					call BlzFrameSetText(P_STAT_VALUE[.index],color+R2SW(.target.getCalculatedStatValue(.stat_index),1,1)+"|r")
-				elseif .format == 2 then
+					call BlzFrameSetText(P_STAT_VALUE[.index],color+I2S(MathRound(value))+"|r")
+				elseif digitFormat == ENUM_DIGIT_FORMAT_RSW1 then
+					/* 소숫점1 */
+					call BlzFrameSetText(P_STAT_VALUE[.index],color+R2SW(value,1,1)+"|r")
+				elseif digitFormat == ENUM_DIGIT_FORMAT_RSW2 then
+					/* 소숫점2 */
+					call BlzFrameSetText(P_STAT_VALUE[.index],color+R2SW(value,2,2)+"|r")
+				elseif digitFormat == ENUM_DIGIT_FORMAT_PERCENT then
 					/*퍼센트*/
-					call BlzFrameSetText(P_STAT_VALUE[.index],color+I2S(MathRound(.target.getCalculatedStatValue(.stat_index)*100.))+"%|r")
+					call BlzFrameSetText(P_STAT_VALUE[.index],color+I2S(MathRound(value*100.))+"%|r")
 				endif
 			endif
 		endmethod
 	
 		method setTarget takes Unit nt returns nothing
 			set .target = nt
+			call refresh()
 		endmethod
 	
 		/*스탯아이콘 프레임 초기화(최초 1회만 실행)*/
@@ -101,20 +108,11 @@ library StatIndicator requires UI
 			set .owner = owner
 			set .stat_index = stat_index
 			set .index = index
-			/*FORMAT*/
-			if .stat_index == ENUM_STAT_ATTACK_SPEED then
-				set .format = 2
-			elseif .stat_index == ENUM_STAT_HPREGEN or /*
-				*/.stat_index == ENUM_STAT_MPREGEN or /*
-				*/.stat_index == ENUM_STAT_ARMOR_PENET or /*
-				*/.stat_index == ENUM_STAT_MAGIC_PENET then
-				set .format = 1
-			endif
 			return this
 		endmethod
 	
-		static method get takes integer pid, integer index returns thistype
-			return pid*P_STAT_COUNTS + index
+		static method get takes player p, integer slot returns thistype
+			return GetPlayerId(p)*P_STAT_COUNTS + slot
 		endmethod
 	
 		static method onInit takes nothing returns nothing
@@ -131,7 +129,7 @@ library StatIndicator requires UI
 			/*개별스탯아이콘들 리프레시*/
 			loop
 				exitwhen i >= P_STAT_COUNTS
-				call StatItem.get(this,i).setTarget(.target)
+				call StatItem.get(.owner,i).setTarget(.target)
 				set i = i + 1
 			endloop
 		endmethod
