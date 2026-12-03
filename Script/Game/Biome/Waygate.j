@@ -119,12 +119,7 @@ struct WarpWarp extends UnitActor
 
 	struct WarpUI extends PossessiveUI
 
-		private static boolean S_INIT_FRAME = false
 		private static framehandle S_BTN_CLOSE = null
-		
-		stub method openFilter takes Unit caster returns boolean
-			return caster.is_revive
-		endmethod
 
 		stub method onVisible takes boolean flag returns nothing
 			call super.onVisible(flag)
@@ -160,10 +155,6 @@ struct WarpWarp extends UnitActor
 
 		static method create takes player p returns thistype
 			local thistype this = allocate(p,FRAME_WARP_UI,ENUM_UI_WARP_UI,CONFIG_INPUT_LAYER_WARP_UI)
-			if not S_INIT_FRAME then
-				call initFrames()
-				set S_INIT_FRAME = true
-			endif
 			return this
 		endmethod
 

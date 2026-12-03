@@ -1,4 +1,4 @@
-library UIManager requires PowerupUI
+library UIManager requires PowerupUI, Waygate, Trashcan
 
 	struct UIManager extends array
 
@@ -253,6 +253,8 @@ library UIManager requires PowerupUI
 			call PowerupUI.initFrames()
 			call StatIndicator.initFrames()
 			call SlotChanger.initFrames()
+			call WarpUI.initFrames()
+			call TrashcanUI.initFrames()
 		endmethod
 
 	endstruct

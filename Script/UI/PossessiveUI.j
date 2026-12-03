@@ -34,23 +34,33 @@ library PossessiveUI requires UI
 
     /*필수조건*/
     method openFilterRaw takes Unit caster returns boolean
+      /*유효하지 않은 캐스터*/
       if caster <= 0 then
         return false
       endif
+      /*레이어검사*/
       if .input_layer != -1 and User.getCurrentInputLayer(caster.owner) > .input_layer then
+        return false
+      endif
+      /*부활가능한 유닛만 열 수 있음*/
+      if not caster.is_revive then
         return false
       endif
       return openFilter(caster)
     endmethod
 
     method openRequest takes Unit caster returns nothing
+      /*등록된 액터 확인*/
       if LoadInteger(P_HASH,.ui_type_id,0) > 0 then
         return
       endif
+      /*추가조건 검사*/
       if not openFilterRaw(caster) then
         return
       endif
+      /*가시성처리*/
       call visibleForPlayer(true)
+      /*얼리기 액터 생성*/
       if .visible_flag then
         call UIPossess.create(caster,.ui_type_id)
       endif

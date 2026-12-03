@@ -57,7 +57,6 @@ library Trashcan requires UI, Ability, PossessiveUI
 
   struct TrashcanUI extends PossessiveUI
 
-    private static boolean S_ACTIVATED = false
     private static boolean array S_CHECKED
 
     method getCheck takes integer slot returns boolean
@@ -115,10 +114,6 @@ library Trashcan requires UI, Ability, PossessiveUI
         set i = i + 1
       endloop
       call refresh()
-    endmethod
-
-    stub method openFilter takes Unit caster returns boolean
-      return caster.is_revive
     endmethod
 
     stub method onVisible takes boolean flag returns nothing
@@ -249,11 +244,6 @@ library Trashcan requires UI, Ability, PossessiveUI
 				call check(i,false)
 				set i = i + 1
 			endloop
-			/*프레임초기화*/
-			if not S_ACTIVATED then
-				call initFrames()
-				set S_ACTIVATED = true
-			endif
       /**/
       call refresh()
 			/**/
