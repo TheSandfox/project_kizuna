@@ -100,11 +100,8 @@ library UI requires User, Frame, Waygate
 		static Array array S_CLOSEABLE_LIST
 
 		stub method onVisible takes boolean flag returns nothing
-			call BJDebugMsg("onVisible: 컹")
 			if flag then
-				call BJDebugMsg("onVisible: 열림")
 			else
-				call BJDebugMsg("onVisible: 닫힘")
 			endif
 		endmethod
 
@@ -120,14 +117,12 @@ library UI requires User, Frame, Waygate
 			if .visible_flag == flag then
 				return
 			endif
-			call BJDebugMsg("절취선 1")
 			/*열 때만 인풋레이어 확인*/
 			if flag and .input_layer != -1 then
 				if User.getCurrentInputLayer(.owner) > .input_layer then
 					return
 				endif
 			endif
-			call BJDebugMsg("절취선 2")
 			/*소유 플레이어에게 표시*/
 			if GetLocalPlayer() == .owner then
 				call BlzFrameSetVisible(.container,flag)
@@ -147,12 +142,9 @@ library UI requires User, Frame, Waygate
 			else
 				call getPlayerCloseableList(.owner).removeFor(this)
 			endif
-			call BJDebugMsg("절취선 3")
 			set .visible_flag = flag
 			/*onVisible 실행(오버라이드가능)*/
-			call BJDebugMsg("절취선 4")
 			call onVisible(flag)
-			call BJDebugMsg("절취선 5")
 		endmethod
 
 		method switch takes nothing returns nothing
@@ -498,7 +490,7 @@ endlibrary
 //! import "ToastPopup.j"
 //! import "Trashcan.j"
 
-library UIManager
+library UIManager requires PowerupUI
 
 	struct UIManager extends array
 
@@ -506,6 +498,9 @@ library UIManager
 		private static boolean FLAG_FRAME = false
 		
 		Unit target
+		StatIndicator stat_indicator
+		SlotChanger slot_changer
+		PowerupUI powerup_ui
 
 		timer main_timer
 		
@@ -543,11 +538,11 @@ library UIManager
 		endmethod
 
 		method refreshStatIconsTarget takes nothing returns nothing
-			call StatIndicator.getByPlayer(.owner).setTarget(.target)
+			call stat_indicator.setTarget(.target)
 		endmethod
 
 		method refreshStatIcons takes nothing returns nothing
-			call StatIndicator.getByPlayer(.owner).refresh()
+			call stat_indicator.refresh()
 		endmethod
 
 		method refreshAbilityIconsTarget takes nothing returns nothing
@@ -654,7 +649,9 @@ library UIManager
 				set i = i + 1
 			endloop
 			/*UI들*/
-			call StatIndicator.create(p)
+			set .stat_indicator = StatIndicator.create(p)
+			set .slot_changer = SlotChanger.create(p)
+			set .powerup_ui = PowerupUI.create(p)
 			/*외부프레임*/
 			call CloseUI.create(p)
 			call Scouter.create(p)
@@ -677,8 +674,11 @@ library UIManager
 
 		private static method refreshCond takes nothing returns nothing
 			local thistype this = GetPlayerId(EVT_UI_REFRESH_PLAYER)
+			local SlotChanger sc = SlotChanger.getByPlayer(EVT_UI_REFRESH_PLAYER)
 			call refreshAbilityIconsTarget()
-			call SlotChanger(this).stateDefault()
+			if sc > 0 then
+				call sc.stateDefault()
+			endif
 		endmethod
 
 		private static method itemDestroyRespond takes nothing returns nothing
@@ -739,7 +739,9 @@ library UIManager
 
 		static method init takes nothing returns nothing
 			call UI.initGlobalFrames()
+			call PowerupUI.initFrames()
 			call StatIndicator.initFrames()
+			call SlotChanger.initFrames()
 		endmethod
 
 	endstruct

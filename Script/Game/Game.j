@@ -25,14 +25,16 @@ library Game requires Unit, Ability, UIManager
 	struct Game extends array
 
 		static method playerLeave takes nothing returns nothing
-			if PowerupUI(GetPlayerId(GetTriggerPlayer())) > 0 then
-				call PowerupUI(GetPlayerId(GetTriggerPlayer())).destroy()
+			local SlotChanger sc = SlotChanger.getByPlayer(GetTriggerPlayer())
+			local PowerupUI pui = PowerupUI.getByPlayer(GetTriggerPlayer())
+			if pui > 0 then
+				call pui.destroy()
 			endif
 			if UIManager(GetPlayerId(GetTriggerPlayer())) > 0 then
 				call UIManager(GetPlayerId(GetTriggerPlayer())).destroy()
 			endif
-			if SlotChanger(GetPlayerId(GetTriggerPlayer())) > 0 then
-				call SlotChanger(GetPlayerId(GetTriggerPlayer())).destroy()
+			if sc > 0 then
+				call sc.destroy()
 			endif
 			if User.getFocusUnit(GetTriggerPlayer()) > 0 then
 				set User.getFocusUnit(GetTriggerPlayer()).is_revive = false
@@ -80,8 +82,6 @@ library Game requires Unit, Ability, UIManager
 			call PowerupManager.create(p)
 			/*메인 UI*/
 			call UIManager.create(p)
-			call PowerupUI.create(p)
-			call SlotChanger.create(p)
 			call WarpUI.create(p)
 			call ToastPopup.create(p)
 			call TrashcanUI.create(p)

@@ -9,24 +9,26 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		private constant integer P_WIDGET_CONTAINER_WIDTH = 940
 		private constant integer P_WIDGET_CONTAINER_HEIGHT = 368
 		private trigger P_UI_CALLBACK
+		/*파워업 아이템 위젯*/
+		private framehandle array P_WIDGET
+		private framehandle array P_ICON
+		private framehandle array P_BTN
+		private framehandle array P_TYPE_LABEL
+		private framehandle array P_TYPE_LABEL_TEXT
+		private framehandle array P_TITLE
+		private framehandle array P_DESC
 		private trigger P_WIDGET_CALLBACK
 	endglobals
 
 	struct PowerupItemWidget extends array
 
-
 		player owner /*어느 플레이어에게 보여지고있는가*/
 		integer index /*몇 번쨰 칸인지*/
 		PowerupItem target /*겜끝날때까지 안변함*/
 
-		static boolean array P_FRAME_CREATED
-		static framehandle array P_WIDGET
-		static framehandle array P_ICON
-		static framehandle array P_BTN
-		static framehandle array P_TYPE_LABEL
-		static framehandle array P_TYPE_LABEL_TEXT
-		static framehandle array P_TITLE
-		static framehandle array P_DESC
+		static method get takes player p, integer slot returns thistype
+			return GetPlayerId(p) * P_WIDGET_COUNT + slot
+		endmethod
 
 		/*파워업아이템유형 - 어빌리티획득*/
 		method refreshAbility takes integer abilityId returns nothing
@@ -39,7 +41,7 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 				call BlzFrameSetText(P_DESC[.index],Ability.getTypeTooltip(abilityId))
 			endif
 		endmethod
-		
+
 		/*파워업아이템유형 - 스탯증가*/
 		method refreshStat takes integer statIndex returns nothing
 			if GetLocalPlayer() == .owner then
@@ -157,7 +159,7 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 				exitwhen BlzGetTriggerFrame() == P_BTN[j]
 				set j = j + 1
 			endloop
-			set this = GetPlayerId(GetTriggerPlayer()) * P_WIDGET_COUNT + j
+			set this = get(GetTriggerPlayer(),j)
 			/*클릭 시 파워업 적용*/
 			if BlzGetTriggerFrameEvent() == FRAMEEVENT_CONTROL_CLICK then
 				/*j = 눌린 버튼 인덱스임*/
@@ -218,18 +220,13 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 			local PowerupManager p_manager = PowerupManager(GetPlayerId(owner))
 			set .owner = owner
 			set .index = index
-			/*공용프레임 초기화*/
-			if not P_FRAME_CREATED[.index] then
-				call initFrames(.index)
-				set P_FRAME_CREATED[.index] = true
-			endif
 			/*가리키는 파워업아이템 설정*/
 			set .target = p_manager.getPowerupItem(index)
 			return this
 		endmethod
 
 		method destroy takes nothing returns nothing
-			
+
 		endmethod
 
 		static method onInit takes nothing returns nothing
@@ -237,17 +234,12 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 			call TriggerAddCondition(P_WIDGET_CALLBACK,function thistype.press)
 		endmethod
 
-		static method get takes player p, integer index returns thistype
-			return GetPlayerId(p) * P_WIDGET_COUNT + index
-		endmethod
-
 	endstruct
 
-	struct PowerupUI extends array
+	struct PowerupUI extends UI
 
 		private static string array P_NOTICE_COLORS
 		private static integer P_NOTICE_COLORS_COUNT = 16
-		private static boolean P_FRAME_CREATED = false
 		private static framehandle P_FRAME_INFO = null
 		private static framehandle P_FRAME_INFO_TEXT = null
 		private static framehandle P_FRAME_PLACEHOLDER = null
@@ -263,20 +255,15 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		private static real P_FADE_TICK = 0.025
 		private static integer P_FADE_VALUE_PER_TICK = R2I(P_FADE_TICK*(255.0/0.3/* FADETIME */))
 
-		boolean visible_flag
 		timer fade_timer
 		integer fade_value /* MAX 255 */
 		timer notice_timer
 		integer notice_color_index
 
-		method operator owner takes nothing returns player
-			return Player(this)
-		endmethod
-
 		method refresh takes nothing returns nothing
 			local integer i = 0
 			local PowerupItemWidget wd = 0
-			local PowerupManager p_manager = PowerupManager(GetPlayerId(owner))
+			local PowerupManager p_manager = PowerupManager(GetPlayerId(.owner))
 			local Powerup pup = 0
 			/*TODO REDRAW(플레이스홀더, 파워업이름 등..)*/
 			/*파워업 타이틀*/
@@ -375,42 +362,14 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 			endif
 		endmethod
 
-		method visibleForPlayer takes boolean flag returns nothing
-			if .visible_flag != flag then
-				if flag then
-					if User.getCurrentInputLayer(.owner) > CONFIG_INPUT_LAYER_POWERUP_UI then
-						return
-					endif
-					/*CLOSEUI*/
-					// call CloseUI(this).add(CloseUI.ORDER_POWERUP_UI)
-					call refresh()
-					call Ability.cancleUnitAbilityAll(User.getFocusUnit(.owner))
-					call User.addInputLayer(.owner,CONFIG_INPUT_LAYER_POWERUP_UI)
-				else
-					/*CLOSEUI*/
-					// call CloseUI(this).eraseFor(CloseUI.ORDER_POWERUP_UI)
-					call User.removeInputLayer(.owner,CONFIG_INPUT_LAYER_POWERUP_UI)
-				endif
+		stub method onVisible takes boolean flag returns nothing
+			if flag then
+				call Ability.cancleUnitAbilityAll(User.getFocusUnit(.owner))
 			endif
-			set .visible_flag = flag
-			if GetLocalPlayer()==.owner then
+			if GetLocalPlayer() == .owner then
 				call PlaySoundBJ(gg_snd_BigButtonClick)
-				call BlzFrameSetVisible(FRAME_POWERUP_UI,flag)
 				call BlzFrameSetVisible(P_WIDGET_CONTAINER,flag)
 			endif
-		endmethod
-
-		method close takes nothing returns boolean
-			if .visible_flag then
-				call visibleForPlayer(false)
-				return true
-			else
-				return false
-			endif
-		endmethod
-
-		method switch takes nothing returns nothing
-			call visibleForPlayer(not .visible_flag)
 		endmethod
 
 		static method uiCallback takes nothing returns nothing
@@ -419,7 +378,10 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 			local integer i = 0
 			/*UI 여닫 단축키*/
 			if Event.getValue() == ENUM_EVENT_KEYPRESS then
-				set this = GetPlayerId(EVT_KEYPRESS_PLAYER)
+				set this = getByPlayer(EVT_KEYPRESS_PLAYER)
+				if this <= 0 then
+					return
+				endif
 				if EVT_KEYPRESS_KEY == OSKEY_T and EVT_KEYPRESS_PRESS then
 					call switch()
 					return
@@ -427,7 +389,10 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 				return
 			endif
 			/**/
-			set this = GetPlayerId(p)
+			set this = getByPlayer(p)
+			if this <= 0 then
+				return
+			endif
 			if BlzGetTriggerFrame() != null then
 				/*버튼별 분기*/
 				if BlzGetTriggerFrameEvent() == FRAMEEVENT_CONTROL_CLICK then
@@ -444,8 +409,8 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		endmethod
 
 		static method refreshCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(EVT_UI_REFRESH_PLAYER)
-			if this >= CONFIG_PLAYER_MAX then
+			local thistype this = getByPlayer(EVT_UI_REFRESH_PLAYER)
+			if this <= 0 then
 				return
 			endif
 			if not .visible_flag then
@@ -456,8 +421,12 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		endmethod
 
 		static method powerupCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(EVT_POWERUP_PLAYER)
-			local PowerupManager p_manager = PowerupManager(this)
+			local thistype this = getByPlayer(EVT_POWERUP_PLAYER)
+			local PowerupManager p_manager = 0
+			if this <= 0 then
+				return
+			endif
+			set p_manager = PowerupManager(GetPlayerId(.owner))
 			if .visible_flag then
 				if p_manager.size > 0 then
 					/*남은 파워업이 있으면 페이드연출*/
@@ -474,8 +443,12 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		endmethod
 
 		static method powerupAddCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(EVT_POWERUP_PLAYER)
-			local PowerupManager p_manager = PowerupManager(this)
+			local thistype this = getByPlayer(EVT_POWERUP_PLAYER)
+			local PowerupManager p_manager = 0
+			if this <= 0 then
+				return
+			endif
+			set p_manager = PowerupManager(GetPlayerId(.owner))
 			if p_manager.size == 1 then
 				/*없었다가 생긴 케이스*/
 				if .visible_flag then
@@ -490,8 +463,8 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 
 		/*상위 UI 활성화 시 닫힘*/
 		static method inputLayerChangeCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(EVT_INPUT_LAYER_CHANGE_PLAYER)
-			if this >= CONFIG_PLAYER_MAX then
+			local thistype this = getByPlayer(EVT_INPUT_LAYER_CHANGE_PLAYER)
+			if this <= 0 then
 				return
 			endif
 			if EVT_INPUT_LAYER_CHANGE_LAYER > CONFIG_INPUT_LAYER_POWERUP_UI and /*
@@ -503,8 +476,8 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		endmethod
 
 		static method menuButtonCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(GetTriggerPlayer())
-			if this >= CONFIG_PLAYER_MAX then
+			local thistype this = getByPlayer(GetTriggerPlayer())
+			if this <= 0 then
 				return
 			endif
 			call switch()
@@ -513,6 +486,7 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		static method initFrames takes nothing returns nothing
 			local trigger t = null
 			local framehandle f = null
+			local integer i = 0
 			/*트리거*/
 			set P_UI_CALLBACK = CreateTrigger()
 			/*찐 프레임(4:3영역 밖에 배치 불가)*/
@@ -554,28 +528,32 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 			set t = CreateTrigger()
 			call BlzTriggerRegisterFrameEvent(t,BlzGetFrameByName("CPowerupUIButton",0),FRAMEEVENT_CONTROL_CLICK)
 			call TriggerAddCondition(t,function thistype.menuButtonCallback)
+			/*파워업 아이템 위젯 프레임*/
+			loop
+				exitwhen i >= P_WIDGET_COUNT
+				call PowerupItemWidget.initFrames(i)
+				set i = i + 1
+			endloop
 			/**/
 			set t = null
 			set f = null
 		endmethod
 
+		static method getByPlayer takes player p returns thistype
+			return getByPlayerRaw(p,ENUM_UI_POWERUP_UI)
+		endmethod
+
 		static method create takes player p returns thistype
-			local thistype this = GetPlayerId(p)
+			local thistype this = allocate(p,FRAME_POWERUP_UI,ENUM_UI_POWERUP_UI,CONFIG_INPUT_LAYER_POWERUP_UI)
 			local integer i = 0
-			set .visible_flag = false
 			set .notice_color_index = 0
 			/*타이머 생성*/
 			set .fade_timer = Timer.new(this)
 			set .notice_timer = Timer.new(this)
-			/*프레임 초기화*/
-			if not P_FRAME_CREATED then
-				call initFrames()
-				set P_FRAME_CREATED = true
-			endif
 			/*위젯 초기화*/
 			loop
 				exitwhen i >= P_WIDGET_COUNT
-				call PowerupItemWidget.create(Player(this),i)
+				call PowerupItemWidget.create(p,i)
 				set i = i + 1
 			endloop
 			/*리프레시 한 번*/
@@ -584,7 +562,10 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		endmethod
 
 		method destroy takes nothing returns nothing
-
+			call Timer.release(.fade_timer)
+			call Timer.release(.notice_timer)
+			set .fade_timer = null
+			set .notice_timer = null
 		endmethod
 
 		private static method onInit takes nothing returns nothing

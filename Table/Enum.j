@@ -160,6 +160,7 @@ globals
 	constant real ENUM_EVENT_LANDMARK_REBUILD_START = 42
 	constant real ENUM_EVENT_LANDMARK_REBUILD_COMPLETE = 43
 	constant real ENUM_EVENT_GATHER_COMPLETE = 44
+	constant trigger ENUM_EVENT_INPUT_LAYER_OVERWRITE = CreateTrigger()
 	constant integer ENUM_CAST_TYPE_TARGET_LOCATION = 0
 	constant integer ENUM_CAST_TYPE_TARGET_UNIT = 1
 	constant integer ENUM_CAST_TYPE_IMMEDIATE = 2
