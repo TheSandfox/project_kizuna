@@ -116,7 +116,7 @@ struct AbilityIcon extends array
 			endif
 			if .target.getCalculatedMaxCooldown() > 0. then
 				call BlzFrameSetPoint(COOLDOWN_BACKDROP[.index], FRAMEPOINT_TOPRIGHT, ICON_BACKDROP[.index], FRAMEPOINT_BOTTOMRIGHT, /*
-        */ 0., Math.px2Size(ABILITY_ICON_SIZE) * (.target.getUICooldown() /.target.getCalculatedMaxCooldown()))
+        */ 0., Math.px2Size(P_ABILITY_ICON_SIZE) * (.target.getUICooldown() /.target.getCalculatedMaxCooldown()))
 			endif
 			/*디저블 백드롭*/
 			call BlzFrameSetVisible(DISABLED_BACKDROP[.index], not (.target.enableFilter() and .target.useFilterAdditional()))
@@ -128,7 +128,7 @@ struct AbilityIcon extends array
 			call BlzFrameSetText(EXTRA_TEXT[.index], I2S(.target.count))
 			/*게이지*/
 			call BlzFrameSetVisible(GAUGE_BACKDROP[.index], .target.gauge > 0.)
-			call BlzFrameSetPoint(GAUGE_FILL[.index], FRAMEPOINT_BOTTOMRIGHT, GAUGE_BACKDROP[.index], FRAMEPOINT_BOTTOMLEFT, Math.px2Size(ABILITY_ICON_SIZE) *.target.gauge, 0)
+			call BlzFrameSetPoint(GAUGE_FILL[.index], FRAMEPOINT_BOTTOMRIGHT, GAUGE_BACKDROP[.index], FRAMEPOINT_BOTTOMLEFT, Math.px2Size(P_ABILITY_ICON_SIZE) *.target.gauge, 0)
     endif
   endmethod
 
@@ -329,7 +329,7 @@ struct AbilityIcon extends array
 		/*쿨다운*/
     set COOLDOWN_BACKDROP[index] = BlzCreateFrameByType("BACKDROP", "", ICON_CONTAINER[index], "", 0)
     call BlzFrameSetPoint(COOLDOWN_BACKDROP[index], FRAMEPOINT_BOTTOMLEFT, pivot, FRAMEPOINT_BOTTOMLEFT, 0., 0.)
-    call BlzFrameSetPoint(COOLDOWN_BACKDROP[index], FRAMEPOINT_TOPRIGHT, pivot, FRAMEPOINT_BOTTOMLEFT, Math.px2Size(ABILITY_ICON_SIZE), Math.px2Size(ABILITY_ICON_SIZE) / 2)
+    call BlzFrameSetPoint(COOLDOWN_BACKDROP[index], FRAMEPOINT_TOPRIGHT, pivot, FRAMEPOINT_BOTTOMLEFT, Math.px2Size(P_ABILITY_ICON_SIZE), Math.px2Size(P_ABILITY_ICON_SIZE) / 2)
     call BlzFrameSetTexture(COOLDOWN_BACKDROP[index], "Textures\\Black32.blp", 0, true)
     call BlzFrameSetAlpha(COOLDOWN_BACKDROP[index], 128)
     set COOLDOWN_TEXT_BACKDROP[index] = BlzCreateFrameByType("BACKDROP", "", ICON_CONTAINER[index], "", 0)
@@ -353,11 +353,11 @@ struct AbilityIcon extends array
 		/*게이지*/
     set GAUGE_BACKDROP[index] = BlzCreateFrameByType("BACKDROP", "", ICON_CONTAINER[index], "", 0)
     call BlzFrameSetPoint(GAUGE_BACKDROP[index], FRAMEPOINT_TOPLEFT, pivot, FRAMEPOINT_BOTTOMLEFT, 0., 0.)
-    call BlzFrameSetSize(GAUGE_BACKDROP[index], Math.px2Size(ABILITY_ICON_SIZE), Math.px2Size(8))
+    call BlzFrameSetSize(GAUGE_BACKDROP[index], Math.px2Size(P_ABILITY_ICON_SIZE), Math.px2Size(8))
     call BlzFrameSetTexture(GAUGE_BACKDROP[index], "ui\\feedback\\buildprogressbar\\min-hud-human-buildprogressbar-border.blp", 0, true)
     set GAUGE_FILL[index] = BlzCreateFrameByType("BACKDROP", "", GAUGE_BACKDROP[index], "", 0)
     call BlzFrameSetPoint(GAUGE_FILL[index], FRAMEPOINT_TOPLEFT, GAUGE_BACKDROP[index], FRAMEPOINT_TOPLEFT, 0., 0.)
-    call BlzFrameSetSize(GAUGE_FILL[index], Math.px2Size(ABILITY_ICON_SIZE / 2), Math.px2Size(8))
+    call BlzFrameSetSize(GAUGE_FILL[index], Math.px2Size(P_ABILITY_ICON_SIZE / 2), Math.px2Size(8))
     call BlzFrameSetTexture(GAUGE_FILL[index], "ui\\feedback\\buildprogressbar\\min-hud-human-buildprogressbar-fill.blp", 0, true)
 		/*충전량*/
     set EXTRA_BACKDROP[index] = BlzCreateFrameByType("BACKDROP", "", ICON_CONTAINER[index], "", 0)
@@ -373,7 +373,7 @@ struct AbilityIcon extends array
     set WEAPON_PARTICLE[index] = BlzCreateFrameByType("SPRITE", "", ICON_CONTAINER[index], "", 0)
     call BlzFrameSetPoint(WEAPON_PARTICLE[index], FRAMEPOINT_BOTTOMLEFT, ICON_BACKDROP[index], FRAMEPOINT_BOTTOMLEFT, 0., 0.)
     call BlzFrameSetModel(WEAPON_PARTICLE[index], "UI\\Feedback\\ui-weaponabilityparticle.mdl", 0)
-    call BlzFrameSetSize(WEAPON_PARTICLE[index], Math.px2Size(ABILITY_ICON_SIZE), Math.px2Size(ABILITY_ICON_SIZE))
+    call BlzFrameSetSize(WEAPON_PARTICLE[index], Math.px2Size(P_ABILITY_ICON_SIZE), Math.px2Size(P_ABILITY_ICON_SIZE))
     call BlzFrameSetVisible(WEAPON_PARTICLE[index], false)
     /*툴팁*/
     // set TOOLTIP_MOUSEOVER[index] = BlzCreateFrameByType("BUTTON","AbilityIconMouseover"+I2S(index),ICON_CONTAINER[index],"",index)
@@ -388,7 +388,7 @@ struct AbilityIcon extends array
     call BlzFrameSetTexture(TOOLTIP_BACKDROP[index], "replaceabletextures\\teamcolor\\teamcolor24.blp", 0, true)
     set TOOLTIP_TEXT[index] = BlzCreateFrame("MyAbilTooltip", TOOLTIP_CONTAINER[index], 0, 0)
     call BlzFrameSetTextAlignment(TOOLTIP_TEXT[index], TEXT_JUSTIFY_BOTTOM, TEXT_JUSTIFY_LEFT)
-    call BlzFrameSetPoint(TOOLTIP_TEXT[index], FRAMEPOINT_BOTTOM, FRAME_ORIGIN, FRAMEPOINT_BOTTOM, 0., Math.px2Size(ABILITY_TOOLTIP_OFFSET_Y + TOOLTIP_STAT_BONUS_HEIGHT + TOOLTIP_DETAIL_HEIGHT) + 0.005)
+    call BlzFrameSetPoint(TOOLTIP_TEXT[index], FRAMEPOINT_BOTTOM, FRAME_ORIGIN, FRAMEPOINT_BOTTOM, 0., Math.px2Size(P_ABILITY_TOOLTIP_OFFSET_Y + TOOLTIP_STAT_BONUS_HEIGHT + TOOLTIP_DETAIL_HEIGHT) + 0.005)
     set TOOLTIP_HEADER[index] = BlzCreateFrameByType("FRAME", "", TOOLTIP_CONTAINER[index], "", 0)
     call BlzFrameSetPoint(TOOLTIP_HEADER[index], FRAMEPOINT_BOTTOMLEFT, TOOLTIP_TEXT[index], FRAMEPOINT_TOPLEFT, 0., 0.)
     call BlzFrameSetPoint(TOOLTIP_HEADER[index], FRAMEPOINT_TOPRIGHT, TOOLTIP_TEXT[index], FRAMEPOINT_TOPRIGHT, 0., Math.px2Size(TOOLTIP_HEADER_HEIGHT))

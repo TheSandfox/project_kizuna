@@ -179,7 +179,7 @@ library Unit requires UnitData
 			endif
 			if get(CLICK_UNIT) > 0 then
 				call User.setFocusUnit(CLICK_PLAYER,get(CLICK_UNIT))
-				call UI(GetPlayerId(CLICK_PLAYER)).setTarget(get(CLICK_UNIT))
+				call UIManager(GetPlayerId(CLICK_PLAYER)).setTarget(get(CLICK_UNIT))
 			endif
 		endmethod*/
 

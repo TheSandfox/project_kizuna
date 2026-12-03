@@ -330,7 +330,7 @@ library Inventory requires UI, User
 			call BlzFrameSetVisible(.mouseover_above,false)
 			if .dialog_visible then
 				/*CLOSEUI*/
-				call CloseUI(this).eraseFor(CloseUI.ORDER_INVENTORY_DIALOG)
+				// call CloseUI(this).eraseFor(CloseUI.ORDER_INVENTORY_DIALOG)
 			endif
 			set .dialog_visible = false
 		endmethod
@@ -361,7 +361,7 @@ library Inventory requires UI, User
 			call BlzFrameSetVisible(.mouseover_above,GetLocalPlayer() == Player(this))
 			if not .dialog_visible then
 				/*CLOSEUI*/
-				call CloseUI(this).add(CloseUI.ORDER_INVENTORY_DIALOG)
+				// call CloseUI(this).add(CloseUI.ORDER_INVENTORY_DIALOG)
 			endif
 			set .dialog_visible = true
 		endmethod
@@ -525,10 +525,10 @@ library Inventory requires UI, User
 			if .visible_flag != flag then
 				if flag then
 					/*CLOSEUI*/
-					call CloseUI(this).add(CloseUI.ORDER_INVENTORY)
+					// call CloseUI(this).add(CloseUI.ORDER_INVENTORY)
 				else
 					/*CLOSEUI*/
-					call CloseUI(this).eraseFor(CloseUI.ORDER_INVENTORY)
+					// call CloseUI(this).eraseFor(CloseUI.ORDER_INVENTORY)
 				endif
 			endif
 			set .visible_flag = flag

@@ -8,7 +8,7 @@
 //! import "Biome/Biome.j"
 //! import "UserExtraData.j"
 
-library Game requires Unit, Ability, UI
+library Game requires Unit, Ability, UIManager
 
 	globals
 		private trigger LEAVE_TRIGGER = CreateTrigger()	
@@ -28,8 +28,8 @@ library Game requires Unit, Ability, UI
 			if PowerupUI(GetPlayerId(GetTriggerPlayer())) > 0 then
 				call PowerupUI(GetPlayerId(GetTriggerPlayer())).destroy()
 			endif
-			if UI(GetPlayerId(GetTriggerPlayer())) > 0 then
-				call UI(GetPlayerId(GetTriggerPlayer())).destroy()
+			if UIManager(GetPlayerId(GetTriggerPlayer())) > 0 then
+				call UIManager(GetPlayerId(GetTriggerPlayer())).destroy()
 			endif
 			if SlotChanger(GetPlayerId(GetTriggerPlayer())) > 0 then
 				call SlotChanger(GetPlayerId(GetTriggerPlayer())).destroy()
@@ -79,10 +79,9 @@ library Game requires Unit, Ability, UI
 			/*파워업 매니저*/
 			call PowerupManager.create(p)
 			/*메인 UI*/
-			call UI.create(p)
+			call UIManager.create(p)
 			call PowerupUI.create(p)
 			call SlotChanger.create(p)
-			call StatIndicator.create(p)
 			call WarpUI.create(p)
 			call ToastPopup.create(p)
 			call TrashcanUI.create(p)
@@ -92,7 +91,7 @@ library Game requires Unit, Ability, UI
 		static method endSelect takes nothing returns nothing
 			local integer i = 0
 			/*프레임관련*/
-			call UI.init()
+			call UIManager.init()
 			/*카메라*/
 			call Camera.init()
 			/*꿀팁 활성화*/

@@ -276,4 +276,9 @@ globals
 	constant integer ENUM_RECT_23 = 22
 	constant integer ENUM_RECT_24 = 23
 	constant integer ENUM_RECT_25 = 24
+	constant integer ENUM_UI_STAT_INDICATOR = 0
+	constant integer ENUM_UI_SLOT_CHANGER = 1
+	constant integer ENUM_UI_POWERUP_UI = 2
+	constant integer ENUM_UI_TRASHCAN = 3
+	constant integer ENUM_UI_WARP_UI = 4
 endglobals

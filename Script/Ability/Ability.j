@@ -146,7 +146,7 @@ library Ability requires AbilityPrototype
 			if User.getCurrentInputLayer(.owner.owner) == CONFIG_INPUT_LAYER_DEFAULT then
 				if getTypeIsWeapon(.id) then
 					call Ability.setUnitWeaponAbility(.owner,this)
-					call UI(GetPlayerId(.owner.owner)).refreshAbilityIconsTarget()
+					call UIManager(GetPlayerId(.owner.owner)).refreshAbilityIconsTarget()
 					if GetLocalPlayer() == GetTriggerPlayer() then
 						call PlaySoundBJ(gg_snd_AutoCastButtonClick1)
 					endif
@@ -174,7 +174,7 @@ library Ability requires AbilityPrototype
 					/*액티브 어빌리티 우클릭 > 스마트캐스트 설정*/
 					call changeSmart(.smart + 1)
 				endif
-				call UI(GetPlayerId(.owner.owner)).refreshAbilityIconsTarget()
+				call UIManager(GetPlayerId(.owner.owner)).refreshAbilityIconsTarget()
 			// elseif User.getCurrentInputLayer(.owner.owner) == CONFIG_INPUT_LAYER_ABILITY_MANAGER then
 				/*비활성화상태임(조합창에 올릴때 등 액션은 여기에 작성)*/
 				// call AbilityManager(GetPlayerId(.owner.owner)).abilityMixRegisterRequest(this,AbilityMixElement.TYPE_ABILITY)
@@ -218,7 +218,7 @@ library Ability requires AbilityPrototype
 				call .owner.plusBaseStatValue(getTypeBonusStatIndex(id,1),-.stat_bonus2)
 			endif
 			call deactivate()
-			call UI(GetPlayerId(.owner.owner)).refreshAbilityIconsTarget()
+			call UIManager(GetPlayerId(.owner.owner)).refreshAbilityIconsTarget()
 		endmethod
 
 		method sell takes nothing returns nothing

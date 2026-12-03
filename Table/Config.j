@@ -26,6 +26,7 @@ globals
 	constant integer CONFIG_ABILITY_ID_CLASS_INTERACTIVE = 'Axx6'
 	constant integer CONFIG_ABILITY_ID_STOP = 'Axx7'
 	constant integer CONFIG_ABILITY_ID_CLASS_NONUNIT = 'Axx8'
+	constant integer CONFIG_INPUT_LAYER_STAT_INDICATOR = -1
 	constant integer CONFIG_INPUT_LAYER_DEFAULT = 0
 	constant integer CONFIG_INPUT_LAYER_SLOT_CHANGER = 1
 	constant integer CONFIG_INPUT_LAYER_POWERUP_UI = 2

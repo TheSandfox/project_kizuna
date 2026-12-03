@@ -382,13 +382,13 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 						return
 					endif
 					/*CLOSEUI*/
-					call CloseUI(this).add(CloseUI.ORDER_POWERUP_UI)
+					// call CloseUI(this).add(CloseUI.ORDER_POWERUP_UI)
 					call refresh()
 					call Ability.cancleUnitAbilityAll(User.getFocusUnit(.owner))
 					call User.addInputLayer(.owner,CONFIG_INPUT_LAYER_POWERUP_UI)
 				else
 					/*CLOSEUI*/
-					call CloseUI(this).eraseFor(CloseUI.ORDER_POWERUP_UI)
+					// call CloseUI(this).eraseFor(CloseUI.ORDER_POWERUP_UI)
 					call User.removeInputLayer(.owner,CONFIG_INPUT_LAYER_POWERUP_UI)
 				endif
 			endif

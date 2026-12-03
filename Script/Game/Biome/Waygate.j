@@ -162,14 +162,14 @@ struct WarpWarp extends UnitActor
 				if flag then
 					if User.getCurrentInputLayer(.owner) <= CONFIG_INPUT_LAYER_WARP_UI then
 						/*열림*/
-						call CloseUI(this).add(CloseUI.ORDER_WARP)
+						// call CloseUI(this).add(CloseUI.ORDER_WARP)
 						call User.addInputLayer(.owner,CONFIG_INPUT_LAYER_WARP_UI)
 					else
 						return
 					endif
 				else
 					/*닫힘*/
-					call CloseUI(this).eraseFor(CloseUI.ORDER_WARP)
+					// call CloseUI(this).eraseFor(CloseUI.ORDER_WARP)
 					call User.removeInputLayer(.owner,CONFIG_INPUT_LAYER_WARP_UI)
 					if .freeze_actor > 0 then
 						call DisableTrigger(P_END_FREEZE_CALLBACK)

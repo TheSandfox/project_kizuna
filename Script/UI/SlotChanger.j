@@ -156,7 +156,7 @@ library SlotChanger requires UI
 						endif
 						call EnableTrigger(.keypress_trigger)
 						/*CLOSEUI*/
-						call CloseUI(this).add(CloseUI.ORDER_SLOT_CHANGER)
+						// call CloseUI(this).add(CloseUI.ORDER_SLOT_CHANGER)
 						call User.addInputLayer(.owner,CONFIG_INPUT_LAYER_SLOT_CHANGER)
 					else
 						return
@@ -165,7 +165,7 @@ library SlotChanger requires UI
 					/*닫힘*/
 					call DisableTrigger(.keypress_trigger)
 					/*CLOSEUI*/
-					call CloseUI(this).eraseFor(CloseUI.ORDER_SLOT_CHANGER)
+					// call CloseUI(this).eraseFor(CloseUI.ORDER_SLOT_CHANGER)
 					call User.removeInputLayer(.owner,CONFIG_INPUT_LAYER_SLOT_CHANGER)
 				endif
 				// call User.enableAbilityHotkey(.owner,not flag)
@@ -206,7 +206,7 @@ library SlotChanger requires UI
 			/**/set EVT_UI_REFRESH_PLAYER = .owner
 			/**/call Event.activate(ENUM_EVENT_ABILITY_UI_REFRESH)
 			/**/set EVT_UI_REFRESH_PLAYER = null
-			// call UI(GetPlayerId(.owner)).refreshAbilityIconsTarget()
+			// call UIManager(GetPlayerId(.owner)).refreshAbilityIconsTarget()
 			// call stateDefault()
 		endmethod
 

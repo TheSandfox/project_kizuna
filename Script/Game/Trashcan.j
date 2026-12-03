@@ -160,7 +160,7 @@ library Trashcan requires UI, Ability
 							call Ability.cancleUnitAbilityAll(User.getFocusUnit(.owner))
 						endif
 						/*CLOSEUI*/
-						call CloseUI(this).add(CloseUI.ORDER_TRASHCAN)
+						// call CloseUI(this).add(CloseUI.ORDER_TRASHCAN)
 						call User.addInputLayer(.owner,CONFIG_INPUT_LAYER_TRASHCAN)
 					else
 						return
@@ -168,7 +168,7 @@ library Trashcan requires UI, Ability
 				else
 					/*닫힘*/
 					/*CLOSEUI*/
-					call CloseUI(this).eraseFor(CloseUI.ORDER_TRASHCAN)
+					// call CloseUI(this).eraseFor(CloseUI.ORDER_TRASHCAN)
 					call User.removeInputLayer(.owner,CONFIG_INPUT_LAYER_TRASHCAN)
           if .freeze_actor > 0 then
             call DisableTrigger(P_END_FREEZE_CALLBACK)
