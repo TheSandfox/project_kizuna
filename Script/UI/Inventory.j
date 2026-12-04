@@ -31,6 +31,8 @@ library Inventory requires UI, User
 
 		static method onInit takes nothing returns nothing
 			local integer i = 0
+			call Event.addAction(ENUM_EVENT_ITEM_DESTROY,function thistype.consumeRespond)
+			call Event.addAction(ENUM_EVENT_ITEM_PICK,function thistype.itemPick)
 			loop
 				exitwhen i >= CONFIG_PLAYER_MAX
 				set DISABLE_DROP[i] = 0
@@ -705,7 +707,6 @@ library Inventory requires UI, User
 
 		static method init takes nothing returns nothing
 			local integer i = 0
-			local trigger t = null
 			set INVENTORY_CLOSE_BUTTON = BlzCreateFrame("GenericCloseButton",FRAME_INVENTORY,0,0)
 			call BlzFrameSetPointPixel(INVENTORY_CLOSE_BUTTON,FRAMEPOINT_TOPRIGHT,FRAME_INVENTORY,FRAMEPOINT_TOPRIGHT,-16,-16)
 			//! runtextmacro triggerRegisterFrameEventSimple("INVENTORY_ICON_RESET_FOCUS","INVENTORY_CLOSE_BUTTON")
@@ -735,13 +736,6 @@ library Inventory requires UI, User
 			endloop
 			call TriggerAddCondition(INVENTORY_ICON_RESET_FOCUS,function Frame.resetFocus)
 			call TriggerAddCondition(INVENTORY_GENERIC_FRAME_TRIGGER,function thistype.genericFrameCallback)
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_ITEM_DESTROY)
-			call TriggerAddCondition(t,function thistype.consumeRespond)
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_ITEM_PICK)
-			call TriggerAddCondition(t,function thistype.itemPick)
-			set t = null
 		endmethod	
 
 	endstruct

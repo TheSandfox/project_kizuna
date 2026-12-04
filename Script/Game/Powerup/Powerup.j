@@ -257,7 +257,7 @@ library Powerup initializer init requires Object, Ability, User, Table
       endif
       set EVT_POWERUP_ADD_PLAYER = .owner
       set EVT_POWERUP_ADD_UNIT = focusUnit
-      call Event.activate(ENUM_EVENT_POWERUP_ADD)
+      call Event.execute(ENUM_EVENT_POWERUP_ADD)
     endmethod
 
     /*첫 칸의 파워업 제거하고 땡겨오기*/
@@ -300,7 +300,7 @@ library Powerup initializer init requires Object, Ability, User, Table
       if result then
         set EVT_POWERUP_PLAYER = .owner
         set EVT_POWERUP_UNIT = target
-        call Event.activate(ENUM_EVENT_POWERUP)
+        call Event.execute(ENUM_EVENT_POWERUP)
         if GetLocalPlayer() == .owner then
           call PlaySoundBJ(gg_snd_BigButtonClick)
         endif
@@ -309,7 +309,7 @@ library Powerup initializer init requires Object, Ability, User, Table
       set EVT_UI_REFRESH_ABILITY = -1
       set EVT_UI_REFRESH_PLAYER = .owner
       set EVT_UI_REFRESH_SLOT = -1
-      call Event.activate(ENUM_EVENT_ABILITY_UI_REFRESH)
+      call Event.execute(ENUM_EVENT_ABILITY_UI_REFRESH)
     endmethod
 
     method isEmpty takes nothing returns boolean
@@ -373,12 +373,7 @@ library Powerup initializer init requires Object, Ability, User, Table
     endmethod
 
     private static method onInit takes nothing returns nothing
-      local trigger t = null
-      /*유닛 레벨업 시*/
-      set t = CreateTrigger()
-      call Event.register(t,ENUM_EVENT_LEVEL)
-      call TriggerAddCondition(t,function thistype.levelCallback)
-      set t = null
+      call Event.addAction(ENUM_EVENT_LEVEL,function thistype.levelCallback)
     endmethod
 
   endstruct

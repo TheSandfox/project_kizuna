@@ -229,22 +229,12 @@ library UIManager requires PowerupUI, Waygate, Trashcan
 		endmethod
 
 		private static method onInit takes nothing returns nothing
-			local trigger t = null
 			set P_ESC_TRIGGER = CreateTrigger()
 			call TriggerAddCondition(P_ESC_TRIGGER,function thistype.act)
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_ERROR)
-			call TriggerAddCondition(t,function thistype.errorCallback)
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_ABILITY_UI_REFRESH)
-			call TriggerAddCondition(t,function thistype.refreshCond)
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_RIDING)
-			call TriggerAddCondition(t,function thistype.ridingCallback)
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_GRABBING)
-			call TriggerAddCondition(t,function thistype.grabbingCallback)
-			set t = null
+			call Event.addAction(ENUM_EVENT_ERROR,function thistype.errorCallback)
+			call Event.addAction(ENUM_EVENT_ABILITY_UI_REFRESH,function thistype.refreshCond)
+			call Event.addAction(ENUM_EVENT_RIDING,function thistype.ridingCallback)
+			call Event.addAction(ENUM_EVENT_GRABBING,function thistype.grabbingCallback)
 		endmethod
 
 

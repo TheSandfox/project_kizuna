@@ -123,7 +123,7 @@ library Tombstone
 			endif
 		endmethod
 
-		static method initEventActions takes nothing returns nothing
+		static method onInit takes nothing returns nothing
 			call Event.addAction(ENUM_EVENT_DEATH,function thistype.death)
 			call Event.addAction(ENUM_EVENT_REVIVE,function thistype.revive)
 			call Event.addAction(ENUM_EVENT_DECAY,function thistype.decay)

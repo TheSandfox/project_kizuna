@@ -44,7 +44,7 @@ library CharacterSelect requires UnitData
 			local integer i = 0
 			local trigger t = CreateTrigger()
 			/* TODO Game 객체의 초기화 실행*/
-			call Event.activate(ENUM_EVENT_CHARACTERSELECT_END)
+			call Event.execute(ENUM_EVENT_CHARACTERSELECT_END)
 			call DestroyTrigger(GetTriggeringTrigger())
 			/* 페이드 프레임 제거 타이머 작동 */
 			call TriggerRegisterTimerEvent(t,2.,false)

@@ -59,8 +59,6 @@ struct AbilityIcon extends array
 	private static trigger array BTN_TRIGGER[CONFIG_ABILITY_SIZE]
   private static boolean array FLAG_FRAME[CONFIG_ABILITY_SIZE]
 
-	static trigger REFRESH = null
-
   integer index
   boolean mouse_in
 	player owner
@@ -572,9 +570,7 @@ struct AbilityIcon extends array
 			set FLAG_FRAME[i] = false
 			set i = i + 1
 		endloop
-		set REFRESH = CreateTrigger()
-		call Event.register(REFRESH, ENUM_EVENT_ABILITY_UI_REFRESH)
-		call TriggerAddCondition(REFRESH, function thistype.forceRefresh)
+		call Event.addAction(ENUM_EVENT_ABILITY_UI_REFRESH,function thistype.forceRefresh)
   endmethod
 
 endstruct

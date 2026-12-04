@@ -159,6 +159,9 @@ library Summon requires Unit
 
 		private static method deathCallback takes nothing returns nothing
 			local thistype this = 0
+			if not IsTriggerEnabled(DEATH_TRIGGER) then
+				return
+			endif
 			if UnitClass(EVT_DEATH_UNIT).isClass(ENUM_UNIT_CLASS_SUMMON) then
 				set this = EVT_DEATH_UNIT
 				call summonDeathEssential()
@@ -171,8 +174,7 @@ library Summon requires Unit
 			set MAIN_TIMER = Timer.new(0)
 			set MAIN_ARRAY = Array.create()
 			set DEATH_TRIGGER = CreateTrigger()
-			call Event.register(DEATH_TRIGGER,ENUM_EVENT_BEFORE_DEATH)
-			call TriggerAddCondition(DEATH_TRIGGER,function thistype.deathCallback)
+			call Event.addAction(ENUM_EVENT_BEFORE_DEATH,function thistype.deathCallback)
 			call DisableTrigger(DEATH_TRIGGER)
 		endmethod
 

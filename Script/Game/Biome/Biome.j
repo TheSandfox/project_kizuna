@@ -232,20 +232,15 @@ library Biome requires MonsterCamp, Powerup
     static method init takes nothing returns nothing
       local thistype newBiome = 0
       local thistype prevBiome
-      local trigger t = null
       /*의존성*/
       call Waygate.init()
       call MonsterCamp.init()
       call MonsterReward.init()
       call Landmark.init()
       /*콜백 - 랜드마크재건시작*/
-      set t = CreateTrigger()
-      call Event.register(t,ENUM_EVENT_LANDMARK_REBUILD_START)
-      call TriggerAddCondition(t,function thistype.landmarkRebuildStartCallback)
+      call Event.addAction(ENUM_EVENT_LANDMARK_REBUILD_START,function thistype.landmarkRebuildStartCallback)
       /*콜백 - 랜드마크재건완료*/
-      set t = CreateTrigger()
-      call Event.register(t,ENUM_EVENT_LANDMARK_REBUILD_COMPLETE)
-      call TriggerAddCondition(t,function thistype.landmarkRebuildCompleteCallback)
+      call Event.addAction(ENUM_EVENT_LANDMARK_REBUILD_COMPLETE,function thistype.landmarkRebuildCompleteCallback)
       /*초기바이옴(임시)*/
       /*시작마을*/
       set newBiome = Biome.create(ENUM_BIOME_STARTER,1,UDG_RECT_RECT[ENUM_RECT_11],null)
@@ -266,8 +261,6 @@ library Biome requires MonsterCamp, Powerup
       /*언데드*/
       set newBiome = Biome.create(ENUM_BIOME_UNDEAD,20,UDG_RECT_RECT[ENUM_RECT_15],UDG_RECT_RECT[ENUM_RECT_10])
 			set prevBiome.next_biome = newBiome
-      /**/
-      set t = null
     endmethod
 
   endstruct

@@ -63,7 +63,7 @@ library Landmark requires Workable
     method onProgressStart takes Unit caster returns nothing
       set EVT_LANDMARK_REBUILD_UNIT = caster /*재건하는놈*/
       set EVT_LANDMARK_REBUILD_LANDMARK = this /*랜드마크 인스턴스*/
-      call Event.activate(ENUM_EVENT_LANDMARK_REBUILD_START)
+      call Event.execute(ENUM_EVENT_LANDMARK_REBUILD_START)
     endmethod
 
     method onProgressComplete takes Unit caster returns nothing
@@ -78,7 +78,7 @@ library Landmark requires Workable
       /*재건완료 콜백 실행*/
       set EVT_LANDMARK_REBUILD_UNIT = caster /*재건하는놈*/
       set EVT_LANDMARK_REBUILD_LANDMARK = this /*랜드마크 인스턴스*/
-      call Event.activate(ENUM_EVENT_LANDMARK_REBUILD_COMPLETE)
+      call Event.execute(ENUM_EVENT_LANDMARK_REBUILD_COMPLETE)
     endmethod
 
     method onProgress takes nothing returns nothing

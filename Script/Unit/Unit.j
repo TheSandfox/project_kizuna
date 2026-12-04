@@ -183,16 +183,10 @@ library Unit requires UnitPrototype
 			endif
 		endmethod*/
 
-		static method initEventActions takes nothing returns nothing
+		static method onInit takes nothing returns nothing
 			call Event.addAction(ENUM_EVENT_LEVEL,function thistype.onLevel)
 			call Event.addAction(ENUM_EVENT_HEAL_LAST,function thistype.loveHealCallback)
 			call Event.addAction(ENUM_EVENT_SHIELD_LAST,function thistype.loveShieldCallback)
-		endmethod
-
-		static method onInit takes nothing returns nothing
-			/*set UNIT_SELECT = CreateTrigger()
-			call Event.triggerRegisterGenericClick(UNIT_SELECT)
-			call TriggerAddCondition(UNIT_SELECT,function thistype.customSelect)*/
 		endmethod
 
 	endstruct

@@ -8,7 +8,6 @@ library Undead requires Unit
 		public integer CREATE_POSITION = 0
 		public integer LAST_CREATED = 0
 
-		trigger UNREGISTER_GROUP = null
 		public group GROUP = null
 		private boolean HELPCALL_PREVENT_LOOP = false
 	endglobals
@@ -270,6 +269,9 @@ library Undead requires Unit
 
 		static method cond takes nothing returns nothing
 			local thistype this = 0
+			if not IsTriggerEnabled(DAMAGE_TRIGGER) then
+				return
+			endif
 			if Unit(EVT_DAMAGE_ATTACKER).class == "Undead" then
 				set this = EVT_DAMAGE_ATTACKER
 			elseif Unit(EVT_DAMAGE_TARGET).class == "Undead" then
@@ -346,12 +348,9 @@ library Undead requires Unit
 
 		static method onInit takes nothing returns nothing
 			set GROUP = Group.new()
-			set UNREGISTER_GROUP = CreateTrigger()
-			call Event.register(UNREGISTER_GROUP,ENUM_EVENT_UNREGISTER_GROUP)
-			call TriggerAddCondition(UNREGISTER_GROUP,function thistype.unregister2)
+			call Event.addAction(ENUM_EVENT_UNREGISTER_GROUP,function thistype.unregister2)
 			set DAMAGE_TRIGGER = CreateTrigger()
-			call Event.register(DAMAGE_TRIGGER,ENUM_EVENT_DAMAGE_BEFORE_HPREDUCE)
-			call TriggerAddCondition(DAMAGE_TRIGGER,function thistype.cond)
+			call Event.addAction(ENUM_EVENT_DAMAGE_BEFORE_HPREDUCE,function thistype.cond)
 			call DisableTrigger(DAMAGE_TRIGGER)
 		endmethod
 

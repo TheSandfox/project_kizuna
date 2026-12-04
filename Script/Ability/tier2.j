@@ -1901,7 +1901,7 @@ scope Ability20h0 initializer init
 				set EVT_UI_REFRESH_PLAYER = .owner.owner
 				set EVT_UI_REFRESH_SLOT = -1
 				set EVT_UI_REFRESH_ABILITY = this
-				call Event.activate(ENUM_EVENT_ABILITY_UI_REFRESH)
+				call Event.execute(ENUM_EVENT_ABILITY_UI_REFRESH)
 				set EVT_UI_REFRESH_ABILITY = 0
 			endmethod
 
@@ -2363,7 +2363,7 @@ scope Ability20j0 initializer init
 				set EVT_UI_REFRESH_PLAYER = .owner.owner
 				set EVT_UI_REFRESH_SLOT = -1
 				set EVT_UI_REFRESH_ABILITY = this
-				call Event.activate(ENUM_EVENT_ABILITY_UI_REFRESH)
+				call Event.execute(ENUM_EVENT_ABILITY_UI_REFRESH)
 				set EVT_UI_REFRESH_ABILITY = 0
 			endmethod
 
@@ -2545,7 +2545,7 @@ scope Ability20k0 initializer init
 				set EVT_UI_REFRESH_PLAYER = .owner.owner
 				set EVT_UI_REFRESH_SLOT = -1
 				set EVT_UI_REFRESH_ABILITY = this
-				call Event.activate(ENUM_EVENT_ABILITY_UI_REFRESH)
+				call Event.execute(ENUM_EVENT_ABILITY_UI_REFRESH)
 				set EVT_UI_REFRESH_ABILITY = 0
 			endmethod
 

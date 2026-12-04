@@ -136,7 +136,6 @@ library Scouter
 		private static constant integer MY_NAME_HEIGHT = (64+16+16) - 16 - 16 - 16 - 16
 
 		static boolean INIT = false
-		static trigger CLICK_TRIGGER = null
 
 		timer main_timer
 		boolean timer_running
@@ -261,10 +260,7 @@ library Scouter
 		endmethod
 
 		static method initFrames takes nothing returns nothing
-			/*트리거*/
-			set CLICK_TRIGGER = CreateTrigger()
-			call Event.register(CLICK_TRIGGER,ENUM_EVENT_CLICK)
-			call TriggerAddCondition(CLICK_TRIGGER,function thistype.clickCallback)
+			call Event.addAction(ENUM_EVENT_CLICK,function thistype.clickCallback)
 			/*컨테이너*/
 			set MY_CONTAINER = BlzCreateFrame("MBEdge",FRAME_GAME_UI[CONFIG_FRAME_LEVEL_BASIC],0,0)
 			call BlzFrameSetSizePixel(MY_CONTAINER,WIDTH,HEIGHT)

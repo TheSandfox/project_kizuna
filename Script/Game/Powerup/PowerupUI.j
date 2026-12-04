@@ -387,20 +387,6 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		static method uiCallback takes nothing returns nothing
 			local thistype this = 0
 			local player p = GetTriggerPlayer()
-			local integer i = 0
-			/*UI 여닫 단축키*/
-			if Event.getValue() == ENUM_EVENT_KEYPRESS then
-				set this = getByPlayer(EVT_KEYPRESS_PLAYER)
-				if this <= 0 then
-					return
-				endif
-				if EVT_KEYPRESS_KEY == OSKEY_T and EVT_KEYPRESS_PRESS then
-					call switch()
-					return
-				endif
-				return
-			endif
-			/**/
 			set this = getByPlayer(p)
 			if this <= 0 then
 				return
@@ -417,6 +403,13 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 						return
 					endif
 				endif
+			endif
+		endmethod
+
+		static method keypressCallback takes nothing returns nothing
+			local thistype this = getByPlayer(EVT_KEYPRESS_PLAYER)
+			if this > 0 and EVT_KEYPRESS_KEY == OSKEY_T and EVT_KEYPRESS_PRESS then
+				call switch()
 			endif
 		endmethod
 
@@ -521,7 +514,7 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 			call BlzTriggerRegisterFrameEvent(P_UI_CALLBACK,P_FRAME_BTN_CLOSE,FRAMEEVENT_CONTROL_CLICK)
 			call BlzTriggerRegisterFrameEvent(P_UI_CALLBACK,P_FRAME_BTN_CLOSE_SECONDARY,FRAMEEVENT_CONTROL_CLICK)
 			call TriggerAddCondition(P_UI_CALLBACK,function thistype.uiCallback)
-			call Event.register(P_UI_CALLBACK,ENUM_EVENT_KEYPRESS)
+			call Event.addAction(ENUM_EVENT_KEYPRESS,function thistype.keypressCallback)
 			/*메뉴버튼클릭*/
 			set t = CreateTrigger()
 			call BlzTriggerRegisterFrameEvent(t,BlzGetFrameByName("CPowerupUIButton",0),FRAMEEVENT_CONTROL_CLICK)
@@ -567,7 +560,6 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 		endmethod
 
 		private static method onInit takes nothing returns nothing
-			local trigger t
 			/*랜덤색상초기화*/
 			set P_NOTICE_COLORS[0]  = "|cffff0000"
 			set P_NOTICE_COLORS[1]  = "|cffff2424"
@@ -585,20 +577,9 @@ library PowerupUI requires UI, Ability, Unit, Powerup
 			set P_NOTICE_COLORS[13] = "|cffff4949"
 			set P_NOTICE_COLORS[14] = "|cffff2424"
 			set P_NOTICE_COLORS[15] = "|cffff0000"
-			/*UI리프레시*/
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_ABILITY_UI_REFRESH)
-			call TriggerAddCondition(t,function thistype.refreshCallback)
-			/*파워업 시 페이드*/
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_POWERUP)
-			call TriggerAddCondition(t,function thistype.powerupCallback)
-			/*파워업 획득 시 페이드*/
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_POWERUP_ADD)
-			call TriggerAddCondition(t,function thistype.powerupAddCallback)
-			/**/
-			set t = null
+			call Event.addAction(ENUM_EVENT_ABILITY_UI_REFRESH,function thistype.refreshCallback)
+			call Event.addAction(ENUM_EVENT_POWERUP,function thistype.powerupCallback)
+			call Event.addAction(ENUM_EVENT_POWERUP_ADD,function thistype.powerupAddCallback)
 		endmethod
 
 	endstruct

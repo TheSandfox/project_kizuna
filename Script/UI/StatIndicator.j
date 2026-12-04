@@ -195,11 +195,7 @@ library StatIndicator requires UI
 		endmethod
 
 		static method onInit takes nothing returns nothing
-			local trigger t = null
-			/*단축키 콜백*/
-			set t = CreateTrigger()
-			call TriggerAddCondition(t,function thistype.keypressCallback)
-			call Event.register(t,ENUM_EVENT_KEYPRESS)
+			call Event.addAction(ENUM_EVENT_KEYPRESS,function thistype.keypressCallback)
 			/*스탯인덱스 매핑*/
 			set P_STAT_MAPPING[0] = ENUM_STAT_MAXHP
 			set P_STAT_MAPPING[1] = ENUM_STAT_HPREGEN
@@ -223,8 +219,6 @@ library StatIndicator requires UI
 			set P_STAT_MAPPING[19] = ENUM_STAT_ATTACK_SPEED
 			set P_STAT_MAPPING[20] = ENUM_STAT_ATTACK_RANGE
 			set P_STAT_COUNTS = 21
-			/**/
-			set t = null
 		endmethod
 
 	endstruct

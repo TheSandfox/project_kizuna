@@ -265,10 +265,7 @@ library MonsterCamp initializer init requires Monster
     endmethod
 
     static method init takes nothing returns nothing
-      local trigger t = CreateTrigger()
-      call Event.register(t,ENUM_EVENT_DEATH)
-      call TriggerAddCondition(t,function thistype.deathCallback)
-      set t = null
+      call Event.addAction(ENUM_EVENT_DEATH,function thistype.deathCallback)
     endmethod
 
   endstruct

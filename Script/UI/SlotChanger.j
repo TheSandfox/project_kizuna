@@ -175,7 +175,7 @@ library SlotChanger requires UI
 				set i = i + 1
 			endloop
 			/**/set EVT_UI_REFRESH_PLAYER = .owner
-			/**/call Event.activate(ENUM_EVENT_ABILITY_UI_REFRESH)
+			/**/call Event.execute(ENUM_EVENT_ABILITY_UI_REFRESH)
 			/**/set EVT_UI_REFRESH_PLAYER = null
 			// call UIManager(GetPlayerId(.owner)).refreshAbilityIconsTarget()
 			// call stateDefault()
@@ -205,20 +205,6 @@ library SlotChanger requires UI
 			local thistype this = 0
 			local player p = GetTriggerPlayer()
 			local integer i = 0
-			if Event.getValue() == ENUM_EVENT_KEYPRESS then
-				set this = getByPlayer(EVT_KEYPRESS_PLAYER)
-				if this <= 0 then
-					return
-				endif
-				if EVT_KEYPRESS_KEY == UDG_MENU_HOTKEY[ENUM_MENU_SLOT_CHANGER] and EVT_KEYPRESS_PRESS then
-					if .state == 2 and .visible_flag then
-						call confirm()
-					endif
-					call switch()
-					return
-				endif
-				return
-			endif
 			set this = getByPlayer(p)
 			if this <= 0 then
 				return
@@ -249,6 +235,19 @@ library SlotChanger requires UI
 					set i = i + 1
 				endloop
 				return
+			endif
+		endmethod
+
+		static method keypressAction takes nothing returns nothing
+			local thistype this = getByPlayer(EVT_KEYPRESS_PLAYER)
+			if this <= 0 then
+				return
+			endif
+			if EVT_KEYPRESS_KEY == UDG_MENU_HOTKEY[ENUM_MENU_SLOT_CHANGER] and EVT_KEYPRESS_PRESS then
+				if .state == 2 and .visible_flag then
+					call confirm()
+				endif
+				call switch()
 			endif
 		endmethod
 
@@ -349,12 +348,7 @@ library SlotChanger requires UI
 		endmethod
 
 		static method onInit takes nothing returns nothing
-			local trigger t = CreateTrigger()
-			/*키입력*/
-			call Event.register(t,ENUM_EVENT_KEYPRESS)
-			call TriggerAddCondition(t,function thistype.act)
-			/**/
-			set t = null
+			call Event.addAction(ENUM_EVENT_KEYPRESS,function thistype.keypressAction)
 		endmethod
 
 	endstruct

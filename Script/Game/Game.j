@@ -115,9 +115,6 @@ library Game requires Unit, Ability, UIManager, Waygate, Trashcan
 
 		/*시간차 게임초기화 콜백*/
 		private static method start takes nothing returns nothing
-			local Unit u = 0
-			local trigger t = null
-			local integer i = 0
 			// if GAME_DEBUG then
 				call endSelect()
 			// else
@@ -125,7 +122,6 @@ library Game requires Unit, Ability, UIManager, Waygate, Trashcan
 				// call CharacterSelect.init()
 			// endif
 			call DestroyTrigger(GetTriggeringTrigger())
-			set t = null
 		endmethod
 
 		/*동맹초기화*/
@@ -155,9 +151,7 @@ library Game requires Unit, Ability, UIManager, Waygate, Trashcan
 			call TriggerAddAction(t,function thistype.start)
 			/*ENDSELCT 리스너*/
 			static if not GAME_DEBUG then
-				set t = CreateTrigger()
-				call Event.register(t,ENUM_EVENT_CHARACTERSELECT_END)
-				call TriggerAddAction(t,function thistype.endSelect)
+				call Event.addAction(ENUM_EVENT_CHARACTERSELECT_END,function thistype.endSelect)
 			endif
 			/*TOC가져오기*/
 			call BlzLoadTOCFile("ui\\framedef\\myframes\\MyFrames.toc")
