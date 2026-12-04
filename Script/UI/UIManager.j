@@ -213,28 +213,12 @@ library UIManager requires PowerupUI, Waygate, Trashcan
 			endif
 		endmethod
 
-		private static method grabbingCallback takes nothing returns nothing
-			local thistype this = GetPlayerId(Unit_prototype(EVT_GRABBING_CASTER).owner)
-			if GetLocalPlayer() == Player(this) then
-				if EVT_GRABBING_FLAG then
-					if EVT_GRABBING_REFRESH_UI then
-						call BlzFrameSetTexture(FRAME_UNGRAB_ICON_BACKDROP,"ReplaceableTextures\\CommandButtons\\BTNPickUpItem.blp",0,true)
-					else
-						call BlzFrameSetTexture(FRAME_UNGRAB_ICON_BACKDROP,"ReplaceableTextures\\CommandButtonsDisabled\\DISBTNPickUpItem.blp",0,true)
-					endif
-				else
-					call BlzFrameSetTexture(FRAME_UNGRAB_ICON_BACKDROP,"ReplaceableTextures\\CommandButtonsDisabled\\DISBTNPickUpItem.blp",0,true)
-				endif
-			endif
-		endmethod
-
 		private static method onInit takes nothing returns nothing
 			set P_ESC_TRIGGER = CreateTrigger()
 			call TriggerAddCondition(P_ESC_TRIGGER,function thistype.act)
 			call Event.addAction(ENUM_EVENT_ERROR,function thistype.errorCallback)
 			call Event.addAction(ENUM_EVENT_ABILITY_UI_REFRESH,function thistype.refreshCond)
 			call Event.addAction(ENUM_EVENT_RIDING,function thistype.ridingCallback)
-			call Event.addAction(ENUM_EVENT_GRABBING,function thistype.grabbingCallback)
 		endmethod
 
 

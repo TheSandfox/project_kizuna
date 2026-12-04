@@ -1087,7 +1087,7 @@ scope Ability3060 initializer init
 			endmethod
 
 			static method create takes Unit caster, Unit target, Chain nc returns thistype
-				//! runtextmacro grabbingAllocate("caster","target","0","ID","false")
+				//! runtextmacro grabbingAllocate("caster","target","0","ID")
 				set .refresh_position = false
 				set .ch = nc
 				call .ch.setCaster(caster)

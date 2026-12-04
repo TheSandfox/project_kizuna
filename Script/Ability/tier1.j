@@ -1700,8 +1700,8 @@ scope Ability10i0 initializer init
 				call .caster.setAnimSpeed(1.0*.caster.attack_speed)
 			endmethod
 
-			static method create takes Unit caster, real angle, integer level returns thistype
-				local thistype this = allocate(caster,0,0.,0.,level,0.12/caster.attack_speed,true)
+			static method create takes Unit caster, Unit target, real angle, integer level returns thistype
+				local thistype this = allocate(caster,target,0.,0.,level,0.12/caster.attack_speed,true)
 				set .angle = angle
 				set .count = 2
 				set .suspend_rclick = true
@@ -1722,7 +1722,7 @@ scope Ability10i0 initializer init
 
 			method onComplete takes nothing returns nothing
 				call bullet.create(.caster,.angle,.level,Damage.ONHIT_TYPE_ONHIT)
-				call secondattack.create(.caster,.angle,.level)
+				call secondattack.create(.caster,.target,.angle,.level)
 			endmethod
 	
 			static method create takes Unit caster, Unit target, integer level returns thistype
