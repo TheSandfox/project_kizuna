@@ -1,7 +1,7 @@
 //! import "Tombstone.j"
 //! import "LuckyBonus.j"
 
-library Unit requires UnitData
+library Unit requires UnitPrototype
 
 	struct Unit extends Unit_prototype
 
@@ -183,25 +183,16 @@ library Unit requires UnitData
 			endif
 		endmethod*/
 
+		static method initEventActions takes nothing returns nothing
+			call Event.addAction(ENUM_EVENT_LEVEL,function thistype.onLevel)
+			call Event.addAction(ENUM_EVENT_HEAL_LAST,function thistype.loveHealCallback)
+			call Event.addAction(ENUM_EVENT_SHIELD_LAST,function thistype.loveShieldCallback)
+		endmethod
+
 		static method onInit takes nothing returns nothing
-			local trigger t = null
-			/*커스텀 레벨업 트리거*/
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_LEVEL)
-			call TriggerAddCondition(t,function thistype.onLevel)
-			/*커스텀 최종힐 트리거(애정)*/
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_HEAL_LAST)
-			call TriggerAddCondition(t,function thistype.loveHealCallback)
-			/*커스텀 최종쉴드 트리거(애정)*/
-			set t = CreateTrigger()
-			call Event.register(t,ENUM_EVENT_SHIELD_LAST)
-			call TriggerAddCondition(t,function thistype.loveShieldCallback)
 			/*set UNIT_SELECT = CreateTrigger()
 			call Event.triggerRegisterGenericClick(UNIT_SELECT)
 			call TriggerAddCondition(UNIT_SELECT,function thistype.customSelect)*/
-			
-			set t = null
 		endmethod
 
 	endstruct

@@ -8,10 +8,6 @@ library Tombstone
 		static constant real TICK = 0.1
 		static constant real HEAL_PER_SEC = 0.1
 
-		static trigger DECAY_TRIGGER = null
-		static trigger REVIVE_TRIGGER = null
-		static trigger DEATH_TRIGGER = null
-
 		boolean exists
 		AttatchedEffect ef
 		Unit owner
@@ -127,16 +123,10 @@ library Tombstone
 			endif
 		endmethod
 
-		static method onInit takes nothing returns nothing
-			set DEATH_TRIGGER = CreateTrigger()
-			call Event.register(DEATH_TRIGGER,ENUM_EVENT_DEATH)
-			call TriggerAddCondition(DEATH_TRIGGER,function thistype.death)
-			set REVIVE_TRIGGER = CreateTrigger()
-			call Event.register(REVIVE_TRIGGER,ENUM_EVENT_REVIVE)
-			call TriggerAddCondition(REVIVE_TRIGGER,function thistype.revive)
-			set DECAY_TRIGGER = CreateTrigger()
-			call Event.register(DECAY_TRIGGER,ENUM_EVENT_DECAY)
-			call TriggerAddCondition(DECAY_TRIGGER,function thistype.decay)
+		static method initEventActions takes nothing returns nothing
+			call Event.addAction(ENUM_EVENT_DEATH,function thistype.death)
+			call Event.addAction(ENUM_EVENT_REVIVE,function thistype.revive)
+			call Event.addAction(ENUM_EVENT_DECAY,function thistype.decay)
 		endmethod
 
 	endstruct

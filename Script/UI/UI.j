@@ -480,13 +480,12 @@ library UI requires User, Frame
 			call BlzFrameSetPoint(FRAME_ABILITY_ERROR,FRAMEPOINT_BOTTOM,FRAME_ORIGIN,FRAMEPOINT_BOTTOM,0.,Math.px2Size(P_ABILITY_ERROR_OFFSET_Y))
 			call BlzFrameSetTextAlignment(FRAME_ABILITY_ERROR,TEXT_JUSTIFY_BOTTOM,TEXT_JUSTIFY_CENTER)
 			/*외부프레임*/
-			call Event.addAction(ENUM_EVENT_INPUT_LAYER_OVERWRITE,function thistype.inputLayerOverwriteCallback)
 			/*핸들프리*/
 			set bf = null
 			set f = null
 			set t = null
 		endmethod
-
+		
 		private static method onInit takes nothing returns nothing
 			local integer i = 0
 			loop
@@ -495,6 +494,7 @@ library UI requires User, Frame
 				set S_UI_LIST[i] = Array.create()
 				set i = i + 1
 			endloop
+			call Event.addAction(ENUM_EVENT_INPUT_LAYER_OVERWRITE,function thistype.inputLayerOverwriteCallback)
 		endmethod
 
 	endstruct

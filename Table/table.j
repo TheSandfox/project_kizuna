@@ -1,17 +1,22 @@
-library Table initializer init
+library Table
 
-//! import "Config.j"
-//! import "Enum.j"
-//! import "EnumLookup.j"
+  //! import "Config.j"
+  //! import "Enum.j"
+  //! import "EnumLookup.j"
 
-//! import "GeneratedBuffParams.j"
-//! import "GeneratedAbilityParams.j"
-//! import "GeneratedAbilityTooltips.j"
-//! import "GeneratedPowerupItems.j"
+  //! import "GeneratedBuffParams.j"
+  //! import "GeneratedAbilityParams.j"
+  //! import "GeneratedAbilityTooltips.j"
+  //! import "GeneratedPowerupItems.j"
 
-private function init takes nothing returns nothing
-  call InitEnumLookup()
-endfunction
+  struct Table
+
+    private static method onInit takes nothing returns nothing
+      call InitEnumLookup()
+    endmethod
+
+  endstruct
+
 
 endlibrary
 
