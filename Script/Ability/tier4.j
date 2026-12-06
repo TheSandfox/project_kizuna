@@ -14,8 +14,9 @@ scope Ability4000 initializer init
 			method executeTarget takes Unit target returns nothing
 				if IsUnitInGroup(target.origin_unit,.group_already) then
 					set .damage = .damage * DAMAGE_SECONDARY
-					set .onhit_type = Damage.ONHIT_TYPE_NONHIT
+					call setDamageFlagById(DAMAGE_ID_2)
 				else
+					call setDamageFlagById(DAMAGE_ID_1)
 					call GroupAddUnit(.group_already,target.origin_unit)
 				endif
 				call damageTarget(target)
@@ -169,7 +170,6 @@ scope Ability4000 initializer init
 				set .preserve_order = false
 				set .cast_delay = DELAY
 				set .indicator = ind.create(this,.owner.owner)
-				
 			endmethod
 	
 			static method onInit takes nothing returns nothing

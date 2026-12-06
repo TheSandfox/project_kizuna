@@ -64,7 +64,8 @@ library Powerup initializer init requires Object, Ability, User, Table
 
     /*드레스업 적용하기(어빌리티를 배울 수 있어야함)*/
     method applyDressup takes Unit target, integer skinId returns boolean
-      local Ability newAbility = Ability.addUnitAbility(target,UnitData.getInteger(skinId,ENUM_UNIT_PARAM_INITIAL_ABILITY))
+      local Ability newAbility = 0
+      set newAbility = Ability.addUnitAbility(target,UnitData.getInteger(skinId,ENUM_UNIT_PARAM_INITIAL_ABILITY))
       if newAbility < 0 then
         /*공간없어서실패(음수값=자리없음)*/
         return false

@@ -1,8 +1,9 @@
-library Ability requires AbilityPrototype
+//! import "AbilityData.j"
+
+library Ability requires AbilityPrototype, AbilityData
 
 	globals
 		private hashtable HASH1 = InitHashtable()
-		private hashtable HASH2 = InitHashtable()
 		constant string ABILITY_TOOLTIP_PASSIVE = "|cff00ffff지속효과 : |r"
 		constant string ABILITY_TOOLTIP_ACTIVE 	= "|cff00ffff사용 시 : |r"
 		constant string ABILITY_TOOLTIP_SHIFT 	= "|cff00ffffShift + 스킬 단축키 : |r"
@@ -30,26 +31,12 @@ library Ability requires AbilityPrototype
 		private static constant integer INDEX_CAST_TYPE = 16
 		private static constant integer INDEX_MAX_LEVEL = 17
 		private static constant integer INDEX_LAST = 18
-		//HASH2:By Instance ID (인스턴스id, 인덱스)
-		private static constant integer INDEX_UPGRADE_POINT = 0
 
 		real stat_bonus1 = 0.
 		real stat_bonus2 = 0.
 		boolean signature = false
 		Servant servant = 0
 		integer level_max = 0
-
-		method getUpgradePoint takes integer index returns integer
-			return LoadInteger(HASH2,this,INDEX_UPGRADE_POINT+index)
-		endmethod
-
-		method setUpgradePoint takes integer index, integer val returns nothing
-			call SaveInteger(HASH2,this,INDEX_UPGRADE_POINT+index,val)
-		endmethod
-
-		method addUpgradePoint takes integer index, integer val returns nothing
-			call setUpgradePoint(index,getUpgradePoint(index)+val)
-		endmethod
 
 		static method getTypeIsWeapon takes integer id returns boolean
 			return LoadBoolean(HASH1,id,INDEX_IS_WEAPON)
@@ -222,10 +209,6 @@ library Ability requires AbilityPrototype
 		endmethod
 
 		method sell takes nothing returns nothing
-			call Unit(.owner).setUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED,Unit(.owner).getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED)+getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED))
-			call Unit(.owner).setUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_GREEN,Unit(.owner).getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_GREEN)+getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_GREEN))
-			call Unit(.owner).setUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_BLUE,Unit(.owner).getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_BLUE)+getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_BLUE))
-			call User.addGold(.owner.owner,getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED))
 			call kill()
 		endmethod
 
@@ -259,33 +242,11 @@ endlibrary
 		call Ability.setTypeName(ID,NAME)
 		call Ability.setTypeTier(ID,TIER)
 		call Ability.setTypeCost(ID,COST)
-		call Ability.setTypeBonusStatIndex(ID,0,STAT_BONUS1)
-		call Ability.setTypeBonusStatIndex(ID,1,STAT_BONUS2)
+		call Ability.setTypeBonusStatIndex(ID,0,STAT_BONUS_1)
+		call Ability.setTypeBonusStatIndex(ID,1,STAT_BONUS_2)
 		call Ability.setTypeIsWeapon(ID,IS_WEAPON)
 		call Ability.setTypeMaxLevel(ID,10+TIER*5)
-		if TAG1 != -1 then
-			call DamageTag.add(ID,TAG1)
-		endif
-		if TAG2 != -1 then
-			call DamageTag.add(ID,TAG2)
-		endif
-		if TAG3 != -1 then
-			call DamageTag.add(ID,TAG3)
-		endif
-		if TAG4 != -1 then
-			call DamageTag.add(ID,TAG4)
-		endif
 		call Ability.setTypeCastType(ID,CAST_TYPE)
-		static if USE_DAMAGE_FLAG then
-			call DamageFlag.def(ID,DamageFlag.INDEX_DAMAGE_TYPE,DAMAGE_TYPE)
-			call DamageFlag.def(ID,DamageFlag.INDEX_ATTACK_TYPE,ATTACK_TYPE)
-			call DamageFlag.def(ID,DamageFlag.INDEX_INTERVAL_TYPE,INTERVAL_TYPE)
-			call DamageFlag.def(ID,DamageFlag.INDEX_VECTOR_TYPE,VECTOR_TYPE)
-			call DamageFlag.def(ID,DamageFlag.INDEX_TARGET_TYPE,TARGET_TYPE)
-			call DamageFlag.def(ID,DamageFlag.INDEX_AOE_TYPE,AOE_TYPE)
-			call DamageFlag.def(ID,DamageFlag.INDEX_ONHIT_TYPE,ONHIT_TYPE)
-			call DamageFlag.def(ID,DamageFlag.INDEX_RANGE_TYPE,RANGE_TYPE)
-		endif
 		/**/
 		set t = null
 	endfunction
@@ -308,12 +269,12 @@ endlibrary
 	set .cooldown_min = COOLDOWN_MIN
 	set .manacost = MANACOST
 	// set .cast_range = RANGE
-	call setUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED,0)
-	call setUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED,0)
-	call setUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_GREEN,0)
-	call setUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_BLUE,0)
 	call plusBaseStatValue(5)
 //! endtextmacro
 
-//! import "AbilityData.j"
+//! import "tier1.j"
+//! import "tier2.j"
+//! import "tier3.j"
+//! import "tier4.j"
+//! import "tier5.j"
 //! import "GenericBuffs.j"

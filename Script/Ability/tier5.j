@@ -79,13 +79,13 @@ scope Ability5000 initializer init
 		method executeExplosion takes Unit_prototype target returns nothing
 			local Effect e = Effect.create(EFFECT_PATH2,target.x,target.y,target.z+target.pivot_z,270)
 			local Buff bf = 0
-			local real divisor = Math.reduceDivisor(DATA_REAL1)
+			local real divisor = Math.reduceDivisor(DATA_REAL_1)
 			call e.kill()
 			/*EXPLOSION STRUCT는 자동으로 group_wave에 add하는 기능이 있음*/
 			if IsUnitInGroup(target.origin_unit,.group_wave) then
-				set .onhit_type = Damage.ONHIT_TYPE_NONHIT
+				call setDamageFlagById(DAMAGE_ID_2)
 			else
-				set .onhit_type = Damage.ONHIT_TYPE_ONHIT
+				call setDamageFlagById(DAMAGE_ID_1)
 			endif
 			call target.divideStatValue(ENUM_STAT_RESISTANCE,divisor)
 			call damageTarget(target)
@@ -96,7 +96,6 @@ scope Ability5000 initializer init
 			local thistype this = allocate(caster,x,y,rad)
 			set .level = level
 			set .interval = INTERVAL
-			call setDamageFlagById(ID)
 			set .count = COUNT
 			set .c = Circle.create(.x,.y,2.,RADIUS3)
 			call .c.setColor(255,R2I(255*0.65),0)
@@ -286,7 +285,7 @@ scope Ability5010 initializer init
 		Effect burst = 0
 		real angle = 0.
 		real timeout2 = 0.
-		integer count = DATA_INTEGER1
+		integer count = DATA_INTEGER_1
 
 		private method shot takes nothing returns nothing
 			local integer i = 0
@@ -329,7 +328,7 @@ scope Ability5010 initializer init
 		endmethod
 
 		static method create takes Unit caster, integer level, real angle, Effect ef returns thistype
-			local thistype this = allocate(caster,0,0.,0.,level,INTERVAL*DATA_INTEGER1,true)
+			local thistype this = allocate(caster,0,0.,0.,level,INTERVAL*DATA_INTEGER_1,true)
 			set .angle = angle
 			set .ef = ef
 			set .burst = Effect.create(EFFECT_PATH2,Math.pPX(.caster.x,100,.angle),Math.pPY(.caster.y,100,.angle),57.5,.angle)

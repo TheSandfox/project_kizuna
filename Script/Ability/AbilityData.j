@@ -1,5 +1,9 @@
-//! import "tier1.j"
-//! import "tier2.j"
-//! import "tier3.j"
-//! import "tier4.j"
-//! import "tier5.j"
+library AbilityData requires Table
+
+  struct AbilityData extends array
+
+    
+
+  endstruct
+
+endlibrary

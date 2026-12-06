@@ -33,14 +33,6 @@ struct AbilityIcon extends array
   private static framehandle array TOOLTIP_STAT_BONUS_ICON2[CONFIG_ABILITY_SIZE]
   private static framehandle array TOOLTIP_STAT_BONUS_TEXT1[CONFIG_ABILITY_SIZE]
   private static framehandle array TOOLTIP_STAT_BONUS_TEXT2[CONFIG_ABILITY_SIZE]
-	private static framehandle array TOOLTIP_COST_SPEND_BACKDROP1[CONFIG_ABILITY_SIZE]
-	private static framehandle array TOOLTIP_COST_SPEND_BACKDROP2[CONFIG_ABILITY_SIZE]
-	private static framehandle array TOOLTIP_COST_SPEND_BACKDROP3[CONFIG_ABILITY_SIZE]
-	private static framehandle array TOOLTIP_COST_SPEND_BACKDROP4[CONFIG_ABILITY_SIZE]
-	private static framehandle array TOOLTIP_COST_SPEND_TEXT1[CONFIG_ABILITY_SIZE]
-	private static framehandle array TOOLTIP_COST_SPEND_TEXT2[CONFIG_ABILITY_SIZE]
-	private static framehandle array TOOLTIP_COST_SPEND_TEXT3[CONFIG_ABILITY_SIZE]
-	private static framehandle array TOOLTIP_COST_SPEND_TEXT4[CONFIG_ABILITY_SIZE]
   private static framehandle array TOOLTIP_HEADER[CONFIG_ABILITY_SIZE]
   private static framehandle array TOOLTIP_ICON[CONFIG_ABILITY_SIZE]
   private static framehandle array TOOLTIP_ICON_BORDER[CONFIG_ABILITY_SIZE]
@@ -141,7 +133,7 @@ struct AbilityIcon extends array
 
   method setTarget takes Ability na returns nothing
     local integer i = 0
-    local integer j = 0
+    local integer damageTag = 0
     local string s = "|cffffff00"
     set .target = na
     if GetLocalPlayer() == .owner then
@@ -201,13 +193,13 @@ struct AbilityIcon extends array
       endif
       /*어빌리티 태그*/
       loop
-        set j = DamageTag.get(.target.id, i)
-        exitwhen j < 0
+        exitwhen i >= CONFIG_DAMAGE_TAG_SIZE
+        set damageTag= DamageFlag.getInteger(.target.id,ENUM_DAMAGE_FLAG_TAG_1+i)
+        exitwhen damageTag <= 0
         if i > 0 then
-          set s = s + ", " + UDG_ABILITY_TAG_NAME[j]
-        else
-          set s = s + UDG_ABILITY_TAG_NAME[j]
+          set s = s + ", "
         endif
+        set s = s + UDG_ABILITY_TAG_NAME[damageTag]
         set i = i + 1
       endloop
       set s = s + "|r"
@@ -221,30 +213,6 @@ struct AbilityIcon extends array
         /*시그니쳐일 경우 텍스트 표시*/
         call BlzFrameSetVisible(UNIQUE[.index], .target.signature)
 				call BlzFrameSetVisible(UNIQUE_BACKDROP[.index], .target.signature)
-				/*골드사용량*/
-				if .target.getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED) <= 0 then
-					call BlzFrameSetText(TOOLTIP_COST_SPEND_TEXT1[.index], "|cff9999990|r")
-				else
-					call BlzFrameSetText(TOOLTIP_COST_SPEND_TEXT1[.index], "|cffffcc00" + I2S(.target.getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED)) + "|r")
-				endif
-				/*스킬포인트사용량*/
-				if .target.getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED) <= 0 then
-					call BlzFrameSetText(TOOLTIP_COST_SPEND_TEXT2[.index], "|cff9999990|r")
-				else
-					call BlzFrameSetText(TOOLTIP_COST_SPEND_TEXT2[.index], "|cffff9900" + I2S(.target.getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_RED)) + "|r")
-				endif
-				/*행운누적량*/
-				if .target.getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_GREEN) <= 0 then
-					call BlzFrameSetText(TOOLTIP_COST_SPEND_TEXT3[.index], "|cff9999990|r")
-				else
-					call BlzFrameSetText(TOOLTIP_COST_SPEND_TEXT3[.index], "|cff00cc00" + I2S(.target.getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_GREEN)) + "|r")
-				endif
-				/*EXP누적량*/
-				if .target.getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_BLUE) <= 0 then
-					call BlzFrameSetText(TOOLTIP_COST_SPEND_TEXT4[.index], "|cff9999990|r")
-				else
-					call BlzFrameSetText(TOOLTIP_COST_SPEND_TEXT4[.index], "|cff0099cc" + I2S(.target.getUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_BLUE)) + "|r")
-				endif
       endif
       /*최종 리프레시*/
       call refresh()
@@ -430,47 +398,6 @@ struct AbilityIcon extends array
 		set TOOLTIP_CUSTOM_COST_TEXT[index] = BlzCreateFrame("MyText", TOOLTIP_CONTAINER[index], 0, 0)
 		call BlzFrameSetPoint(TOOLTIP_CUSTOM_COST_TEXT[index], FRAMEPOINT_TOPRIGHT, TOOLTIP_COOLDOWN_TEXT[index], FRAMEPOINT_BOTTOMRIGHT, 0., 0.)
 		call BlzFrameSetTextAlignment(TOOLTIP_CUSTOM_COST_TEXT[index], TEXT_JUSTIFY_TOP, TEXT_JUSTIFY_RIGHT)
-		/*골드 사용량*/
-		set TOOLTIP_COST_SPEND_TEXT1[index] = BlzCreateFrame("MyText", TOOLTIP_CONTAINER[index], 0, 0)
-		call BlzFrameSetTextAlignment(TOOLTIP_COST_SPEND_TEXT1[index], TEXT_JUSTIFY_BOTTOM, TEXT_JUSTIFY_RIGHT)
-		set TOOLTIP_COST_SPEND_BACKDROP1[index] = BlzCreateFrameByType("BACKDROP", "", TOOLTIP_CONTAINER[index], "", 0)
-		call BlzFrameSetSize(TOOLTIP_COST_SPEND_BACKDROP1[index], Math.px2Size(TOOLTIP_SUB_HEIGHT), Math.px2Size(TOOLTIP_SUB_HEIGHT))
-		call BlzFrameSetTexture(TOOLTIP_COST_SPEND_BACKDROP1[index], "ui\\widgets\\tooltips\\human\\tooltipgemgoldicon.blp", 0, true)
-		/*스킬포인트 사용량*/
-		set TOOLTIP_COST_SPEND_TEXT2[index] = BlzCreateFrame("MyText", TOOLTIP_CONTAINER[index], 0, 0)
-		call BlzFrameSetTextAlignment(TOOLTIP_COST_SPEND_TEXT2[index], TEXT_JUSTIFY_BOTTOM, TEXT_JUSTIFY_RIGHT)
-		set TOOLTIP_COST_SPEND_BACKDROP2[index] = BlzCreateFrameByType("BACKDROP", "", TOOLTIP_CONTAINER[index], "", 0)
-		call BlzFrameSetSize(TOOLTIP_COST_SPEND_BACKDROP2[index], Math.px2Size(TOOLTIP_SUB_HEIGHT), Math.px2Size(TOOLTIP_SUB_HEIGHT))
-		call BlzFrameSetTexture(TOOLTIP_COST_SPEND_BACKDROP2[index], "ui\\widgets\\tooltips\\human\\tooltipgemorangeicon.blp", 0, true)
-		/*행운누적*/
-		set TOOLTIP_COST_SPEND_TEXT3[index] = BlzCreateFrame("MyText", TOOLTIP_CONTAINER[index], 0, 0)
-		call BlzFrameSetTextAlignment(TOOLTIP_COST_SPEND_TEXT3[index], TEXT_JUSTIFY_BOTTOM, TEXT_JUSTIFY_RIGHT)
-		set TOOLTIP_COST_SPEND_BACKDROP3[index] = BlzCreateFrameByType("BACKDROP", "", TOOLTIP_CONTAINER[index], "", 0)
-		call BlzFrameSetSize(TOOLTIP_COST_SPEND_BACKDROP3[index], Math.px2Size(TOOLTIP_SUB_HEIGHT), Math.px2Size(TOOLTIP_SUB_HEIGHT))
-		call BlzFrameSetTexture(TOOLTIP_COST_SPEND_BACKDROP3[index], "ui\\widgets\\tooltips\\human\\tooltipgemgreenicon.blp", 0, true)
-		/*EXP누적*/
-		set TOOLTIP_COST_SPEND_TEXT4[index] = BlzCreateFrame("MyText", TOOLTIP_CONTAINER[index], 0, 0)
-		call BlzFrameSetTextAlignment(TOOLTIP_COST_SPEND_TEXT4[index], TEXT_JUSTIFY_BOTTOM, TEXT_JUSTIFY_RIGHT)
-		set TOOLTIP_COST_SPEND_BACKDROP4[index] = BlzCreateFrameByType("BACKDROP", "", TOOLTIP_CONTAINER[index], "", 0)
-		call BlzFrameSetSize(TOOLTIP_COST_SPEND_BACKDROP4[index], Math.px2Size(TOOLTIP_SUB_HEIGHT), Math.px2Size(TOOLTIP_SUB_HEIGHT))
-		call BlzFrameSetTexture(TOOLTIP_COST_SPEND_BACKDROP4[index], "ui\\widgets\\tooltips\\human\\tooltipgemblueicon.blp", 0, true)
-		/*사용량_포인트설정*/
-		call BlzFrameSetPoint(TOOLTIP_COST_SPEND_TEXT1[index], FRAMEPOINT_BOTTOMRIGHT, TOOLTIP_COST_SPEND_BACKDROP2[index], FRAMEPOINT_BOTTOMLEFT, - 0.004, 0.)
-		call BlzFrameSetPoint(TOOLTIP_COST_SPEND_TEXT2[index], FRAMEPOINT_BOTTOMRIGHT, TOOLTIP_COST_SPEND_BACKDROP3[index], FRAMEPOINT_BOTTOMLEFT, - 0.004, 0.)
-		call BlzFrameSetPoint(TOOLTIP_COST_SPEND_TEXT3[index], FRAMEPOINT_BOTTOMRIGHT, TOOLTIP_COST_SPEND_BACKDROP4[index], FRAMEPOINT_BOTTOMLEFT, - 0.004, 0.)
-		call BlzFrameSetPoint(TOOLTIP_COST_SPEND_TEXT4[index], FRAMEPOINT_BOTTOMRIGHT, TOOLTIP_BACKDROP[index], FRAMEPOINT_BOTTOMRIGHT, - 0.004, 0.004)
-		call BlzFrameSetPoint(TOOLTIP_COST_SPEND_BACKDROP1[index], FRAMEPOINT_BOTTOMRIGHT, TOOLTIP_COST_SPEND_TEXT1[index], FRAMEPOINT_BOTTOMLEFT, - 0.004, 0.)
-		call BlzFrameSetPoint(TOOLTIP_COST_SPEND_BACKDROP2[index], FRAMEPOINT_BOTTOMRIGHT, TOOLTIP_COST_SPEND_TEXT2[index], FRAMEPOINT_BOTTOMLEFT, - 0.004, 0.)
-		call BlzFrameSetPoint(TOOLTIP_COST_SPEND_BACKDROP3[index], FRAMEPOINT_BOTTOMRIGHT, TOOLTIP_COST_SPEND_TEXT3[index], FRAMEPOINT_BOTTOMLEFT, - 0.004, 0.)
-		call BlzFrameSetPoint(TOOLTIP_COST_SPEND_BACKDROP4[index], FRAMEPOINT_BOTTOMRIGHT, TOOLTIP_COST_SPEND_TEXT4[index], FRAMEPOINT_BOTTOMLEFT, - 0.004, 0.)
-    /*임시*/call BlzFrameSetVisible(TOOLTIP_COST_SPEND_TEXT1[index],false)
-    /*임시*/call BlzFrameSetVisible(TOOLTIP_COST_SPEND_TEXT2[index],false)
-    /*임시*/call BlzFrameSetVisible(TOOLTIP_COST_SPEND_TEXT3[index],false)
-    /*임시*/call BlzFrameSetVisible(TOOLTIP_COST_SPEND_TEXT4[index],false)
-    /*임시*/call BlzFrameSetVisible(TOOLTIP_COST_SPEND_BACKDROP1[index],false)
-    /*임시*/call BlzFrameSetVisible(TOOLTIP_COST_SPEND_BACKDROP2[index],false)
-    /*임시*/call BlzFrameSetVisible(TOOLTIP_COST_SPEND_BACKDROP3[index],false)
-    /*임시*/call BlzFrameSetVisible(TOOLTIP_COST_SPEND_BACKDROP4[index],false)
     /*스탯보너스*/
     set TOOLTIP_STAT_BONUS_ICON1[index] = BlzCreateFrameByType("BACKDROP", "", TOOLTIP_CONTAINER[index], "", 0)
     call BlzFrameSetPoint(TOOLTIP_STAT_BONUS_ICON1[index], FRAMEPOINT_TOPLEFT, TOOLTIP_TEXT[index], FRAMEPOINT_BOTTOMLEFT, Math.px2Size(0), Math.px2Size(- 8))

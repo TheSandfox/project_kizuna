@@ -28,12 +28,6 @@ scope BuffStun initializer init
 		public constant integer INDIVISUAL = 0
 		public constant integer POSITIVE = 0
 		public constant boolean DISPLAY = true
-		public constant boolean USE_DAMAGE_TAG = false
-		public constant integer TAG1 = -1
-		public constant integer TAG2 = -1
-		public constant integer TAG3 = -1
-		public constant integer TAG4 = -1
-		public constant boolean USE_DAMAGE_FLAG = false
 	endglobals
 
 	public struct main extends Buff
@@ -70,12 +64,6 @@ scope BuffEnsn initializer init
 		public constant integer INDIVISUAL = 0
 		public constant integer POSITIVE = 0
 		public constant boolean DISPLAY = true
-		public constant boolean USE_DAMAGE_TAG = false
-		public constant integer TAG1 = -1
-		public constant integer TAG2 = -1
-		public constant integer TAG3 = -1
-		public constant integer TAG4 = -1
-		public constant boolean USE_DAMAGE_FLAG = false
 	endglobals
 
 	public struct main extends Buff
@@ -104,16 +92,10 @@ scope BuffSlow initializer init
 	globals
 		public constant integer ID = 'Slow'
 		public constant string NAME = ""
-		public constant string ICON_PATH = ""
+		public constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNSlow.blp"
 		public constant integer INDIVISUAL = 2
 		public constant integer POSITIVE = 0
 		public constant boolean DISPLAY = false
-		public constant boolean USE_DAMAGE_TAG = false
-		public constant integer TAG1 = -1
-		public constant integer TAG2 = -1
-		public constant integer TAG3 = -1
-		public constant integer TAG4 = -1
-		public constant boolean USE_DAMAGE_FLAG = false
 	endglobals
 
 	public struct main extends Buff
@@ -136,82 +118,6 @@ scope BuffSlow initializer init
 
 		method onDestroy takes nothing returns nothing
 			call .target.divideStatValue(ENUM_STAT_MOVEMENT_SPEED,-.val)
-		endmethod
-
-	endstruct
-
-	//! runtextmacro buffEnd()
-endscope
-
-/*포만감*/
-scope BuffPmgm initializer init
-	
-	globals
-		public constant integer ID = 'Pmgm'
-		public constant string NAME = "포만감"
-		public constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNMonsterLure.blp"
-		public constant integer INDIVISUAL = 2
-		public constant integer POSITIVE = 0
-		public constant boolean DISPLAY = true
-		public constant boolean USE_DAMAGE_TAG = false
-		public constant integer TAG1 = -1
-		public constant integer TAG2 = -1
-		public constant integer TAG3 = -1
-		public constant integer TAG4 = -1
-		public constant boolean USE_DAMAGE_FLAG = false
-	endglobals
-
-	public struct main extends Buff
-
-		integer val = 0
-
-		method init takes nothing returns boolean
-			set .val = EVT_BUFF_VALUE
-			set .extra = I2S(.val)
-			call UnitClass(.target).addClass(ENUM_UNIT_CLASS_POMANGAM,.val)
-			return true
-		endmethod
-
-		method onDestroy takes nothing returns nothing
-			call UnitClass(.target).addClass(ENUM_UNIT_CLASS_POMANGAM,-.val)
-		endmethod
-
-	endstruct
-
-	//! runtextmacro buffEnd()
-endscope
-
-/*포션중독*/
-scope BuffPadt initializer init
-	
-	globals
-		public constant integer ID = 'Padt'
-		public constant string NAME = "포션중독"
-		public constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNVialEmpty.blp"
-		public constant integer INDIVISUAL = 2
-		public constant integer POSITIVE = 0
-		public constant boolean DISPLAY = true
-		public constant boolean USE_DAMAGE_TAG = false
-		public constant integer TAG1 = -1
-		public constant integer TAG2 = -1
-		public constant integer TAG3 = -1
-		public constant integer TAG4 = -1
-		public constant boolean USE_DAMAGE_FLAG = false
-	endglobals
-
-	public struct main extends Buff
-
-		integer val = 0
-
-		method init takes nothing returns boolean
-			set .val = EVT_BUFF_VALUE
-			set .extra = I2S(.val)
-			call UnitClass(.target).addClass(ENUM_UNIT_CLASS_ADDICT,.val)
-			return true
-		endmethod
-
-		method onDestroy takes nothing returns nothing
-			call UnitClass(.target).addClass(ENUM_UNIT_CLASS_ADDICT,-.val)
 		endmethod
 
 	endstruct

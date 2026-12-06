@@ -6,26 +6,8 @@ library Unit requires UnitPrototype
 	struct Unit extends Unit_prototype
 
 		static boolean LOAD_ABILITY = true
-		private static constant integer SKILLPOINT_PER_LEVEL = 3
-		private static constant integer REMOVEPOINT_PER_LEVEL = 2
 
 		integer removepoint = 0
-
-		SimpleList upgrade_point = 0
-
-		method getUpgradePoint takes integer index returns integer
-			return .upgrade_point.get(index)
-		endmethod
-
-		method setUpgradePoint takes integer index, integer val returns nothing
-			call .upgrade_point.setData(index,val)
-			// set AbilityManager.REFRESH_SKILLPOINT_PLAYER = .owner
-			// call TriggerEvaluate(AbilityManager.REFRESH_SKILLPOINT_TRIGGER)
-		endmethod
-
-		method addUpgradePoint takes integer index, integer val returns nothing
-			call setUpgradePoint(index,getUpgradePoint(index)+val)
-		endmethod
 
 		/*특정 유닛의 어빌리티를 전부 복사*/
 		/*가진 어빌리티가 아무것도 없을때 쓰는 것을 권장*/
@@ -130,17 +112,13 @@ library Unit requires UnitPrototype
 			if not LOAD_ABILITY then
 				return
 			endif
-			loop
-				exitwhen i >= CONFIG_ABILITY_SIZE or UnitData.getInteger(.id,ENUM_UNIT_PARAM_INITIAL_ABILITY) <= 0
-				set lc = Ability.addUnitAbility(this,UnitData.getInteger(.id,ENUM_UNIT_PARAM_INITIAL_ABILITY))
-				/*EXP적립*/
-				call lc.setUpgradePoint(ENUM_ABILITY_UPGRADE_TYPE_BLUE,Ability.getTypeTier(lc.id))
+			set lc = Ability.addUnitAbility(this,UnitData.getInteger(.id,ENUM_UNIT_PARAM_INITIAL_ABILITY))
+			if lc > 0 then
 				set lc.signature = true
 				if Ability.getTypeCastType(lc.id) == ENUM_CAST_TYPE_WEAPON then
 					call Ability.setUnitWeaponAbility(this,lc)
 				endif
-				set i = i + 1
-			endloop
+			endif
 		endmethod
 
 		method initClass takes nothing returns nothing
@@ -150,23 +128,15 @@ library Unit requires UnitPrototype
 
 		static method create takes player p, integer uid, real x, real y, real yaw returns thistype
 			local thistype this = allocate(p,uid,x,y,yaw)
-			local integer i = 0
 			call loadAbility()
 			call initClass()
 			call refreshMaxExp()
-			set .upgrade_point = SimpleList.create(ENUM_ABILITY_UPGRADE_TYPE_MAX)
 			set .class = "Unit"
 			set .mp = getCalculatedStatValue(ENUM_STAT_MAXMP)
-			loop
-				exitwhen i >= ENUM_ABILITY_UPGRADE_TYPE_MAX
-				call setUpgradePoint(i,0)
-				set i = i + 1
-			endloop
 			return this
 		endmethod
 
 		method onDestroy takes nothing returns nothing
-			call .upgrade_point.destroy()
 			call UnitClass(this).clearClass()
 		endmethod
 

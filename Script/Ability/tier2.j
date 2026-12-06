@@ -21,10 +21,10 @@ scope Buff2000 initializer init
 
 		static method damageCallback takes nothing returns nothing
 			local thistype this = 0
-			if EVT_DAMAGE_ONHIT_TYPE != Damage.ONHIT_TYPE_ONHIT then
+			if EVT_DAMAGE_ONHIT_TYPE != ENUM_DAMAGE_ONHIT then
 				return
 			endif
-			if EVT_DAMAGE_ATTACK_TYPE != Damage.ATTACK_TYPE_BASIC then
+			if EVT_DAMAGE_ATTACK_TYPE != ENUM_DAMAGE_BASIC then
 				return
 			endif
 			set this = Trigger.getData(GetTriggeringTrigger())
@@ -35,7 +35,7 @@ scope Buff2000 initializer init
 		endmethod
 
 		method update takes nothing returns boolean
-			local real new = .caster.getCalculatedStatValue(ENUM_STAT_ATTACK)*DAMAGE_AMPLIFIER1*(1+DAMAGE_PER_LEVEL*(.level))
+			local real new = .caster.getCalculatedStatValue(ENUM_STAT_ATTACK)*DAMAGE_AMPLIFIER_1*(1+DAMAGE_PER_LEVEL*(.level))
 			if new > .v then
 				set .v = new
 			endif
@@ -46,9 +46,9 @@ scope Buff2000 initializer init
 			set .trig = Trigger.create(this)
 			call .trig.addCondition(function thistype.damageCallback)
 			call Event.register(.trig.main_trigger,ENUM_EVENT_DAMAGE_MODIFY)
-			set .v = .caster.getCalculatedStatValue(ENUM_STAT_ATTACK)*DAMAGE_AMPLIFIER1*(1+DAMAGE_PER_LEVEL*(.level))
-			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,DATA_REAL1)
-			call .target.multiplyStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_REAL2)
+			set .v = .caster.getCalculatedStatValue(ENUM_STAT_ATTACK)*DAMAGE_AMPLIFIER_1*(1+DAMAGE_PER_LEVEL*(.level))
+			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,DATA_REAL_1)
+			call .target.multiplyStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_REAL_2)
 			/**/
 			set .e1 = Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"hand left")
 			set .e2 = Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"hand right")
@@ -57,8 +57,8 @@ scope Buff2000 initializer init
 
 		method onDestroy takes nothing returns nothing
 			call .trig.destroy()
-			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,-DATA_REAL1)
-			call .target.multiplyStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_REAL2)
+			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,-DATA_REAL_1)
+			call .target.multiplyStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_REAL_2)
 			call .e1.kill()
 			call .e2.kill()
 			set .e1 = 0
@@ -252,27 +252,19 @@ scope Ability2040 initializer init
 				/*빨*/
 				if rint == 0 then
 					set ms = Missile.create(.caster,EFFECT_PATH1,nx,ny,.caster.z+.caster.pivot_z,dir)
-					call ms.setDamageFlagById(ID)
-					set ms.damage_type = Damage.DAMAGE_TYPE_PHYSICAL
-					set ms.attack_type = Damage.ATTACK_TYPE_BASIC
+					call ms.setDamageFlagById(DAMAGE_ID_1)
 					/*파*/
 				elseif rint == 1 then
 					set ms = Missile.create(.caster,EFFECT_PATH2,nx,ny,.caster.z+.caster.pivot_z,dir)
-					call ms.setDamageFlagById(ID)
-					set ms.damage_type = Damage.DAMAGE_TYPE_MAGICAL
-					set ms.attack_type = Damage.ATTACK_TYPE_BASIC
+					call ms.setDamageFlagById(DAMAGE_ID_2)
 					/*노*/
 				elseif rint == 2 then
 					set ms = Missile.create(.caster,EFFECT_PATH3,nx,ny,.caster.z+.caster.pivot_z,dir)
-					call ms.setDamageFlagById(ID)
-					set ms.damage_type = Damage.DAMAGE_TYPE_PHYSICAL
-					set ms.attack_type = Damage.ATTACK_TYPE_SPELL
+					call ms.setDamageFlagById(DAMAGE_ID_3)
 					/*보*/
 				else
 					set ms = Missile.create(.caster,EFFECT_PATH4,nx,ny,.caster.z+.caster.pivot_z,dir)
-					call ms.setDamageFlagById(ID)
-					set ms.damage_type = Damage.DAMAGE_TYPE_MAGICAL
-					set ms.attack_type = Damage.ATTACK_TYPE_SPELL
+					call ms.setDamageFlagById(DAMAGE_ID_4)
 				endif
 				set ms.damage = (.caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1) * (1+DAMAGE_PER_LEVEL*(.level))
 				set ms.radius_target = VELO*TIMER_TICK*0.5
@@ -311,7 +303,7 @@ scope Ability2040 initializer init
 					endif
 				else
 					/*운빨투척*/
-					if Math.randomPercent() <= .caster.getLuckyPercent(.caster.getCalculatedStatValue(DAMAGE_STAT3),DATA_REAL1,DATA_REAL2) then
+					if Math.randomPercent() <= .caster.getLuckyPercent(.caster.getCalculatedStatValue(DAMAGE_STAT3),DATA_REAL_1,DATA_REAL_2) then
 						call additional.create(.caster,.target,.level)
 					endif
 				endif
@@ -463,7 +455,7 @@ scope Ability2050 initializer init
 
 			method periodicAction takes nothing returns nothing
 				call .ef.setPosition(.caster.x,.caster.y,.caster.z+125)
-				set .link_ability.cast_range = .link_ability.cast_range + ((RANGE_SECONDARY-RANGE)*TIMER_TICK)/DATA_REAL1
+				set .link_ability.cast_range = .link_ability.cast_range + ((RANGE_SECONDARY-RANGE)*TIMER_TICK)/DATA_REAL_1
 				call .ef.setScale(.ef.getScale()+TIMER_TICK)
 				if .link_ability.cast_range > RANGE_SECONDARY then
 					set .link_ability.cast_range = RANGE_SECONDARY
@@ -614,9 +606,9 @@ scope Ability2060 initializer init
 				set ms.weapon_type = WEAPON_TYPE_METAL_LIGHT_SLICE
 				/*첫타만 온힛*/
 				if .count == COUNT then
-					set ms.onhit_type = Damage.ONHIT_TYPE_ONHIT
+					call ms.setDamageFlagById(DAMAGE_ID_1)
 				else
-					set ms.onhit_type = Damage.ONHIT_TYPE_NONHIT
+					call ms.setDamageFlagById(DAMAGE_ID_2)
 				endif
 				if .count == COUNT - 1 then
 					/*채널링프리*/
@@ -717,7 +709,7 @@ scope Buff2070 initializer init
 		endmethod
 
 		method intervalAction takes nothing returns nothing
-			set .damage = ( (.owner.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1) * (1+DAMAGE_PER_LEVEL*(.level)) + (.target.hpregen*DATA_REAL1) ) * INTERVAL
+			set .damage = ( (.owner.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_1) * (1+DAMAGE_PER_LEVEL*(.level)) + (.target.hpregen*DATA_REAL_1) ) * INTERVAL
 			call damageTarget(.target)
 		endmethod
 
@@ -728,7 +720,7 @@ scope Buff2070 initializer init
 		method init takes nothing returns boolean
 			call addEffect(Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"chest"))
 			set .interval = INTERVAL
-			call setDamageFlagById(DAMAGE_ID)
+			call setDamageFlagById(DAMAGE_ID_1)
 			return true
 		endmethod
 
@@ -952,7 +944,7 @@ scope Ability20a0 initializer init
 			static method callback takes nothing returns nothing
 				local thistype this = Timer.getData(GetExpiredTimer())
 				local boolean want_destroy = false
-				local real pv = (.v_max*0.1) / DATA_REAL5
+				local real pv = (.v_max*0.1) / DATA_REAL_5
 				if .v <= 0 then
 					set want_destroy = true
 				elseif .v <= pv then
@@ -988,21 +980,21 @@ scope Ability20a0 initializer init
 
 			method summonDeath takes nothing returns nothing
 				call Effect.create(EFFECT_PATH1,.x,.y,.z+.pivot_z,0.).kill()
-				call hploss.create(.caster,(.maxhp - .hp)*DATA_REAL4)
+				call hploss.create(.caster,(.maxhp - .hp)*DATA_REAL_4)
 				static if CONFIG_DEBUG then
 					call BJDebugMsg("흡")
 				endif
 			endmethod
 
 			static method create takes Unit caster, Unit target, real x, real y, real yaw, integer level returns thistype
-				local thistype this = allocate(caster,UNIT_ID1,x,y,yaw,caster.level,DURATION)
+				local thistype this = allocate(caster,UNIT_ID_1,x,y,yaw,caster.level,DURATION)
 				call setScale(0.85)
 				call plusStatus(ENUM_STATUS_GHOST)
 				call setPosition(x,y)
 				call issueTargetOrder("smart",target.origin_unit)
 				call Effect.create(EFFECT_PATH1,.x,.y,.z+.pivot_z,0.).setScale(1.75).kill()
-				call plusStatValue(DAMAGE_STAT1,.caster.getCalculatedStatValue(DAMAGE_STAT1) * .caster.getCalculatedStatValue(DAMAGE_STAT2) * (DATA_REAL1 + DATA_REAL2 * (level)))
-				set .damage_give = DATA_REAL3 * caster.damage_give
+				call plusStatValue(DAMAGE_STAT1,.caster.getCalculatedStatValue(DAMAGE_STAT1) * .caster.getCalculatedStatValue(DAMAGE_STAT2) * (DATA_REAL_1 + DATA_REAL_2 * (level)))
+				set .damage_give = DATA_REAL_3 * caster.damage_give
 				return this
 			endmethod
 
@@ -1065,26 +1057,26 @@ scope Buff20b0 initializer init
 		endmethod
 
 		method update takes nothing returns boolean
-			call ShieldBuff(this).refill(.caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1 * (1+DAMAGE_PER_LEVEL*(.level)))
+			call ShieldBuff(this).refill(.caster.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_1 * (1+DAMAGE_PER_LEVEL*(.level)))
 			/*스탯*/
 			call .target.plusStatValue(ENUM_STAT_RESISTANCE,-.v)
-			set .v = .caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER2 * (1+DAMAGE_PER_LEVEL*(.level))
+			set .v = .caster.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_2 * (1+DAMAGE_PER_LEVEL*(.level))
 			call .target.plusStatValue(ENUM_STAT_RESISTANCE,.v)
 			return true
 		endmethod
 
 		method init takes nothing returns boolean
 			call addEffect(Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"origin"))
-			call ShieldBuff(this).register(.caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1 * (1+DAMAGE_PER_LEVEL*(.level)))
-			set .v = .caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER2 * (1+DAMAGE_PER_LEVEL*(.level))
+			call ShieldBuff(this).register(.caster.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_1 * (1+DAMAGE_PER_LEVEL*(.level)))
+			set .v = .caster.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_2 * (1+DAMAGE_PER_LEVEL*(.level))
 			call .target.plusStatValue(ENUM_STAT_RESISTANCE,.v)
-			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,DATA_REAL1)
+			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,DATA_REAL_1)
 			return true
 		endmethod
 
 		method onDestroy takes nothing returns nothing
 			call .target.plusStatValue(ENUM_STAT_RESISTANCE,-.v)
-			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,-DATA_REAL1)
+			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,-DATA_REAL_1)
 		endmethod
 
 	endstruct
@@ -1141,7 +1133,7 @@ scope Buff20c0 initializer init
 		endmethod
 
 		method intervalAction takes nothing returns nothing
-			set .damage = (.caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1) * (1+DAMAGE_PER_LEVEL*(.level)) * INTERVAL
+			set .damage = (.caster.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_1) * (1+DAMAGE_PER_LEVEL*(.level)) * INTERVAL
 			call damageTarget(.target)
 		endmethod
 
@@ -1152,7 +1144,7 @@ scope Buff20c0 initializer init
 		method init takes nothing returns boolean
 			call addEffect(Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"chest"))
 			set .interval = INTERVAL
-			call setDamageFlagById(DAMAGE_ID)
+			call setDamageFlagById(DAMAGE_ID_1)
 			return true
 		endmethod
 
@@ -1234,10 +1226,10 @@ scope Buff20d1 initializer init
 
 		static method damageCallback takes nothing returns nothing
 			local thistype this = 0
-			if EVT_DAMAGE_ONHIT_TYPE != Damage.ONHIT_TYPE_ONHIT then
+			if EVT_DAMAGE_ONHIT_TYPE != ENUM_DAMAGE_ONHIT then
 				return
 			endif
-			if EVT_DAMAGE_ATTACK_TYPE != Damage.ATTACK_TYPE_BASIC then
+			if EVT_DAMAGE_ATTACK_TYPE != ENUM_DAMAGE_BASIC then
 				return
 			endif
 			set this = Trigger.getData(GetTriggeringTrigger())
@@ -1249,7 +1241,7 @@ scope Buff20d1 initializer init
 		endmethod
 
 		method update takes nothing returns boolean
-			local real new = .caster.getCalculatedStatValue(DAMAGE_STAT1)*DAMAGE_AMPLIFIER1*(1+DAMAGE_PER_LEVEL*(.level))
+			local real new = .caster.getCalculatedStatValue(DAMAGE_STAT_1)*DAMAGE_AMPLIFIER_1*(1+DAMAGE_PER_LEVEL*(.level))
 			if new > .v then
 				set .v = new
 			endif
@@ -1260,7 +1252,7 @@ scope Buff20d1 initializer init
 			set .trig = Trigger.create(this)
 			call .trig.addCondition(function thistype.damageCallback)
 			call Event.register(.trig.main_trigger,ENUM_EVENT_DAMAGE_MODIFY)
-			set .v = .caster.getCalculatedStatValue(DAMAGE_STAT1)*DAMAGE_AMPLIFIER1*(1+DAMAGE_PER_LEVEL*(.level))
+			set .v = .caster.getCalculatedStatValue(DAMAGE_STAT_1)*DAMAGE_AMPLIFIER_1*(1+DAMAGE_PER_LEVEL*(.level))
 			return true
 		endmethod
 
@@ -1492,7 +1484,7 @@ scope Ability20f0 initializer init
 				local real tx = Math.pPX(target.x,75.,ta)
 				local real ty = Math.pPY(target.y,75.,ta)
 				local thistype this = allocate(caster, caster.id, tx, ty, ta-180., level, DURATION)
-				set .damage_give = DATA_REAL3 * caster.damage_give
+				set .damage_give = DATA_REAL_3 * caster.damage_give
 				call plusStatValue(ENUM_STAT_ATTACK,(.caster.getCalculatedStatValue(DAMAGE_STAT2) * DAMAGE_AMPLIFIER2) * (1+DAMAGE_PER_LEVEL*(level)))
 				call issueTargetOrder("attack",target.origin_unit)
 				call Effect.create(EFFECT_PATH3,.x,.y,.z,270.).setScale(0.66).kill()
@@ -1517,7 +1509,7 @@ scope Ability20f0 initializer init
 				call damageTarget(.target)
 				call Backswing.create(.caster)
 				if UnitClass(.caster).getClass(ENUM_UNIT_CLASS_ILLUSION) <= 0 then
-					if .caster.luckyTest(.caster.getCalculatedStatValue(DAMAGE_STAT3),DATA_REAL1,DATA_REAL2) then
+					if .caster.luckyTest(.caster.getCalculatedStatValue(DAMAGE_STAT3),DATA_REAL_1,DATA_REAL_2) then
 						call illusion.create(.caster,.target,.level)
 					endif
 				endif
@@ -1579,7 +1571,7 @@ scope Buff20g0 initializer init
 
 		static method damageCallback takes nothing returns nothing
 			local thistype this = 0
-			if EVT_DAMAGE_ATTACK_TYPE != Damage.ATTACK_TYPE_BASIC then
+			if EVT_DAMAGE_ATTACK_TYPE != ENUM_DAMAGE_BASIC then
 				return
 			endif
 			set this = Trigger.getData(GetTriggeringTrigger())
@@ -1590,7 +1582,7 @@ scope Buff20g0 initializer init
 		endmethod
 
 		method update takes nothing returns boolean
-			local real new = .caster.getCalculatedStatValue(DAMAGE_STAT1)*DAMAGE_AMPLIFIER1*(1+DAMAGE_PER_LEVEL*(.level))
+			local real new = .caster.getCalculatedStatValue(DAMAGE_STAT_1)*DAMAGE_AMPLIFIER_1*(1+DAMAGE_PER_LEVEL*(.level))
 			if new > .v then
 				set .v = new
 			endif
@@ -1601,8 +1593,8 @@ scope Buff20g0 initializer init
 			set .trig = Trigger.create(this)
 			call .trig.addCondition(function thistype.damageCallback)
 			call Event.register(.trig.main_trigger,ENUM_EVENT_DAMAGE_MODIFY)
-			set .v = .caster.getCalculatedStatValue(DAMAGE_STAT1)*DAMAGE_AMPLIFIER1*(1+DAMAGE_PER_LEVEL*(.level))
-			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,DATA_REAL1)
+			set .v = .caster.getCalculatedStatValue(DAMAGE_STAT_1)*DAMAGE_AMPLIFIER_1*(1+DAMAGE_PER_LEVEL*(.level))
+			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,DATA_REAL_1)
 			/**/
 			set .e1 = Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"hand left")
 			set .e2 = Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"hand right")
@@ -1611,7 +1603,7 @@ scope Buff20g0 initializer init
 
 		method onDestroy takes nothing returns nothing
 			call .trig.destroy()
-			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,-DATA_REAL1)
+			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,-DATA_REAL_1)
 			call .e1.kill()
 			call .e2.kill()
 			set .e1 = 0
@@ -1681,8 +1673,8 @@ scope Buff20h1 initializer init
 		endmethod
 
 		method update takes nothing returns boolean
-			call .caster.healUnit(target,.caster.getCalculatedStatValue(DAMAGE_STAT1)*DAMAGE_AMPLIFIER1*(1+DAMAGE_PER_LEVEL*(.level)))
-			call target.restoreMP(.caster.getCalculatedStatValue(DAMAGE_STAT2)*DAMAGE_AMPLIFIER2*(1+DAMAGE_PER_LEVEL*(.level)))
+			call .caster.healUnit(target,.caster.getCalculatedStatValue(DAMAGE_STAT_1)*DAMAGE_AMPLIFIER_1*(1+DAMAGE_PER_LEVEL*(.level)))
+			call target.restoreMP(.caster.getCalculatedStatValue(DAMAGE_STAT_2)*DAMAGE_AMPLIFIER_2*(1+DAMAGE_PER_LEVEL*(.level)))
 			return true
 		endmethod
 
@@ -2063,7 +2055,7 @@ scope Ability20i0 initializer init
 			endmethod
 
 			static method create takes Unit caster, Block block, integer level returns thistype
-				local thistype this = allocate(caster,UNIT_ID1,block.x,block.y,270.,level)
+				local thistype this = allocate(caster,UNIT_ID_1,block.x,block.y,270.,level)
 				set .block = block
 				/*부활하지 않음*/
 				set .is_revive = false
@@ -2114,7 +2106,7 @@ scope Ability20i0 initializer init
 				set MY_RESPOND_ABILITY = Ability.getUnitAbilityById(.caster,ID)
 				if MY_RESPOND_ABILITY > 0 then
 					set .caster.mp = .caster.mp - .manacost
-					set .caster.hp = .caster.hp - .caster.hp*DATA_REAL1
+					set .caster.hp = .caster.hp - .caster.hp*DATA_REAL_1
 					set MY_RESPOND_TOWER = mytower.create(.caster,.block,.level)
 					set MY_RESPOND_EVENT_ID = 0
 					call TriggerEvaluate(MY_RESPOND)
@@ -2263,7 +2255,7 @@ scope Buff20j0 initializer init
 		endmethod
 
 		method intervalAction takes nothing returns nothing
-			set .caster.mp = .caster.mp - DATA_INTEGER2*INTERVAL
+			set .caster.mp = .caster.mp - DATA_INTEGER_2*INTERVAL
 			if .caster.mp <= 0 then
 				set .want_kill = true
 			endif
@@ -2274,11 +2266,11 @@ scope Buff20j0 initializer init
 			if EVT_DAMAGE_ATTACKER != .target then
 				return
 			endif
-			if EVT_DAMAGE_RANGE_TYPE == Damage.RANGE_TYPE_MELEE and EVT_DAMAGE_ATTACK_TYPE == Damage.ATTACK_TYPE_BASIC and /*
-				*/EVT_DAMAGE_ONHIT_TYPE == Damage.ONHIT_TYPE_ONHIT then
+			if EVT_DAMAGE_RANGE_TYPE == ENUM_DAMAGE_MELEE and EVT_DAMAGE_ATTACK_TYPE == ENUM_DAMAGE_BASIC and /*
+				*/EVT_DAMAGE_ONHIT_TYPE == ENUM_DAMAGE_ONHIT then
 				/*'근접'기본공격*/
-				set EVT_DAMAGE_PLUS = EVT_DAMAGE_PLUS + .owner.getCalculatedStatValue(DAMAGE_STAT1)*DAMAGE_AMPLIFIER1 * (1+DAMAGE_PER_LEVEL*(.level))
-				set .caster.mp = .caster.mp + DATA_INTEGER2
+				set EVT_DAMAGE_PLUS = EVT_DAMAGE_PLUS + .owner.getCalculatedStatValue(DAMAGE_STAT_1)*DAMAGE_AMPLIFIER_1 * (1+DAMAGE_PER_LEVEL*(.level))
+				set .caster.mp = .caster.mp + DATA_INTEGER_2
 			endif
 		endmethod
 
@@ -2286,7 +2278,7 @@ scope Buff20j0 initializer init
 			if .as != 0. then
 				call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,-.as)
 			endif
-			set .as = DATA_REAL1+DATA_REAL2*(.level)
+			set .as = DATA_REAL_1+DATA_REAL_2*(.level)
 			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,.as)
 			return true
 		endmethod
@@ -2300,7 +2292,7 @@ scope Buff20j0 initializer init
 				call TriggerEvaluate(MY_RESPOND)
 			endif
 			set .interval = INTERVAL
-			call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_INTEGER1)
+			call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_INTEGER_1)
 			call .target.addSkin(SKIN_ID)
 			/*추뎀트리거*/
 			set .main_trigger = Trigger.create(this)
@@ -2317,7 +2309,7 @@ scope Buff20j0 initializer init
 
 		method onDestroy takes nothing returns nothing
 			call .target.multiplyStatValue(ENUM_STAT_ATTACK_SPEED,-.as)
-			call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_INTEGER1)
+			call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_INTEGER_1)
 			call .target.removeSkin(SKIN_ID)
 			set MY_RESPOND_ABILITY = Ability.getUnitAbilityById(.caster,ID)
 			if MY_RESPOND_ABILITY > 0 then
@@ -2457,7 +2449,7 @@ scope Buff20k0 initializer init
 		endmethod
 
 		method intervalAction takes nothing returns nothing
-			set .caster.mp = .caster.mp - DATA_INTEGER2*INTERVAL
+			set .caster.mp = .caster.mp - DATA_INTEGER_2*INTERVAL
 			if .caster.mp <= 0 then
 				set .want_kill = true
 			endif
@@ -2468,9 +2460,9 @@ scope Buff20k0 initializer init
 			if EVT_DAMAGE_ATTACKER != .target then
 				return
 			endif
-			if EVT_DAMAGE_RANGE_TYPE == Damage.RANGE_TYPE_MELEE and EVT_DAMAGE_ATTACK_TYPE == Damage.ATTACK_TYPE_BASIC then
+			if EVT_DAMAGE_RANGE_TYPE == ENUM_DAMAGE_MELEE and EVT_DAMAGE_ATTACK_TYPE == ENUM_DAMAGE_BASIC then
 				/*'근접'기본공격*/
-				set EVT_DAMAGE_PLUS = EVT_DAMAGE_PLUS + .owner.getCalculatedStatValue(DAMAGE_STAT1)*DAMAGE_AMPLIFIER1 * (1+DAMAGE_PER_LEVEL*(.level))
+				set EVT_DAMAGE_PLUS = EVT_DAMAGE_PLUS + .owner.getCalculatedStatValue(DAMAGE_STAT_1)*DAMAGE_AMPLIFIER_1 * (1+DAMAGE_PER_LEVEL*(.level))
 			endif
 		endmethod
 
@@ -2483,8 +2475,8 @@ scope Buff20k0 initializer init
 				call TriggerEvaluate(MY_RESPOND)
 			endif
 			set .interval = INTERVAL
-			call .target.multiplyStatValue(ENUM_STAT_MAXHP,DATA_REAL1)
-			call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_INTEGER1)
+			call .target.multiplyStatValue(ENUM_STAT_MAXHP,DATA_REAL_1)
+			call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_INTEGER_1)
 			call .target.addSkin(SKIN_ID)
 			/*추뎀트리거*/
 			set .main_trigger = Trigger.create(this)
@@ -2498,8 +2490,8 @@ scope Buff20k0 initializer init
 		endmethod
 
 		method onDestroy takes nothing returns nothing
-			call .target.multiplyStatValue(ENUM_STAT_MAXHP,-DATA_REAL1)
-			call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_INTEGER1)
+			call .target.multiplyStatValue(ENUM_STAT_MAXHP,-DATA_REAL_1)
+			call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_INTEGER_1)
 			call .target.removeSkin(SKIN_ID)
 			set MY_RESPOND_ABILITY = Ability.getUnitAbilityById(.caster,ID)
 			if MY_RESPOND_ABILITY > 0 then
@@ -2628,7 +2620,7 @@ scope Ability20l0 initializer init
 				local real ra = GetRandomReal(0,360)
 				local real dx = 0.
 				local real dy = 0.
-				set .onhit_type = Damage.ONHIT_TYPE_NONHIT
+				call setDamageFlagById(DAMAGE_ID_2)
 				if exists then
 					set .damage = .damage * DAMAGE_PRIMARY
 					return false
@@ -2656,7 +2648,7 @@ scope Ability20l0 initializer init
 			static method create takes Unit caster, Unit target, integer level returns thistype
 				local thistype this = allocate(caster,EFFECT_PATH1,target,STARTAT,RANGE,TARGET_MAX)
 				set .velo = VELO
-				call setDamageFlagById(ID)
+				call setDamageFlagById(DAMAGE_ID_1)
 				set .damage = .owner.getCalculatedStatValue(DAMAGE_STAT1)*DAMAGE_AMPLIFIER1*(1+DAMAGE_PER_LEVEL*(level))
 				set .weapon_type = WEAPON_TYPE_METAL_MEDIUM_SLICE
 				return this
@@ -2831,7 +2823,7 @@ scope Buff20n0 initializer init
 			/*스탯*/
 			call .target.multiplyStatValue(ENUM_STAT_RESISTANCE,-.v)
 			call .target.multiplyStatValue(ENUM_STAT_DEFENSE,-.v)
-			set .v = DATA_REAL1 + (DATA_REAL2*(.level))
+			set .v = DATA_REAL_1 + (DATA_REAL_2*(.level))
 			call .target.multiplyStatValue(ENUM_STAT_RESISTANCE,.v)
 			call .target.multiplyStatValue(ENUM_STAT_DEFENSE,.v)
 			return true
@@ -2839,7 +2831,7 @@ scope Buff20n0 initializer init
 
 		method init takes nothing returns boolean
 			call addEffect(Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"origin"))
-			set .v = DATA_REAL1 + (DATA_REAL2*(.level))
+			set .v = DATA_REAL_1 + (DATA_REAL_2*(.level))
 			call .target.multiplyStatValue(ENUM_STAT_RESISTANCE,.v)
 			call .target.multiplyStatValue(ENUM_STAT_DEFENSE,.v)
 			return true
@@ -2905,11 +2897,11 @@ scope Buff20o0 initializer init
 		endmethod
 
 		method getAdditionalDamage takes nothing returns real
-			return .target.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1 * (1+DAMAGE_PER_LEVEL * (.level))
+			return .target.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_1 * (1+DAMAGE_PER_LEVEL * (.level))
 		endmethod
 
 		method reduceHP takes real val returns nothing
-			local real th = .target.getCalculatedStatValue(DAMAGE_STAT1) * DATA_REAL3
+			local real th = .target.getCalculatedStatValue(DAMAGE_STAT_1) * DATA_REAL_3
 			if .target.hp <= th then
 				return
 			endif
@@ -2926,9 +2918,9 @@ scope Buff20o0 initializer init
 				if EVT_DAMAGE_ATTACKER != .target then
 					return
 				endif
-				if EVT_DAMAGE_ATTACK_TYPE == Damage.ATTACK_TYPE_BASIC then
+				if EVT_DAMAGE_ATTACK_TYPE == ENUM_DAMAGE_BASIC then
 					set EVT_DAMAGE_PLUS = EVT_DAMAGE_PLUS + getAdditionalDamage()
-					call reduceHP(.target.getCalculatedStatValue(DAMAGE_STAT1) * DATA_REAL2)
+					call reduceHP(.target.getCalculatedStatValue(DAMAGE_STAT_1) * DATA_REAL_2)
 				endif
 			elseif Event.getValue() == ENUM_EVENT_WEAPON_CHANGE then
 				if EVT_WEAPON_CHANGE_UNIT != .target then
@@ -2946,7 +2938,7 @@ scope Buff20o0 initializer init
 
 		method init takes nothing returns boolean
 			call addEffect(Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"overhead"))
-			call .target.plusStatValue(ENUM_STAT_ATTACK_SPEED,DATA_REAL1)
+			call .target.plusStatValue(ENUM_STAT_ATTACK_SPEED,DATA_REAL_1)
 			set .main_trigger = Trigger.new(this)
 			set .main_cond = TriggerAddCondition(.main_trigger,function thistype.cond)
 			call Event.register(.main_trigger,ENUM_EVENT_DAMAGE_MODIFY)
@@ -2955,7 +2947,7 @@ scope Buff20o0 initializer init
 		endmethod
 
 		method onDestroy takes nothing returns nothing
-			call .target.plusStatValue(ENUM_STAT_ATTACK_SPEED,-DATA_REAL1)
+			call .target.plusStatValue(ENUM_STAT_ATTACK_SPEED,-DATA_REAL_1)
 			//! runtextmacro destroyTriggerAndCondition(".main_trigger",".main_cond")
 		endmethod
 
@@ -3028,15 +3020,15 @@ scope Buff20p0 initializer init
 
 		method update takes nothing returns boolean
 			call .target.minusStatValue(ENUM_STAT_DEFENSE,-.v2)
-			set .v2 = .caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1 * (1+DAMAGE_PER_LEVEL*(.level))
+			set .v2 = .caster.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_1 * (1+DAMAGE_PER_LEVEL*(.level))
 			call .target.minusStatValue(ENUM_STAT_DEFENSE,.v2)
 			return true
 		endmethod
 
 		method init takes nothing returns boolean
 			call addEffect(Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"chest"))
-			set .v1 = Math.reduceDivisor(DATA_REAL1)
-			set .v2 = .caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1 * (1+DAMAGE_PER_LEVEL*(.level))
+			set .v1 = Math.reduceDivisor(DATA_REAL_1)
+			set .v2 = .caster.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_1 * (1+DAMAGE_PER_LEVEL*(.level))
 			call .target.divideStatValue(ENUM_STAT_MOVEMENT_SPEED,.v1)
 			call .target.minusStatValue(ENUM_STAT_DEFENSE,.v2)
 			call .target.plusStatus(ENUM_STATUS_ROOT)
@@ -3178,7 +3170,7 @@ scope Ability20q0 initializer init
 				local real tx = Math.pPX(target.x,75.,ta)
 				local real ty = Math.pPY(target.y,75.,ta)
 				local thistype this = allocate(caster, target.id, tx, ty, ta-180., level, DURATION)
-				set .damage_give = DATA_REAL3 * caster.damage_give
+				set .damage_give = DATA_REAL_3 * caster.damage_give
 				call plusStatValue(ENUM_STAT_ATTACK,(.caster.getCalculatedStatValue(DAMAGE_STAT2) * DAMAGE_AMPLIFIER2) * (1+DAMAGE_PER_LEVEL*(level)))
 				call issueTargetOrder("attack",target.origin_unit)
 				call Effect.create(EFFECT_PATH1,.x,.y,.z,270.).setScale(1.11).kill()
@@ -3199,7 +3191,7 @@ scope Ability20q0 initializer init
 			method executeTarget takes Unit target returns nothing
 				call damageTarget(target)
 				if UnitClass(.owner).getClass(ENUM_UNIT_CLASS_ILLUSION) <= 0 then
-					if .owner.luckyTest(.owner.getCalculatedStatValue(DAMAGE_STAT3),DATA_REAL1,DATA_REAL2) then
+					if .owner.luckyTest(.owner.getCalculatedStatValue(DAMAGE_STAT3),DATA_REAL_1,DATA_REAL_2) then
 						call illusion.create(.owner,.target,.level)
 					endif
 				endif
@@ -3267,14 +3259,14 @@ scope Ability20r0 initializer init
 		public struct skeleton extends Summon
 
 			static method create takes Unit caster, real x, real y, real yaw, integer level, real tx, real ty returns thistype
-				local thistype this = allocate(caster,UNIT_ID1,x,y,yaw,level,DURATION)
+				local thistype this = allocate(caster,UNIT_ID_1,x,y,yaw,level,DURATION)
 				local real a = Math.anglePoints(.caster.x,.caster.y,tx,ty)
 				call setScale(0.95)
 				call issuePointOrder("attack",Math.pPX(.caster.x,RANGE,a),Math.pPY(.caster.y,RANGE,a))
 				call Effect.create(EFFECT_PATH1,.x,.y,.z+.pivot_z,0.).setScale(1.25).kill()
 				call plusStatValue(ENUM_STAT_ATTACK,.caster.getCalculatedStatValue(DAMAGE_STAT1) *DAMAGE_AMPLIFIER1*(1+DAMAGE_PER_LEVEL*(level)))
 				call plusStatValue(ENUM_STAT_MAXHP,.caster.getCalculatedStatValue(DAMAGE_STAT2) *DAMAGE_AMPLIFIER2*(1+DAMAGE_PER_LEVEL*(level)))
-				set .damage_give = caster.damage_give * DATA_REAL1
+				set .damage_give = caster.damage_give * DATA_REAL_1
 				set .hide_when_dead = false
 				return this
 			endmethod
@@ -3378,12 +3370,12 @@ scope Buff20s0 initializer init
 
 		method init takes nothing returns boolean
 			call addEffect(Effect.createAttatched(EFFECT_PATH1,.target.origin_unit,"head"))
-			call .target.divideStatValue(ENUM_STAT_HEAL_AMP,(1/(1-DATA_REAL1)) - 1)
+			call .target.divideStatValue(ENUM_STAT_HEAL_AMP,(1/(1-DATA_REAL_1)) - 1)
 			return true
 		endmethod
 
 		method onDestroy takes nothing returns nothing
-			call .target.divideStatValue(ENUM_STAT_HEAL_AMP,-((1/(1-DATA_REAL1)) - 1))
+			call .target.divideStatValue(ENUM_STAT_HEAL_AMP,-((1/(1-DATA_REAL_1)) - 1))
 		endmethod
 
 	endstruct

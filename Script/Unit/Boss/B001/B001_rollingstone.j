@@ -41,15 +41,7 @@ private struct rollingstone_fall extends Explosion
 		call c.setPosition(Curve.POINT_MIDDLE,caster.x,caster.y,2000)
 		call c.setPosition(Curve.POINT_MIDDLE+1,x,y,2000)
 		/*데미지플래그*/
-		set .damage_id = ID2
-		set .damage_type = ENUM_DAMAGE_PHYSICAL
-		set .attack_type = ENUM_DAMAGE_SPELL
-		set .interval_type = ENUM_DAMAGE_SINGLE
-		set .vector_type = ENUM_DAMAGE_OUTTER
-		set .target_type = ENUM_DAMAGE_NONTARGET
-		set .aoe_type 	= ENUM_DAMAGE_AOE
-		set .onhit_type = ENUM_DAMAGE_ONHIT
-		set .range_type = ENUM_DAMAGE_MELEE
+		call .setDamageFlagById(ID2)
 		return this
 	endmethod
 
@@ -228,10 +220,6 @@ private struct rollingstone extends BossActor
 		if .ef > 0 then
 			call .ef.kill()
 		endif
-	endmethod
-
-	static method onInit takes nothing returns nothing
-		call DamageTag.add(ID2,ENUM_ABILITY_TAG_EARTH)
 	endmethod
 
 endstruct

@@ -147,10 +147,10 @@ scope Buff3010 initializer init
 		endmethod
 
 		method addValue takes integer level returns nothing
-			call .target.minusStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_INTEGER1)
-			call .target.plusStatValue(ENUM_STAT_EVASION,(.caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1) * (1+DAMAGE_PER_LEVEL*(level)) )
-			set .val1 = .val1 + DATA_INTEGER1
-			set .val2 = .val2 + (.caster.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1) * (1+DAMAGE_PER_LEVEL*(level))
+			call .target.minusStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_INTEGER_1)
+			call .target.plusStatValue(ENUM_STAT_EVASION,(.caster.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_1) * (1+DAMAGE_PER_LEVEL*(level)) )
+			set .val1 = .val1 + DATA_INTEGER_1
+			set .val2 = .val2 + (.caster.getCalculatedStatValue(DAMAGE_STAT_1) * DAMAGE_AMPLIFIER_1) * (1+DAMAGE_PER_LEVEL*(level))
 		endmethod
 
 		method update takes nothing returns boolean
@@ -201,9 +201,9 @@ scope Ability3010 initializer init
 			local Buff bf = 0
 			call e.setDuration(1.5)
 			if IsUnitInGroup(target.origin_unit,.group_wave) then
-				set .onhit_type = Damage.ONHIT_TYPE_NONHIT
+				call setDamageFlagById(DAMAGE_ID_2)
 			else
-				set .onhit_type = Damage.ONHIT_TYPE_ONHIT
+				call setDamageFlagById(DAMAGE_ID_1)
 			endif
 			set bf = Buff.add(.owner,target,ID,.level,DURATION)
 			call bf.addValue(.level)
@@ -214,7 +214,6 @@ scope Ability3010 initializer init
 			local thistype this = allocate(caster,x,y,rad)
 			set .level = level
 			set .interval = INTERVAL
-			call setDamageFlagById(ID)
 			set .count = COUNT
 			set .c = Circle.create(.x,.y,2.,RADIUS3)
 			call .c.setColor(255,R2I(255*0.9),0)
@@ -378,17 +377,17 @@ scope Ability3020 initializer init
 		method onComplete takes nothing returns nothing
 			local Ability a = Ability.getUnitAbilityById(.caster,ID)
 			if a > 0 then
-				if a.value < DATA_INTEGER1 then
-					call .caster.healUnit(.caster,.damage*DATA_REAL1)
+				if a.value < DATA_INTEGER_1 then
+					call .caster.healUnit(.caster,.damage*DATA_REAL_1)
 				else
-					call .caster.healUnit(.caster,.damage*DATA_REAL1*DATA_REAL2)
+					call .caster.healUnit(.caster,.damage*DATA_REAL_1*DATA_REAL_2)
 				endif
 				set .onhit_counter = .onhit_counter + 1
-				if .onhit_counter >= DATA_INTEGER2 then
-					set .onhit_type = Damage.ONHIT_TYPE_ONHIT
+				if .onhit_counter >= DATA_INTEGER_2 then
 					set .onhit_counter = 0
+					call setDamageFlagById(DAMAGE_ID_1)
 				else
-					set .onhit_type = Damage.ONHIT_TYPE_NONHIT
+					call setDamageFlagById(DAMAGE_ID_2)
 				endif
 				call damageTarget(.target)
 				call a.addValue(1)
@@ -410,7 +409,6 @@ scope Ability3020 initializer init
 			call .caster.setAnim("attack")
 			call .caster.setAnimSpeed(1.)
 			set .damage = ( .owner.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1 ) * ( 1+DAMAGE_PER_LEVEL*(.level) )
-			call setDamageFlagById(ID)
 			set .main_trigger = Trigger.new(this)
 			set .main_cond = TriggerAddCondition(.main_trigger,function thistype.weaponChange)
 			call Event.register(.main_trigger,ENUM_EVENT_WEAPON_CHANGE)
@@ -437,12 +435,12 @@ scope Ability3020 initializer init
 
 		method addValue takes integer v returns nothing
 			set .value = .value + v
-			if .value >= DATA_INTEGER1 then
-				set .value = DATA_INTEGER1
+			if .value >= DATA_INTEGER_1 then
+				set .value = DATA_INTEGER_1
 			elseif .value <= 0 then
 				set .value = 0
 			endif
-			set .gauge = I2R(.value) / I2R(DATA_INTEGER1)
+			set .gauge = I2R(.value) / I2R(DATA_INTEGER_1)
 		endmethod
 
 		static method cond takes nothing returns nothing
@@ -450,7 +448,7 @@ scope Ability3020 initializer init
 			if EVT_DAMAGE_ATTACKER != .owner then
 				return
 			endif
-			if EVT_DAMAGE_ATTACK_TYPE != Damage.ATTACK_TYPE_SPELL then
+			if EVT_DAMAGE_ATTACK_TYPE != ENUM_DAMAGE_SPELL then
 				return
 			endif
 			if .value > 0 then
@@ -499,9 +497,9 @@ scope Buff3030 initializer init
 		endmethod
 
 		method intervalAction takes nothing returns nothing
-			if .v1 > DATA_REAL2 then
-				set .v1 = .v1 - DATA_REAL2
-				call .target.multiplyStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_REAL2)
+			if .v1 > DATA_REAL_2 then
+				set .v1 = .v1 - DATA_REAL_2
+				call .target.multiplyStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_REAL_2)
 			else
 				call .target.multiplyStatValue(ENUM_STAT_MOVEMENT_SPEED,-.v1)
 				set .v1 = 0.
@@ -510,9 +508,9 @@ scope Buff3030 initializer init
 		endmethod
 
 		method init takes nothing returns boolean
-			set .v1 = DATA_REAL1
+			set .v1 = DATA_REAL_1
 			call .target.multiplyStatValue(ENUM_STAT_MOVEMENT_SPEED,.v1)
-			set .interval = DATA_REAL3
+			set .interval = DATA_REAL_3
 
 			return true
 		endmethod
@@ -552,13 +550,13 @@ scope Ability3030 initializer init
 				local thistype this = allocate(caster,EFFECT_PATH1,x,y,55,a)
 				local real dist = Math.distancePoints(caster.x,caster.y,x,y)
 				local real val = 0.
-				if dist > DATA_REAL1 then
-					set dist = DATA_REAL1
+				if dist > DATA_REAL_1 then
+					set dist = DATA_REAL_1
 				endif
 				call setDamageFlagById(ID)
 				set .velo = VELO
 				call setTarget(target)
-				set val = (DAMAGE_SECONDARY - DAMAGE_PRIMARY) * (dist/DATA_REAL1) + DAMAGE_PRIMARY
+				set val = (DAMAGE_SECONDARY - DAMAGE_PRIMARY) * (dist/DATA_REAL_1) + DAMAGE_PRIMARY
 				set .damage = (.owner.getCalculatedStatValue(DAMAGE_STAT1) * DAMAGE_AMPLIFIER1) * (1+DAMAGE_PER_LEVEL*(level)) * val
 				set .l = Lightning.create("CLSB",.owner.x,.owner.y,55.,0,0,0)
 				call .l.setTarget2(this)
@@ -738,8 +736,8 @@ scope Ability3040 initializer init
 
 			static method create takes Unit caster, Unit target returns thistype
 				local real d = 0.
-				//! runtextmacro chargeAllocate("caster","DATA_REAL3","Math.anglePoints(caster.x,caster.y,target.x,target.y)")
-				set d = Math.distancePoints(caster.x,caster.y,target.x,target.y)-DATA_REAL2
+				//! runtextmacro chargeAllocate("caster","DATA_REAL_3","Math.anglePoints(caster.x,caster.y,target.x,target.y)")
+				set d = Math.distancePoints(caster.x,caster.y,target.x,target.y)-DATA_REAL_2
 				call setTargetLocation(/*
 					*/Math.pPX(.caster.x,d,Math.anglePoints(caster.x,caster.y,target.x,target.y)),/*
 					*/Math.pPY(.caster.y,d,Math.anglePoints(caster.x,caster.y,target.x,target.y)),/*
@@ -765,7 +763,7 @@ scope Ability3040 initializer init
 				local real dist = Math.distancePoints(.caster.x,.caster.y,.target.x,.target.y)
 				set .level = level
 				/*거리재기*/
-				if dist > DATA_REAL1 then
+				if dist > DATA_REAL_1 then
 					if dolzin.create(.caster,.target) <= 0 then
 						/*돌진 못함*/
 						call .caster.setAnim("stand ready")
@@ -822,7 +820,7 @@ scope Ability3050 initializer init
 			static method create takes Unit caster, Unit target returns thistype
 				//! runtextmacro ridingAllocate("caster","target","0","ID")
 				call setPosition(75.,0.,-90)
-				call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_INTEGER1)
+				call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,DATA_INTEGER_1)
 				call .caster.plusStatus(ENUM_STATUS_DUMMY)
 				call .caster.plusStatus(ENUM_STATUS_HIDE)
 				call .caster.plusStatus(ENUM_STATUS_EVASION)
@@ -831,7 +829,7 @@ scope Ability3050 initializer init
 			endmethod
 
 			method onDestroy takes nothing returns nothing
-				call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_INTEGER1)
+				call .target.plusStatValue(ENUM_STAT_MOVEMENT_SPEED,-DATA_INTEGER_1)
 				call .caster.minusStatus(ENUM_STATUS_DUMMY)
 				call .caster.minusStatus(ENUM_STATUS_HIDE)
 				call .caster.minusStatus(ENUM_STATUS_EVASION)
@@ -940,7 +938,7 @@ scope Ability3050 initializer init
 				local real ny = Math.pPY(.owner.y,55.,.owner.yaw)
 				if .servant <= 0 then
 					if servantTest() then
-						set .servant = horse.create(.owner,UNIT_ID1,nx,ny,.owner.yaw,.level)
+						set .servant = horse.create(.owner,UNIT_ID_1,nx,ny,.owner.yaw,.level)
 					else
 						return false
 					endif
@@ -1054,7 +1052,7 @@ scope Ability3060 initializer init
 			Chain ch = 0
 
 			static method create takes Unit caster, real velo, real angle, Chain ch returns thistype
-				//! runtextmacro knockbackAllocate("caster","(velo-DATA_REAL3)/DATA_REAL2","angle")
+				//! runtextmacro knockbackAllocate("caster","(velo-DATA_REAL_3)/DATA_REAL_2","angle")
 				if .velo < 0. then
 					set .velo = 0.
 				endif
@@ -1063,8 +1061,8 @@ scope Ability3060 initializer init
 				call .sp.suspendFree()
 				call Effect.create(EF_ROCK,caster.x,caster.y,0.,270.).kill()
 				set .z_velo = 550.+(.velo*0.3)
-				set .gravity = (.z_velo*2)/DATA_REAL2
-				set .duration = DATA_REAL2+TIMER_TICK
+				set .gravity = (.z_velo*2)/DATA_REAL_2
+				set .duration = DATA_REAL_2+TIMER_TICK
 				return this
 			endmethod
 
@@ -1092,7 +1090,7 @@ scope Ability3060 initializer init
 				set .ch = nc
 				call .ch.setCaster(caster)
 				call .ch.setTarget(target)
-				set .duration = DATA_REAL1
+				set .duration = DATA_REAL_1
 				call .caster.setAnimSpeed(2.0)
 				call .caster.plusStatus(ENUM_STATUS_CAST)
 				return this
@@ -1496,7 +1494,7 @@ scope Ability3080 initializer init
 				set ef = Effect.createAttatched(EFFECT_PATH3,target.origin_unit,"chest").setDuration(1.5)
 				call damageTarget(target)
 				if not .b then
-					call .owner.restoreMP(DATA_REAL1)
+					call .owner.restoreMP(DATA_REAL_1)
 					set .b = true
 				endif
 			endmethod

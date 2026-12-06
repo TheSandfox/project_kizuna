@@ -144,7 +144,7 @@ function formatField(header1, header2Raw, cellVal) {
         }
         case 'integer': {
             jassType = 'integer';
-            jassValue = isEmpty(cellVal) ? DEFAULT_BY_HEADER_TYPE.integer : String(parseInt(toCleanString(cellVal), 10));
+            jassValue = isEmpty(cellVal) ? DEFAULT_BY_HEADER_TYPE.integer : cellVal;
             break;
         }
         case 'boolean': {
@@ -197,6 +197,15 @@ function main() {
     const row2Types = rows[1];
     const colCount = Math.max(row1Headers.length, row2Types.length);
 
+    const headerLines = ['globals'];
+    for (let c = 0; c < colCount; c++) {
+        const headerName = toCleanString(row1Headers[c]);
+        const headerType = toCleanString(row2Types[c]).toLowerCase();
+        if (!headerName || !headerType || headerType === 'ignore') continue;
+        headerLines.push(`    constant integer ENUM_ABILITY_PARAM_${headerName} = ${c}`);
+    }
+    headerLines.push('endglobals', '');
+
     const blocks = [];
 
     // 3행(index 2)부터 순회하며 1열(index 0) ID가 비면 종료
@@ -229,7 +238,7 @@ function main() {
         blocks.push(lines.join('\n'));
     }
 
-    const outputContent = blocks.join('\n\n') + (blocks.length > 0 ? '\n' : '');
+    const outputContent = headerLines.join('\n') + (blocks.length > 0 ? `\n${blocks.join('\n\n')}\n` : '');
     fs.writeFileSync(OUTPUT_FILE, outputContent, 'utf8');
     console.log(`완료: 총 ${blocks.length}개의 abilityParam 텍스트매크로를 '${OUTPUT_FILE}'에 생성했습니다.`);
 }

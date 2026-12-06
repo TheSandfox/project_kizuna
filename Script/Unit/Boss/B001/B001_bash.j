@@ -39,15 +39,8 @@ private struct rockexplosion extends Explosion
 		set .interval = delay
 		set .strong = strong
 		//
-		set .damage_id = ID1
-		set .damage_type = ENUM_DAMAGE_PHYSICAL
-		set .attack_type = ENUM_DAMAGE_BASIC
-		set .interval_type = ENUM_DAMAGE_SINGLE
-		set .vector_type = ENUM_DAMAGE_OUTTER
-		set .target_type = ENUM_DAMAGE_TARGET
-		set .aoe_type 	= ENUM_DAMAGE_AOE
-		set .onhit_type = ENUM_DAMAGE_ONHIT
-		set .range_type = ENUM_DAMAGE_RANGED
+		/*데미지플래그*/
+		call .setDamageFlagById(ID1)
 		call activate()
 		return this
 	endmethod
@@ -155,10 +148,6 @@ private struct sanrengeki extends BossActor
 	method onDestroy takes nothing returns nothing
 		call .caster.setAnimSpeed(1.0)
 		call .caster.queueAnim("stand ready")
-	endmethod
-
-	static method onInit takes nothing returns nothing
-		call DamageTag.add(ID1,ENUM_ABILITY_TAG_EARTH)
 	endmethod
 
 endstruct

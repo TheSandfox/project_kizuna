@@ -1,3 +1,87 @@
+globals
+    constant integer ENUM_ABILITY_PARAM_ID = 0
+    constant integer ENUM_ABILITY_PARAM_NAME = 1
+    constant integer ENUM_ABILITY_PARAM_ICON_PATH = 2
+    constant integer ENUM_ABILITY_PARAM_TIER = 3
+    constant integer ENUM_ABILITY_PARAM_COST = 4
+    constant integer ENUM_ABILITY_PARAM_CAST_TYPE = 5
+    constant integer ENUM_ABILITY_PARAM_TAG_1 = 6
+    constant integer ENUM_ABILITY_PARAM_TAG_2 = 7
+    constant integer ENUM_ABILITY_PARAM_TAG_3 = 8
+    constant integer ENUM_ABILITY_PARAM_TAG_4 = 9
+    constant integer ENUM_ABILITY_PARAM_COOLDOWN_MAX = 10
+    constant integer ENUM_ABILITY_PARAM_COOLDOWN_MIN = 11
+    constant integer ENUM_ABILITY_PARAM_MANACOST = 12
+    constant integer ENUM_ABILITY_PARAM_CAST = 13
+    constant integer ENUM_ABILITY_PARAM_DELAY = 14
+    constant integer ENUM_ABILITY_PARAM_DURATION = 15
+    constant integer ENUM_ABILITY_PARAM_RANGE = 16
+    constant integer ENUM_ABILITY_PARAM_RANGE_SECONDARY = 17
+    constant integer ENUM_ABILITY_PARAM_BACKSWING = 18
+    constant integer ENUM_ABILITY_PARAM_RADIUS1 = 19
+    constant integer ENUM_ABILITY_PARAM_RADIUS2 = 20
+    constant integer ENUM_ABILITY_PARAM_RADIUS3 = 21
+    constant integer ENUM_ABILITY_PARAM_ROTSPEED = 22
+    constant integer ENUM_ABILITY_PARAM_STARTAT = 23
+    constant integer ENUM_ABILITY_PARAM_VELO = 24
+    constant integer ENUM_ABILITY_PARAM_INTERVAL = 25
+    constant integer ENUM_ABILITY_PARAM_WIDTH = 26
+    constant integer ENUM_ABILITY_PARAM_CHARGE = 27
+    constant integer ENUM_ABILITY_PARAM_COUNT = 28
+    constant integer ENUM_ABILITY_PARAM_TARGET_MAX = 29
+    constant integer ENUM_ABILITY_PARAM_CHARGE_DURATION = 30
+    constant integer ENUM_ABILITY_PARAM_CHARGE_SPEED = 31
+    constant integer ENUM_ABILITY_PARAM_KNOCKBACK_DISTANCE = 32
+    constant integer ENUM_ABILITY_PARAM_KNOCKBACK_DURATION = 33
+    constant integer ENUM_ABILITY_PARAM_STAT_BONUS_1 = 34
+    constant integer ENUM_ABILITY_PARAM_STAT_BONUS_2 = 35
+    constant integer ENUM_ABILITY_PARAM_UNIT_ID_1 = 36
+    constant integer ENUM_ABILITY_PARAM_UNIT_ID_2 = 37
+    constant integer ENUM_ABILITY_PARAM_UNIT_ID_3 = 38
+    constant integer ENUM_ABILITY_PARAM_UNIT_ID_4 = 39
+    constant integer ENUM_ABILITY_PARAM_BUFF_ID_1 = 40
+    constant integer ENUM_ABILITY_PARAM_BUFF_ID_2 = 42
+    constant integer ENUM_ABILITY_PARAM_BUFF_ID_3 = 44
+    constant integer ENUM_ABILITY_PARAM_BUFF_ID_4 = 46
+    constant integer ENUM_ABILITY_PARAM_IS_WEAPON = 48
+    constant integer ENUM_ABILITY_PARAM_WEAPON_IS_RANGED = 49
+    constant integer ENUM_ABILITY_PARAM_WEAPON_RANGE = 50
+    constant integer ENUM_ABILITY_PARAM_WEAPON_DELAY = 51
+    constant integer ENUM_ABILITY_PARAM_WEAPON_CAN_ATTACK_ALLY = 52
+    constant integer ENUM_ABILITY_PARAM_WEAPON_CANT_ATTACK_ENEMY = 53
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_BASE = 54
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_PRIMARY = 55
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_SECONDARY = 56
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_PER_LEVEL = 57
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_STAT1 = 58
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_AMPLIFIER1 = 59
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_STAT2 = 60
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_AMPLIFIER2 = 61
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_STAT3 = 62
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_AMPLIFIER3 = 63
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_STAT4 = 64
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_AMPLIFIER4 = 65
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_ID_1 = 66
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_ID_2 = 67
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_ID_3 = 68
+    constant integer ENUM_ABILITY_PARAM_DAMAGE_ID_4 = 69
+    constant integer ENUM_ABILITY_PARAM_DATA_REAL_1 = 70
+    constant integer ENUM_ABILITY_PARAM_DATA_REAL_2 = 72
+    constant integer ENUM_ABILITY_PARAM_DATA_REAL_3 = 74
+    constant integer ENUM_ABILITY_PARAM_DATA_REAL_4 = 76
+    constant integer ENUM_ABILITY_PARAM_DATA_REAL_5 = 78
+    constant integer ENUM_ABILITY_PARAM_DATA_INTEGER_1 = 80
+    constant integer ENUM_ABILITY_PARAM_DATA_INTEGER_2 = 82
+    constant integer ENUM_ABILITY_PARAM_DATA_INTEGER_3 = 84
+    constant integer ENUM_ABILITY_PARAM_DATA_INTEGER_4 = 86
+    constant integer ENUM_ABILITY_PARAM_DATA_INTEGER_5 = 88
+    constant integer ENUM_ABILITY_PARAM_DATA_BOOLEAN_1 = 90
+    constant integer ENUM_ABILITY_PARAM_DATA_BOOLEAN_2 = 92
+    constant integer ENUM_ABILITY_PARAM_DATA_BOOLEAN_3 = 94
+    constant integer ENUM_ABILITY_PARAM_DATA_BOOLEAN_4 = 96
+    constant integer ENUM_ABILITY_PARAM_DATA_BOOLEAN_5 = 98
+endglobals
+
 //! textmacro abilityParam1000
 globals
 	private constant integer ID = '1000'
@@ -6,10 +90,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 8.0
 	private constant real COOLDOWN_MIN = 2.0
 	private constant integer MANACOST = 25
@@ -19,22 +103,15 @@ globals
 	private constant real CHARGE_SPEED = 1250.0
 	private constant real KNOCKBACK_DISTANCE = 100.0
 	private constant real KNOCKBACK_DURATION = 0.5
+	private constant integer STAT_BONUS_1 = ENUM_STAT_DEFENSE
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PRIMARY = 1.33
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.5
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_DEFENSE
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_DEFENSE
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 1.5
+	private constant integer DAMAGE_ID_1 = '1000'
+	private constant integer DAMAGE_ID_2 = '1001'
 endglobals
 //! endtextmacro
 
@@ -46,31 +123,23 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_DRAG_TO_USE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_LIGHTNING
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_LIGHTNING
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 6.7
 	private constant real COOLDOWN_MIN = 0.5
 	private constant integer MANACOST = 27
 	private constant real CAST = 0.25
 	private constant real DELAY = 0.65
 	private constant real RANGE = 500.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAGIC_PENET
 	private constant boolean IS_WEAPON = false
-	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 2.25
+	private constant real DAMAGE_PER_LEVEL = 0.07
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAGIC_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 2.25
+	private constant integer DAMAGE_ID_1 = '1010'
 endglobals
 //! endtextmacro
 
@@ -82,10 +151,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIREARM
-	private constant integer TAG2 = ENUM_ABILITY_TAG_PIERCE
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIREARM
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_PIERCE
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -93,6 +162,8 @@ globals
 	private constant real BACKSWING = 0.25
 	private constant real STARTAT = 45.0
 	private constant real VELO = 1875.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ACCURACY
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 600.0
@@ -100,21 +171,11 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 2.25
-	private constant real DAMAGE_AMPLIFIER2 = 1.0
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 2.25
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ATTACK_SPEED
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ACCURACY
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER2 = 1.0
+	private constant integer DAMAGE_ID_1 = '1020'
 endglobals
 //! endtextmacro
 
@@ -126,10 +187,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIRE
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIRE
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 5.5
 	private constant real COOLDOWN_MIN = 0.5
 	private constant integer MANACOST = 25
@@ -140,21 +201,13 @@ globals
 	private constant real RADIUS3 = 145.0
 	private constant real STARTAT = 32.5
 	private constant real VELO = 1100.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_SPELL_BOOST
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 2.25
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_SPELL_BOOST
+	private constant real DAMAGE_AMPLIFIER1 = 2.25
+	private constant integer DAMAGE_ID_1 = '1030'
 endglobals
 //! endtextmacro
 
@@ -166,10 +219,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_UNIT
-	private constant integer TAG1 = ENUM_ABILITY_TAG_LIGHTNING
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_LIGHTNING
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 5.3
 	private constant real COOLDOWN_MIN = 0.5
 	private constant integer MANACOST = 22
@@ -179,23 +232,15 @@ globals
 	private constant real BACKSWING = 0.15
 	private constant real INTERVAL = 0.15
 	private constant integer TARGET_MAX = 4
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.55
-	private constant real DAMAGE_AMPLIFIER2 = 0.85
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
+	private constant real DAMAGE_AMPLIFIER1 = 1.55
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER2 = 0.85
+	private constant integer DAMAGE_ID_1 = '1040'
 endglobals
 //! endtextmacro
 
@@ -207,13 +252,15 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_DIVINE
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_DIVINE
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXHP
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 550.0
@@ -221,25 +268,15 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = true
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.02
-	private constant real DAMAGE_AMPLIFIER2 = 0.7
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAXHP
+	private constant real DAMAGE_AMPLIFIER1 = 0.02
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAGICPOWER
+	private constant real DAMAGE_AMPLIFIER2 = 0.7
 	private constant integer DAMAGE_STAT3 = ENUM_STAT_SKILL_LEVEL
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXHP
-	private constant real DATA_REAL1 = 0.01
-	private constant real DATA_REAL2 = 0.3
-	private constant real DATA_REAL3 = 4.0
+	private constant integer DAMAGE_ID_1 = '1050'
+	private constant real DATA_REAL_1 = 0.0325
+	private constant real DATA_REAL_2 = 0.3
+	private constant real DATA_REAL_3 = 4.0
 endglobals
 //! endtextmacro
 
@@ -251,19 +288,18 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 30.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 20
 	private constant real RANGE = 600.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_EVASION
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.1
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_EVASION
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
 endglobals
 //! endtextmacro
 
@@ -275,33 +311,25 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 6.0
 	private constant real COOLDOWN_MIN = 0.5
 	private constant integer MANACOST = 45
 	private constant real RANGE = 500.0
 	private constant real RADIUS3 = 65.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.25
-	private constant real DAMAGE_AMPLIFIER2 = 0.35
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 1.25
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
-	private constant real DATA_REAL1 = 24.0
+	private constant real DAMAGE_AMPLIFIER2 = 0.35
+	private constant integer DAMAGE_ID_1 = '1070'
+	private constant real DATA_REAL_1 = 24.0
 endglobals
 //! endtextmacro
 
@@ -313,10 +341,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_PIERCE
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_PIERCE
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 3.5
 	private constant real COOLDOWN_MIN = 0.5
 	private constant integer MANACOST = 15
@@ -328,22 +356,15 @@ globals
 	private constant real VELO = 1400.0
 	private constant real WIDTH = 30.0
 	private constant integer COUNT = 5
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_SECONDARY = 0.15
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.68
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER1 = 1.68
+	private constant integer DAMAGE_ID_1 = '1080'
+	private constant integer DAMAGE_ID_2 = '1081'
 endglobals
 //! endtextmacro
 
@@ -355,13 +376,15 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXHP
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -369,21 +392,11 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.85
-	private constant real DAMAGE_AMPLIFIER2 = 0.015
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.85
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAXHP
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXHP
+	private constant real DAMAGE_AMPLIFIER2 = 0.015
+	private constant integer DAMAGE_ID_1 = '1090'
 endglobals
 //! endtextmacro
 
@@ -395,13 +408,15 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_NORMAL
-	private constant integer TAG2 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_NORMAL
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -409,19 +424,9 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.15
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 1.15
+	private constant integer DAMAGE_ID_1 = '10a0'
 endglobals
 //! endtextmacro
 
@@ -433,13 +438,15 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXHP
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -447,21 +454,11 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.65
-	private constant real DAMAGE_AMPLIFIER2 = 0.0275
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.65
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAXHP
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXHP
+	private constant real DAMAGE_AMPLIFIER2 = 0.0275
+	private constant integer DAMAGE_ID_1 = '10b0'
 endglobals
 //! endtextmacro
 
@@ -473,16 +470,18 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BIO
-	private constant integer TAG2 = ENUM_ABILITY_TAG_PIERCE
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BIO
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_PIERCE
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real BACKSWING = 0.25
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1485.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 500.0
@@ -490,19 +489,9 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.1
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 1.1
+	private constant integer DAMAGE_ID_1 = '10c0'
 endglobals
 //! endtextmacro
 
@@ -514,10 +503,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 12.0
 	private constant real COOLDOWN_MIN = 6.0
 	private constant integer MANACOST = 38
@@ -527,12 +516,11 @@ globals
 	private constant real ROTSPEED = 6.0
 	private constant real INTERVAL = 0.25
 	private constant integer COUNT = 8
-	private constant integer BUFF_ID1 = '10d0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_HPREGEN
+	private constant integer BUFF_ID_1 = '10d0'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
-	private constant real DATA_REAL1 = 5.0
+	private constant real DATA_REAL_1 = 5.0
 endglobals
 //! endtextmacro
 
@@ -544,13 +532,15 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -558,21 +548,11 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.0
-	private constant real DAMAGE_AMPLIFIER2 = 0.2
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 1.0
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_DEFENSE
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER2 = 0.2
+	private constant integer DAMAGE_ID_1 = '10e0'
 endglobals
 //! endtextmacro
 
@@ -584,13 +564,15 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAGICPOWER
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -598,24 +580,14 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.65
-	private constant real DAMAGE_AMPLIFIER2 = 0.3
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.65
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAGICPOWER
-	private constant real DATA_REAL1 = 10.0
-	private constant real DATA_REAL2 = 2.0
-	private constant real DATA_REAL3 = 3.5
+	private constant real DAMAGE_AMPLIFIER2 = 0.3
+	private constant integer DAMAGE_ID_1 = '10f0'
+	private constant real DATA_REAL_1 = 10.0
+	private constant real DATA_REAL_2 = 2.0
+	private constant real DATA_REAL_3 = 3.5
 endglobals
 //! endtextmacro
 
@@ -627,10 +599,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 5.0
 	private constant integer MANACOST = 27
@@ -641,22 +613,14 @@ globals
 	private constant real RADIUS2 = 55.0
 	private constant real STARTAT = 28.5
 	private constant real VELO = 1100.0
-	private constant integer BUFF_ID1 = '10g0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ACCURACY
+	private constant integer STAT_BONUS_2 = ENUM_STAT_EVASION
+	private constant integer BUFF_ID_1 = '10g0'
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.5
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ACCURACY
-	private constant integer STAT_BONUS2 = ENUM_STAT_EVASION
+	private constant real DAMAGE_AMPLIFIER1 = 0.5
+	private constant integer DAMAGE_ID_1 = '10g0'
 endglobals
 //! endtextmacro
 
@@ -668,16 +632,18 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_NORMAL
-	private constant integer TAG2 = ENUM_ABILITY_TAG_THROW
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_NORMAL
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_THROW
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real BACKSWING = 0.25
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1485.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 550.0
@@ -685,19 +651,9 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.5
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 0.5
+	private constant integer DAMAGE_ID_1 = '10h0'
 endglobals
 //! endtextmacro
 
@@ -709,10 +665,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIREARM
-	private constant integer TAG2 = ENUM_ABILITY_TAG_PIERCE
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIREARM
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_PIERCE
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -721,6 +677,8 @@ globals
 	private constant real RADIUS2 = 55.0
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1550.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 550.0
@@ -728,19 +686,10 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.4
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER1 = 0.4
+	private constant integer DAMAGE_ID_1 = '10i0'
+	private constant integer DAMAGE_ID_2 = '10i1'
 endglobals
 //! endtextmacro
 
@@ -752,32 +701,24 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_NATURE
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_NATURE
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 3.0
 	private constant real COOLDOWN_MIN = 3.0
 	private constant integer MANACOST = 20
 	private constant real RADIUS1 = 225.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAXHP
+	private constant integer STAT_BONUS_2 = ENUM_STAT_HPREGEN
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.0375
-	private constant real DAMAGE_AMPLIFIER2 = 0.075
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAXHP
+	private constant real DAMAGE_AMPLIFIER1 = 0.0375
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAXMP
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAXHP
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
-	private constant real DATA_REAL1 = 0.12
+	private constant real DAMAGE_AMPLIFIER2 = 0.075
+	private constant integer DAMAGE_ID_1 = '10j0'
+	private constant real DATA_REAL_1 = 0.12
 endglobals
 //! endtextmacro
 
@@ -789,16 +730,18 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_PIERCE
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_PIERCE
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real BACKSWING = 0.25
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1485.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 550.0
@@ -806,19 +749,9 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.1
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER1 = 1.1
+	private constant integer DAMAGE_ID_1 = '10k0'
 endglobals
 //! endtextmacro
 
@@ -830,23 +763,22 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SUMMON
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SUMMON
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 4.0
 	private constant real COOLDOWN_MIN = 2.0
 	private constant integer MANACOST = 10
 	private constant real CAST = 0.5
 	private constant real DURATION = 10.0
 	private constant real RADIUS3 = 100.0
-	private constant integer UNIT_ID1 = 'SP06'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_HPREGEN
+	private constant integer STAT_BONUS_2 = ENUM_STAT_RODONG
+	private constant integer UNIT_ID_1 = 'SP06'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_HPREGEN
-	private constant integer STAT_BONUS2 = ENUM_STAT_RODONG
-	private constant real DATA_REAL1 = 0.1
-	private constant real DATA_REAL2 = 0.5
+	private constant real DATA_REAL_1 = 0.1
+	private constant real DATA_REAL_2 = 0.5
 endglobals
 //! endtextmacro
 
@@ -858,16 +790,18 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_LIGHTNING
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_LIGHTNING
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real RANGE_SECONDARY = 415.0
 	private constant real INTERVAL = 0.15
 	private constant integer TARGET_MAX = 4
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 550.0
@@ -875,21 +809,12 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.65
-	private constant real DAMAGE_AMPLIFIER2 = 0.35
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
+	private constant real DAMAGE_AMPLIFIER1 = 0.65
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER2 = 0.35
+	private constant integer DAMAGE_ID_1 = '10m0'
+	private constant integer DAMAGE_ID_2 = '10m1'
 endglobals
 //! endtextmacro
 
@@ -901,13 +826,15 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_NORMAL
-	private constant integer TAG2 = ENUM_ABILITY_TAG_LIGHTNING
-	private constant integer TAG3 = ENUM_ABILITY_TAG_WILD
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_NORMAL
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_LIGHTNING
+	private constant integer TAG_3 = ENUM_ABILITY_TAG_WILD
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAGICPOWER
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -915,21 +842,11 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.55
-	private constant real DAMAGE_AMPLIFIER2 = 0.55
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.55
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAGICPOWER
+	private constant real DAMAGE_AMPLIFIER2 = 0.55
+	private constant integer DAMAGE_ID_1 = '10n0'
 endglobals
 //! endtextmacro
 
@@ -941,15 +858,17 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real STARTAT = 45.0
 	private constant real VELO = 1375.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_LUCK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_GREED
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 575.0
@@ -957,24 +876,14 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.0
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_LUCK
+	private constant real DAMAGE_AMPLIFIER1 = 1.0
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_GREED
 	private constant integer DAMAGE_STAT3 = ENUM_STAT_LUCK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_LUCK
-	private constant integer STAT_BONUS2 = ENUM_STAT_GREED
-	private constant real DATA_REAL1 = 0.1
-	private constant real DATA_REAL2 = 300.0
-	private constant integer DATA_INTEGER1 = 1
+	private constant integer DAMAGE_ID_1 = '10o0'
+	private constant real DATA_REAL_1 = 0.1
+	private constant real DATA_REAL_2 = 300.0
+	private constant integer DATA_INTEGER_1 = 1
 endglobals
 //! endtextmacro
 
@@ -986,10 +895,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 9.0
 	private constant real COOLDOWN_MIN = 2.0
 	private constant integer MANACOST = 30
@@ -997,21 +906,13 @@ globals
 	private constant real RADIUS2 = 75.0
 	private constant real CHARGE_DURATION = 0.5
 	private constant real CHARGE_SPEED = 1200.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAXHP
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.075
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAXHP
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAXHP
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 0.075
+	private constant integer DAMAGE_ID_1 = '10p0'
 endglobals
 //! endtextmacro
 
@@ -1023,13 +924,15 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG2 = ENUM_ABILITY_TAG_PIERCE
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_PIERCE
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 100.0
@@ -1037,19 +940,9 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.7
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER1 = 0.7
+	private constant integer DAMAGE_ID_1 = '10q0'
 endglobals
 //! endtextmacro
 
@@ -1061,19 +954,18 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXHP
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_BASE = 0.1
 	private constant real DAMAGE_PER_LEVEL = 0.01
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXHP
 endglobals
 //! endtextmacro
 
@@ -1085,19 +977,18 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ACCURACY
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ATTACK
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_BASE = 0.1
 	private constant real DAMAGE_PER_LEVEL = 0.01
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ACCURACY
-	private constant integer STAT_BONUS2 = ENUM_STAT_ATTACK
 endglobals
 //! endtextmacro
 
@@ -1109,19 +1000,18 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_HPREGEN
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXHP
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_BASE = 0.15
 	private constant real DAMAGE_PER_LEVEL = 0.01
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_HPREGEN
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXHP
 endglobals
 //! endtextmacro
 
@@ -1133,10 +1023,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_UNIT
-	private constant integer TAG1 = ENUM_ABILITY_TAG_NORMAL
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_NORMAL
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 6.5
 	private constant real COOLDOWN_MIN = 0.5
 	private constant integer MANACOST = 20
@@ -1144,21 +1034,13 @@ globals
 	private constant real RANGE_SECONDARY = 100.0
 	private constant real BACKSWING = 0.15
 	private constant real VELO = 1500.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 2.0
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 2.0
+	private constant integer DAMAGE_ID_1 = '10u0'
 endglobals
 //! endtextmacro
 
@@ -1170,10 +1052,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BIO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BIO
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -1181,7 +1063,9 @@ globals
 	private constant real BACKSWING = 0.25
 	private constant real STARTAT = 25.0
 	private constant real VELO = 900.0
-	private constant integer BUFF_ID1 = '10v0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
+	private constant integer BUFF_ID_1 = '10v0'
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 500.0
@@ -1189,19 +1073,9 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.05
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER1 = 1.05
+	private constant integer DAMAGE_ID_1 = '10v0'
 endglobals
 //! endtextmacro
 
@@ -1213,10 +1087,10 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_UNIT
-	private constant integer TAG1 = ENUM_ABILITY_TAG_NORMAL
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_NORMAL
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 4.0
 	private constant integer MANACOST = 17
@@ -1224,21 +1098,13 @@ globals
 	private constant real RANGE = 600.0
 	private constant real RANGE_SECONDARY = 500.0
 	private constant real VELO = 2560.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.55
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER1 = 1.55
+	private constant integer DAMAGE_ID_1 = '10w0'
 endglobals
 //! endtextmacro
 
@@ -1250,16 +1116,18 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_DARK
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_DARK
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real BACKSWING = 0.25
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1200.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXMP
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 550.0
@@ -1267,21 +1135,11 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.0
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
+	private constant real DAMAGE_AMPLIFIER1 = 1.0
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXMP
-	private constant real DATA_REAL1 = 0.2
+	private constant integer DAMAGE_ID_1 = '10x0'
+	private constant real DATA_REAL_1 = 0.2
 endglobals
 //! endtextmacro
 
@@ -1293,15 +1151,17 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BASH
-	private constant integer TAG2 = ENUM_ABILITY_TAG_POISON
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BASH
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_POISON
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real DURATION = 4.0
-	private constant integer BUFF_ID1 = '10y0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXHP
+	private constant integer BUFF_ID_1 = '10y0'
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -1309,21 +1169,11 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 0.75
-	private constant real DAMAGE_AMPLIFIER2 = 0.01
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.75
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAXHP
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXHP
+	private constant real DAMAGE_AMPLIFIER2 = 0.01
+	private constant integer DAMAGE_ID_1 = '10y0'
 endglobals
 //! endtextmacro
 
@@ -1335,19 +1185,19 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FOOD
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FOOD
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 1.5
 	private constant real COOLDOWN_MIN = 1.5
 	private constant integer MANACOST = 0
 	private constant real DURATION = 20.0
-	private constant integer BUFF_ID1 = '10z0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_HPREGEN
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MPREGEN
+	private constant integer BUFF_ID_1 = '10z0'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_HPREGEN
-	private constant integer STAT_BONUS2 = ENUM_STAT_MPREGEN
+	private constant real DATA_REAL_1 = 20.0
 endglobals
 //! endtextmacro
 
@@ -1359,19 +1209,19 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FOOD
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FOOD
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 1.5
 	private constant real COOLDOWN_MIN = 1.5
 	private constant integer MANACOST = 0
 	private constant real DURATION = 20.0
-	private constant integer BUFF_ID1 = '10A0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_HPREGEN
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MPREGEN
+	private constant integer BUFF_ID_1 = '10A0'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_HPREGEN
-	private constant integer STAT_BONUS2 = ENUM_STAT_MPREGEN
+	private constant real DATA_REAL_1 = 20.0
 endglobals
 //! endtextmacro
 
@@ -1383,20 +1233,19 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real DURATION = 30.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_LUCK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_LOVE
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_LUCK
-	private constant integer STAT_BONUS2 = ENUM_STAT_LOVE
-	private constant integer DATA_INTEGER1 = 10
-	private constant integer DATA_INTEGER2 = 2
+	private constant integer DATA_INTEGER_1 = 10
+	private constant integer DATA_INTEGER_2 = 2
 endglobals
 //! endtextmacro
 
@@ -1408,14 +1257,16 @@ globals
 	private constant integer TIER = 1
 	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real BACKSWING = 0.25
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_HPREGEN
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 100.0
@@ -1424,19 +1275,9 @@ globals
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_SECONDARY = 3.0
 	private constant real DAMAGE_PER_LEVEL = 0.06
-	private constant real DAMAGE_AMPLIFIER1 = 1.1
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
+	private constant real DAMAGE_AMPLIFIER1 = 1.1
+	private constant integer DAMAGE_ID_1 = '10C0'
 endglobals
 //! endtextmacro
 
@@ -1446,21 +1287,20 @@ globals
 	private constant string NAME = "전투 자극제"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_terran-stimpack-color.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 2.0
 	private constant integer MANACOST = 35
 	private constant real DURATION = 5.0
-	private constant integer BUFF_ID1 = '2000'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_HPREGEN
+	private constant integer BUFF_ID_1 = '2000'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
 endglobals
 //! endtextmacro
 
@@ -1470,12 +1310,12 @@ globals
 	private constant string NAME = "칼날바람"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNWhirlwind.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_NORMAL
-	private constant integer TAG2 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_NORMAL
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 19
@@ -1483,21 +1323,13 @@ globals
 	private constant real ROTSPEED = 6.0
 	private constant real INTERVAL = 0.25
 	private constant integer COUNT = 8
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 0.3
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 0.3
+	private constant integer DAMAGE_ID_1 = '2030'
 endglobals
 //! endtextmacro
 
@@ -1507,12 +1339,12 @@ globals
 	private constant string NAME = "마법 카드패"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_PickACard.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_THROW
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_THROW
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -1520,6 +1352,8 @@ globals
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1250.0
 	private constant integer COUNT = 4
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_LUCK
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 550.0
@@ -1527,23 +1361,16 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 0.6
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.6
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_LUCK
 	private constant integer DAMAGE_STAT3 = ENUM_STAT_LUCK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_UNDEFINED
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_UNDEFINED
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_LUCK
-	private constant real DATA_REAL1 = 0.25
-	private constant real DATA_REAL2 = 255.0
+	private constant integer DAMAGE_ID_1 = '2040'
+	private constant integer DAMAGE_ID_2 = '2041'
+	private constant integer DAMAGE_ID_3 = '2042'
+	private constant integer DAMAGE_ID_4 = '2043'
+	private constant real DATA_REAL_1 = 0.25
+	private constant real DATA_REAL_2 = 255.0
 endglobals
 //! endtextmacro
 
@@ -1553,12 +1380,12 @@ globals
 	private constant string NAME = "암흑비전파동"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_ArchonQ.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_DARK
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_DARK
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 5.25
 	private constant real COOLDOWN_MIN = 5.0
 	private constant integer MANACOST = 25
@@ -1568,22 +1395,14 @@ globals
 	private constant real RANGE_SECONDARY = 1000.0
 	private constant real BACKSWING = 0.25
 	private constant real RADIUS2 = 80.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAGIC_PENET
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 2.65
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAGIC_PENET
-	private constant real DATA_REAL1 = 1.25
+	private constant real DAMAGE_AMPLIFIER1 = 2.65
+	private constant integer DAMAGE_ID_1 = '2050'
+	private constant real DATA_REAL_1 = 1.25
 endglobals
 //! endtextmacro
 
@@ -1593,12 +1412,12 @@ globals
 	private constant string NAME = "수리검 투척"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_Shuriken.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_THROW
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_THROW
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 1.5
 	private constant real COOLDOWN_MIN = 1.5
 	private constant integer MANACOST = 3
@@ -1611,23 +1430,16 @@ globals
 	private constant real INTERVAL = 0.15
 	private constant integer CHARGE = 3
 	private constant integer COUNT = 3
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 0.15
-	private constant real DAMAGE_AMPLIFIER2 = 0.05
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.15
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER2 = 0.05
+	private constant integer DAMAGE_ID_1 = '2060'
+	private constant integer DAMAGE_ID_2 = '2061'
 endglobals
 //! endtextmacro
 
@@ -1637,18 +1449,20 @@ globals
 	private constant string NAME = "불붙은 시미터"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_Gangplank_Passive.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIRE
-	private constant integer TAG2 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIRE
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real DURATION = 5.0
 	private constant integer COUNT = 3
-	private constant integer BUFF_ID1 = '2070'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_HPREGEN
+	private constant integer BUFF_ID_1 = '2070'
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -1656,19 +1470,9 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 1.2
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
+	private constant real DAMAGE_AMPLIFIER1 = 1.2
+	private constant integer DAMAGE_ID_1 = '2070'
 endglobals
 //! endtextmacro
 
@@ -1678,21 +1482,20 @@ globals
 	private constant string NAME = "낚시"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_Fishingpole.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 1.5
 	private constant real COOLDOWN_MIN = 1.5
 	private constant integer MANACOST = 0
 	private constant real CAST = 0.2
 	private constant real RANGE = 600.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_HPREGEN
+	private constant integer STAT_BONUS_2 = ENUM_STAT_LUCK
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_HPREGEN
-	private constant integer STAT_BONUS2 = ENUM_STAT_LUCK
 endglobals
 //! endtextmacro
 
@@ -1702,12 +1505,12 @@ globals
 	private constant string NAME = "돌진 v2"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_storm_ui_icon_varian_charge.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 9.0
 	private constant real COOLDOWN_MIN = 2.0
 	private constant integer MANACOST = 25
@@ -1715,21 +1518,13 @@ globals
 	private constant real RADIUS2 = 75.0
 	private constant real CHARGE_DURATION = 0.5
 	private constant real CHARGE_SPEED = 1200.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAXHP
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 0.1175
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAXHP
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAXHP
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 0.1175
+	private constant integer DAMAGE_ID_1 = '2090'
 endglobals
 //! endtextmacro
 
@@ -1739,17 +1534,19 @@ globals
 	private constant string NAME = "돼지 조련술"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNPig.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SUMMON
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SUMMON
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real DURATION = 5.0
-	private constant integer UNIT_ID1 = 'SP03'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_HPREGEN
+	private constant integer UNIT_ID_1 = 'SP03'
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 650.0
@@ -1758,14 +1555,11 @@ globals
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ATTACK_SPEED
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
-	private constant real DATA_REAL1 = 0.2
-	private constant real DATA_REAL2 = 0.02
-	private constant real DATA_REAL3 = 0.5
-	private constant real DATA_REAL4 = 0.25
-	private constant real DATA_REAL5 = 2.5
+	private constant real DATA_REAL_1 = 0.2
+	private constant real DATA_REAL_2 = 0.02
+	private constant real DATA_REAL_3 = 0.5
+	private constant real DATA_REAL_4 = 0.25
+	private constant real DATA_REAL_5 = 2.5
 endglobals
 //! endtextmacro
 
@@ -1775,21 +1569,20 @@ globals
 	private constant string NAME = "퇴마의 장막"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNSpellBreakerMagicDefend.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 9.0
 	private constant real COOLDOWN_MIN = 2.0
 	private constant integer MANACOST = 30
 	private constant real DURATION = 9.0
-	private constant integer BUFF_ID1 = '20b0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_RESISTANCE
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ATTACK
+	private constant integer BUFF_ID_1 = '20b0'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_RESISTANCE
-	private constant integer STAT_BONUS2 = ENUM_STAT_ATTACK
 endglobals
 //! endtextmacro
 
@@ -1799,17 +1592,19 @@ globals
 	private constant string NAME = "맹독 칼날"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNEnvenomedSpear.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG2 = ENUM_ABILITY_TAG_POISON
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_POISON
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real DURATION = 5.0
-	private constant integer BUFF_ID1 = '20c0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
+	private constant integer BUFF_ID_1 = '20c0'
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -1817,21 +1612,11 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 1.05
-	private constant real DAMAGE_AMPLIFIER2 = 0.1
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 1.05
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER2 = 0.1
+	private constant integer DAMAGE_ID_1 = '20c0'
 endglobals
 //! endtextmacro
 
@@ -1841,22 +1626,21 @@ globals
 	private constant string NAME = "회심의 일격"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_Paladin_SwiftRetribution.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 5.0
 	private constant real COOLDOWN_MIN = 1.75
 	private constant integer MANACOST = 15
 	private constant real DURATION = 1.5
-	private constant integer BUFF_ID1 = '20d0'
-	private constant integer BUFF_ID2 = '20d1'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ACCURACY
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
+	private constant integer BUFF_ID_1 = '20d0'
+	private constant integer BUFF_ID_2 = '20d1'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ACCURACY
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
 endglobals
 //! endtextmacro
 
@@ -1866,35 +1650,27 @@ globals
 	private constant string NAME = "도약강타"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_storm_ui_icon_sonya_leap.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 8.0
 	private constant real COOLDOWN_MIN = 4.0
 	private constant integer MANACOST = 25
 	private constant real DURATION = 0.5
 	private constant real RANGE = 550.0
 	private constant real RADIUS3 = 175.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXHP
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 1.8
-	private constant real DAMAGE_AMPLIFIER2 = 0.03
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 1.8
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAXHP
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXHP
+	private constant real DAMAGE_AMPLIFIER2 = 0.03
+	private constant integer DAMAGE_ID_1 = '20e0'
 endglobals
 //! endtextmacro
 
@@ -1904,16 +1680,18 @@ globals
 	private constant string NAME = "악령의 칼날"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_Shadow_RitualOfSacrifice.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG2 = ENUM_ABILITY_TAG_DARK
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_DARK
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real DURATION = 3.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 125.0
@@ -1921,25 +1699,15 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 0.7
-	private constant real DAMAGE_AMPLIFIER2 = 0.3
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.7
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER2 = 0.3
 	private constant integer DAMAGE_STAT3 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
-	private constant real DATA_REAL1 = 0.25
-	private constant real DATA_REAL2 = 200.0
-	private constant real DATA_REAL3 = 0.33
+	private constant integer DAMAGE_ID_1 = '20f0'
+	private constant real DATA_REAL_1 = 0.25
+	private constant real DATA_REAL_2 = 200.0
+	private constant real DATA_REAL_3 = 0.33
 endglobals
 //! endtextmacro
 
@@ -1949,21 +1717,20 @@ globals
 	private constant string NAME = "광폭화"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNBerserkForTrolls.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 2.0
 	private constant integer MANACOST = 35
 	private constant real DURATION = 4.0
-	private constant integer BUFF_ID1 = '20g0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
+	private constant integer BUFF_ID_1 = '20g0'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
 endglobals
 //! endtextmacro
 
@@ -1973,22 +1740,21 @@ globals
 	private constant string NAME = "자연의 결속"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNManaFlare.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_UNIT
-	private constant integer TAG1 = ENUM_ABILITY_TAG_NATURE
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_NATURE
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 1.5
 	private constant real COOLDOWN_MIN = 1.5
 	private constant integer MANACOST = 10
 	private constant real VELO = 1080.0
-	private constant integer BUFF_ID1 = '20h0'
-	private constant integer BUFF_ID2 = '20h1'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAXHP
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXMP
+	private constant integer BUFF_ID_1 = '20h0'
+	private constant integer BUFF_ID_2 = '20h1'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAXHP
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXMP
 endglobals
 //! endtextmacro
 
@@ -1998,24 +1764,23 @@ globals
 	private constant string NAME = "정찰탑 건설"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNHumanWatchTower.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SERVANT
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SERVANT
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 4.0
 	private constant real COOLDOWN_MIN = 4.0
 	private constant integer MANACOST = 30
 	private constant real CAST = 4.0
 	private constant real DELAY = 0.75
 	private constant real RADIUS3 = 100.0
-	private constant integer UNIT_ID1 = 'SP05'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_RODONG
+	private constant integer STAT_BONUS_2 = ENUM_STAT_HPREGEN
+	private constant integer UNIT_ID_1 = 'SP05'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_RODONG
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
-	private constant real DATA_REAL1 = 0.25
+	private constant real DATA_REAL_1 = 0.25
 endglobals
 //! endtextmacro
 
@@ -2025,20 +1790,19 @@ globals
 	private constant string NAME = "늑대의 상"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNSpiritWolf.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_TRANSFORM
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_TRANSFORM
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 1.5
 	private constant real COOLDOWN_MIN = 1.5
 	private constant integer MANACOST = 20
-	private constant integer BUFF_ID1 = '20j0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
+	private constant integer BUFF_ID_1 = '20j0'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
 endglobals
 //! endtextmacro
 
@@ -2048,20 +1812,19 @@ globals
 	private constant string NAME = "고대 코끼리의 상"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNBlackMammoth.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_TRANSFORM
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_TRANSFORM
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 1.5
 	private constant real COOLDOWN_MIN = 1.5
 	private constant integer MANACOST = 20
-	private constant integer BUFF_ID1 = '20k0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAXHP
+	private constant integer STAT_BONUS_2 = ENUM_STAT_HPREGEN
+	private constant integer BUFF_ID_1 = '20k0'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAXHP
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
 endglobals
 //! endtextmacro
 
@@ -2071,12 +1834,12 @@ globals
 	private constant string NAME = "달빛 글레이브"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNUpgradeMoonGlaive.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_THROW
-	private constant integer TAG2 = ENUM_ABILITY_TAG_NORMAL
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_THROW
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_NORMAL
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -2085,6 +1848,8 @@ globals
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1150.0
 	private constant integer TARGET_MAX = 3
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 530.0
@@ -2094,19 +1859,10 @@ globals
 	private constant real DAMAGE_PRIMARY = 0.75
 	private constant real DAMAGE_SECONDARY = 0.4
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 1.1
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER1 = 1.1
+	private constant integer DAMAGE_ID_1 = '20l0'
+	private constant integer DAMAGE_ID_2 = '20l1'
 endglobals
 //! endtextmacro
 
@@ -2116,12 +1872,12 @@ globals
 	private constant string NAME = "투창"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNSteelRanged.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_THROW
-	private constant integer TAG2 = ENUM_ABILITY_TAG_PIERCE
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_THROW
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_PIERCE
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -2131,6 +1887,8 @@ globals
 	private constant real VELO = 1200.0
 	private constant real CHARGE_DURATION = 0.25
 	private constant real CHARGE_SPEED = 0.5
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 525.0
@@ -2138,19 +1896,9 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 1.25
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
+	private constant real DAMAGE_AMPLIFIER1 = 1.25
+	private constant integer DAMAGE_ID_1 = '20m0'
 endglobals
 //! endtextmacro
 
@@ -2160,21 +1908,20 @@ globals
 	private constant string NAME = "보강"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAdvStruct.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 5.0
 	private constant integer MANACOST = 17
 	private constant real DURATION = 3.5
-	private constant integer BUFF_ID1 = '20n0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_DEFENSE
+	private constant integer STAT_BONUS_2 = ENUM_STAT_RESISTANCE
+	private constant integer BUFF_ID_1 = '20n0'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_DEFENSE
-	private constant integer STAT_BONUS2 = ENUM_STAT_RESISTANCE
 endglobals
 //! endtextmacro
 
@@ -2184,21 +1931,20 @@ globals
 	private constant string NAME = "광란"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNUnholyFrenzy.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_IMMEDIATE
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 5.0
 	private constant real COOLDOWN_MIN = 5.0
 	private constant integer MANACOST = 30
 	private constant real DURATION = 3.0
-	private constant integer BUFF_ID1 = '20o0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXHP
+	private constant integer BUFF_ID_1 = '20o0'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXHP
 endglobals
 //! endtextmacro
 
@@ -2208,12 +1954,12 @@ globals
 	private constant string NAME = "산성 거미줄"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_Web0.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BIO
-	private constant integer TAG2 = ENUM_ABILITY_TAG_POISON
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BIO
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_POISON
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 5.0
 	private constant integer MANACOST = 20
@@ -2224,22 +1970,14 @@ globals
 	private constant real RADIUS2 = 55.0
 	private constant real STARTAT = 28.5
 	private constant real VELO = 1100.0
-	private constant integer BUFF_ID1 = '20p0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ACCURACY
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ATTACK
+	private constant integer BUFF_ID_1 = '20p0'
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 0.75
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ACCURACY
-	private constant integer STAT_BONUS2 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.75
+	private constant integer DAMAGE_ID_1 = '20p0'
 endglobals
 //! endtextmacro
 
@@ -2249,12 +1987,12 @@ globals
 	private constant string NAME = "그림자 화살"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_Shadow_PainSpike.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_DARK
-	private constant integer TAG2 = ENUM_ABILITY_TAG_SUMMON
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_DARK
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_SUMMON
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -2262,6 +2000,8 @@ globals
 	private constant real BACKSWING = 0.25
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1050.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ACCURACY
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ATTACK
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 545.0
@@ -2269,25 +2009,15 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 1.25
-	private constant real DAMAGE_AMPLIFIER2 = 0.3
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 1.25
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER2 = 0.3
 	private constant integer DAMAGE_STAT3 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ACCURACY
-	private constant integer STAT_BONUS2 = ENUM_STAT_ATTACK
-	private constant real DATA_REAL1 = 0.25
-	private constant real DATA_REAL2 = 166.0
-	private constant real DATA_REAL3 = 0.33
+	private constant integer DAMAGE_ID_1 = '20q0'
+	private constant real DATA_REAL_1 = 0.25
+	private constant real DATA_REAL_2 = 166.0
+	private constant real DATA_REAL_3 = 0.33
 endglobals
 //! endtextmacro
 
@@ -2297,12 +2027,12 @@ globals
 	private constant string NAME = "해골 전사 소환"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNSkeletonWarrior.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SUMMON
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SUMMON
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 3.0
 	private constant integer MANACOST = 50
@@ -2313,17 +2043,16 @@ globals
 	private constant real RADIUS2 = 65.0
 	private constant real STARTAT = 32.5
 	private constant integer COUNT = 1
-	private constant integer UNIT_ID1 = 'SP04'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAXHP
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAGICPOWER
+	private constant integer UNIT_ID_1 = 'SP04'
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 0.2
-	private constant real DAMAGE_AMPLIFIER2 = 0.2
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
+	private constant real DAMAGE_AMPLIFIER1 = 0.2
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAXHP
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAXHP
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAGICPOWER
-	private constant real DATA_REAL1 = 0.66
+	private constant real DAMAGE_AMPLIFIER2 = 0.2
+	private constant real DATA_REAL_1 = 0.67
 endglobals
 //! endtextmacro
 
@@ -2333,12 +2062,12 @@ globals
 	private constant string NAME = "부패가스"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNPlagueCloud.blp"
 	private constant integer TIER = 2
-	private constant integer COST = 2
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_BIO
-	private constant integer TAG2 = ENUM_ABILITY_TAG_POISON
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_BIO
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_POISON
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -2346,22 +2075,14 @@ globals
 	private constant real RADIUS3 = 200.0
 	private constant real INTERVAL = 0.5
 	private constant integer COUNT = 8
-	private constant integer BUFF_ID1 = '20s0'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_HPREGEN
+	private constant integer STAT_BONUS_2 = ENUM_STAT_RESISTANCE
+	private constant integer BUFF_ID_1 = '20s0'
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.07
-	private constant real DAMAGE_AMPLIFIER1 = 1.25
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_HPREGEN
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_ETC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_PERIODIC
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_NONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_HPREGEN
-	private constant integer STAT_BONUS2 = ENUM_STAT_RESISTANCE
+	private constant real DAMAGE_AMPLIFIER1 = 1.25
+	private constant integer DAMAGE_ID_1 = '20s0'
 endglobals
 //! endtextmacro
 
@@ -2371,12 +2092,12 @@ globals
 	private constant string NAME = "기관총 난사"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNFlakCannons.blp"
 	private constant integer TIER = 3
-	private constant integer COST = 3
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIREARM
-	private constant integer TAG2 = ENUM_ABILITY_TAG_PIERCE
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIREARM
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_PIERCE
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 8.0
 	private constant real COOLDOWN_MIN = 1.5
 	private constant integer MANACOST = 26
@@ -2387,21 +2108,13 @@ globals
 	private constant real VELO = 1875.0
 	private constant real INTERVAL = 0.125
 	private constant integer COUNT = 10
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.08
-	private constant real DAMAGE_AMPLIFIER1 = 0.45
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
+	private constant real DAMAGE_AMPLIFIER1 = 0.45
+	private constant integer DAMAGE_ID_1 = '3000'
 endglobals
 //! endtextmacro
 
@@ -2411,12 +2124,12 @@ globals
 	private constant string NAME = "감속"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNSlow.blp"
 	private constant integer TIER = 3
-	private constant integer COST = 3
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = -1
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = -1
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 4.0
 	private constant integer MANACOST = 30
@@ -2427,24 +2140,17 @@ globals
 	private constant real RADIUS3 = 200.0
 	private constant real INTERVAL = 0.5
 	private constant integer COUNT = 10
-	private constant integer BUFF_ID1 = '3010'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MPREGEN
+	private constant integer BUFF_ID_1 = '3010'
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.08
-	private constant real DAMAGE_AMPLIFIER1 = 0.1
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_MPREGEN
-	private constant real DATA_REAL1 = 0.2
-	private constant integer DATA_INTEGER1 = 15
+	private constant real DAMAGE_AMPLIFIER1 = 0.1
+	private constant integer DAMAGE_ID_1 = '3010'
+	private constant integer DAMAGE_ID_2 = '3011'
+	private constant real DATA_REAL_1 = 0.2
+	private constant integer DATA_INTEGER_1 = 15
 endglobals
 //! endtextmacro
 
@@ -2454,17 +2160,19 @@ globals
 	private constant string NAME = "착취의 보옥"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNOrbOfDeath.blp"
 	private constant integer TIER = 3
-	private constant integer COST = 3
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_DARK
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_DARK
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real RANGE = 800.0
 	private constant real INTERVAL = 0.25
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_HPREGEN
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 500.0
@@ -2472,25 +2180,16 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.08
-	private constant real DAMAGE_AMPLIFIER1 = 0.2
-	private constant real DAMAGE_AMPLIFIER2 = 0.75
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
+	private constant real DAMAGE_AMPLIFIER1 = 0.2
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_HPREGEN
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_PERIODIC
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_INNER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
-	private constant real DATA_REAL1 = 0.4
-	private constant real DATA_REAL2 = 0.5
-	private constant integer DATA_INTEGER1 = 10
-	private constant integer DATA_INTEGER2 = 3
+	private constant real DAMAGE_AMPLIFIER2 = 0.75
+	private constant integer DAMAGE_ID_1 = '3020'
+	private constant integer DAMAGE_ID_2 = '3021'
+	private constant real DATA_REAL_1 = 0.4
+	private constant real DATA_REAL_2 = 0.5
+	private constant integer DATA_INTEGER_1 = 10
+	private constant integer DATA_INTEGER_2 = 3
 endglobals
 //! endtextmacro
 
@@ -2500,12 +2199,12 @@ globals
 	private constant string NAME = "전격 구체"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNOrbOfLightning.blp"
 	private constant integer TIER = 3
-	private constant integer COST = 3
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_LIGHTNING
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_LIGHTNING
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -2513,7 +2212,9 @@ globals
 	private constant real BACKSWING = 0.25
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1250.0
-	private constant integer BUFF_ID1 = '3030'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
+	private constant integer BUFF_ID_1 = '3030'
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 575.0
@@ -2523,20 +2224,10 @@ globals
 	private constant real DAMAGE_PRIMARY = 0.2
 	private constant real DAMAGE_SECONDARY = 1.0
 	private constant real DAMAGE_PER_LEVEL = 0.08
-	private constant real DAMAGE_AMPLIFIER1 = 1.3
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
-	private constant real DATA_REAL1 = 400.0
+	private constant real DAMAGE_AMPLIFIER1 = 1.3
+	private constant integer DAMAGE_ID_1 = '3030'
+	private constant real DATA_REAL_1 = 400.0
 endglobals
 //! endtextmacro
 
@@ -2546,18 +2237,20 @@ globals
 	private constant string NAME = "바람 칼날"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_WindBlade0.blp"
 	private constant integer TIER = 3
-	private constant integer COST = 3
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG2 = ENUM_ABILITY_TAG_WIND
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_WIND
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
 	private constant real BACKSWING = 0.25
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1600.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = true
 	private constant real WEAPON_RANGE = 755.0
@@ -2565,22 +2258,12 @@ globals
 	private constant boolean WEAPON_CAN_ATTACK_ALLY = false
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_PER_LEVEL = 0.08
-	private constant real DAMAGE_AMPLIFIER1 = 1.57
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
-	private constant real DATA_REAL1 = 600.0
-	private constant real DATA_REAL2 = 575.0
-	private constant real DATA_REAL3 = 2000.0
+	private constant real DAMAGE_AMPLIFIER1 = 1.57
+	private constant integer DAMAGE_ID_1 = '3040'
+	private constant real DATA_REAL_1 = 600.0
+	private constant real DATA_REAL_2 = 575.0
+	private constant real DATA_REAL_3 = 2000.0
 endglobals
 //! endtextmacro
 
@@ -2590,21 +2273,20 @@ globals
 	private constant string NAME = "강철 군마"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNRiderlessHorse.blp"
 	private constant integer TIER = 3
-	private constant integer COST = 3
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SERVANT
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SERVANT
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
-	private constant integer UNIT_ID1 = 'SP00'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAXHP
+	private constant integer STAT_BONUS_2 = ENUM_STAT_EVASION
+	private constant integer UNIT_ID_1 = 'SP00'
 	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAXHP
-	private constant integer STAT_BONUS2 = ENUM_STAT_EVASION
-	private constant integer DATA_INTEGER1 = 110
+	private constant integer DATA_INTEGER_1 = 110
 endglobals
 //! endtextmacro
 
@@ -2614,12 +2296,12 @@ globals
 	private constant string NAME = "갈고리 던지기"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_storm_ui_icon_stitches_hook.blp"
 	private constant integer TIER = 3
-	private constant integer COST = 3
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_NORMAL
-	private constant integer TAG2 = ENUM_ABILITY_TAG_THROW
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_NORMAL
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_THROW
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 3.3
 	private constant integer MANACOST = 31
@@ -2627,24 +2309,16 @@ globals
 	private constant real RADIUS2 = 65.0
 	private constant real STARTAT = 25.0
 	private constant real VELO = 1350.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ARMOR_PENET
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.08
-	private constant real DAMAGE_AMPLIFIER1 = 2.85
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ARMOR_PENET
-	private constant real DATA_REAL1 = 0.2
-	private constant real DATA_REAL2 = 0.5
-	private constant real DATA_REAL3 = 155.0
+	private constant real DAMAGE_AMPLIFIER1 = 2.85
+	private constant integer DAMAGE_ID_1 = '3060'
+	private constant real DATA_REAL_1 = 0.2
+	private constant real DATA_REAL_2 = 0.5
+	private constant real DATA_REAL_3 = 155.0
 endglobals
 //! endtextmacro
 
@@ -2654,12 +2328,12 @@ globals
 	private constant string NAME = "용암채찍"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_LavaSwip.blp"
 	private constant integer TIER = 3
-	private constant integer COST = 3
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_WEAPON
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIRE
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIRE
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 0
@@ -2669,6 +2343,8 @@ globals
 	private constant real STARTAT = 65.0
 	private constant real WIDTH = 150.0
 	private constant integer COUNT = 3
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAGICPOWER
 	private constant boolean IS_WEAPON = true
 	private constant boolean WEAPON_IS_RANGED = false
 	private constant real WEAPON_RANGE = 250.0
@@ -2677,21 +2353,11 @@ globals
 	private constant boolean WEAPON_CANT_ATTACK_ENEMY = false
 	private constant real DAMAGE_SECONDARY = 1.5
 	private constant real DAMAGE_PER_LEVEL = 0.08
-	private constant real DAMAGE_AMPLIFIER1 = 0.65
-	private constant real DAMAGE_AMPLIFIER2 = 0.55
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 0.65
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_BASIC
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_TARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAGICPOWER
+	private constant real DAMAGE_AMPLIFIER2 = 0.55
+	private constant integer DAMAGE_ID_1 = '3070'
 endglobals
 //! endtextmacro
 
@@ -2701,37 +2367,29 @@ globals
 	private constant string NAME = "순보 v2"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_SavageStrike.blp"
 	private constant integer TIER = 3
-	private constant integer COST = 3
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_SLASH
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_SLASH
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 6.0
 	private constant real COOLDOWN_MIN = 0.5
 	private constant integer MANACOST = 45
 	private constant real DURATION = 4.0
 	private constant real RANGE = 500.0
 	private constant real RADIUS3 = 65.0
-	private constant integer BUFF_ID1 = '3080'
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_ACCURACY
+	private constant integer BUFF_ID_1 = '3080'
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.08
-	private constant real DAMAGE_AMPLIFIER1 = 1.75
-	private constant real DAMAGE_AMPLIFIER2 = 0.75
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
+	private constant real DAMAGE_AMPLIFIER1 = 1.75
 	private constant integer DAMAGE_STAT2 = ENUM_STAT_ACCURACY
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_MELEE
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_ACCURACY
-	private constant real DATA_REAL1 = 26.0
+	private constant real DAMAGE_AMPLIFIER2 = 0.75
+	private constant integer DAMAGE_ID_1 = '3080'
+	private constant real DATA_REAL_1 = 26.0
 endglobals
 //! endtextmacro
 
@@ -2741,12 +2399,12 @@ globals
 	private constant string NAME = "미사일 컨테이너"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNClusterRockets.blp"
 	private constant integer TIER = 4
-	private constant integer COST = 4
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIREARM
-	private constant integer TAG2 = ENUM_ABILITY_TAG_EXPLOSION
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIREARM
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_EXPLOSION
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 12.0
 	private constant real COOLDOWN_MIN = 2.0
 	private constant integer MANACOST = 50
@@ -2760,22 +2418,15 @@ globals
 	private constant real VELO = 400.0
 	private constant real INTERVAL = 0.125
 	private constant integer COUNT = 20
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_SPELL_BOOST
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_SECONDARY = 0.3
 	private constant real DAMAGE_PER_LEVEL = 0.09
-	private constant real DAMAGE_AMPLIFIER1 = 1.25
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_NONAOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_SPELL_BOOST
+	private constant real DAMAGE_AMPLIFIER1 = 1.25
+	private constant integer DAMAGE_ID_1 = '4000'
+	private constant integer DAMAGE_ID_2 = '4001'
 endglobals
 //! endtextmacro
 
@@ -2785,12 +2436,12 @@ globals
 	private constant string NAME = "불사조"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_storm_ui_icon_kaelthas_phoenix.blp"
 	private constant integer TIER = 4
-	private constant integer COST = 4
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_DRAG_TO_USE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIRE
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIRE
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 9.0
 	private constant real COOLDOWN_MIN = 3.0
 	private constant integer MANACOST = 55
@@ -2800,21 +2451,13 @@ globals
 	private constant real RANGE_SECONDARY = 1500.0
 	private constant real RADIUS3 = 200.0
 	private constant real VELO = 1500.0
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXMP
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.09
-	private constant real DAMAGE_AMPLIFIER1 = 3.75
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXMP
+	private constant real DAMAGE_AMPLIFIER1 = 3.75
+	private constant integer DAMAGE_ID_1 = '4010'
 endglobals
 //! endtextmacro
 
@@ -2824,12 +2467,12 @@ globals
 	private constant string NAME = "화룡의 숨결"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_storm_ui_icon_deathwing_molten_flame.blp"
 	private constant integer TIER = 5
-	private constant integer COST = 5
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIRE
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIRE
+	private constant integer TAG_2 = -1
+	private constant integer TAG_3 = -1
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 10.0
 	private constant real COOLDOWN_MIN = 5.0
 	private constant integer MANACOST = 85
@@ -2838,22 +2481,15 @@ globals
 	private constant real RADIUS3 = 250.0
 	private constant real INTERVAL = 0.2
 	private constant integer COUNT = 15
+	private constant integer STAT_BONUS_1 = ENUM_STAT_MAGICPOWER
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAGIC_PENET
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.1
-	private constant real DAMAGE_AMPLIFIER1 = 0.67
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_MAGICPOWER
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_MAGICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAGIC_PENET
-	private constant real DATA_REAL1 = 0.5
+	private constant real DAMAGE_AMPLIFIER1 = 0.67
+	private constant integer DAMAGE_ID_1 = '5000'
+	private constant integer DAMAGE_ID_2 = '5001'
+	private constant real DATA_REAL_1 = 0.5
 endglobals
 //! endtextmacro
 
@@ -2863,12 +2499,12 @@ globals
 	private constant string NAME = "종막: 이스보셋"
 	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAbility_Isubosete.blp"
 	private constant integer TIER = 5
-	private constant integer COST = 5
+	private constant integer COST = 1
 	private constant integer CAST_TYPE = ENUM_CAST_TYPE_TARGET_LOCATION
-	private constant integer TAG1 = ENUM_ABILITY_TAG_FIREARM
-	private constant integer TAG2 = ENUM_ABILITY_TAG_PIERCE
-	private constant integer TAG3 = ENUM_ABILITY_TAG_DARK
-	private constant integer TAG4 = -1
+	private constant integer TAG_1 = ENUM_ABILITY_TAG_FIREARM
+	private constant integer TAG_2 = ENUM_ABILITY_TAG_PIERCE
+	private constant integer TAG_3 = ENUM_ABILITY_TAG_DARK
+	private constant integer TAG_4 = -1
 	private constant real COOLDOWN_MAX = 0.0
 	private constant real COOLDOWN_MIN = 0.0
 	private constant integer MANACOST = 125
@@ -2881,219 +2517,13 @@ globals
 	private constant real INTERVAL = 0.125
 	private constant real WIDTH = 30.0
 	private constant integer COUNT = 4
+	private constant integer STAT_BONUS_1 = ENUM_STAT_ATTACK
+	private constant integer STAT_BONUS_2 = ENUM_STAT_MAXMP
 	private constant boolean IS_WEAPON = false
 	private constant real DAMAGE_PER_LEVEL = 0.1
-	private constant real DAMAGE_AMPLIFIER1 = 0.55
 	private constant integer DAMAGE_STAT1 = ENUM_STAT_ATTACK
-	private constant boolean USE_DAMAGE_FLAG = true
-	private constant integer DAMAGE_TYPE = ENUM_DAMAGE_PHYSICAL
-	private constant integer ATTACK_TYPE = ENUM_DAMAGE_SPELL
-	private constant integer INTERVAL_TYPE = ENUM_DAMAGE_SINGLE
-	private constant integer VECTOR_TYPE = ENUM_DAMAGE_OUTTER
-	private constant integer TARGET_TYPE = ENUM_DAMAGE_NONTARGET
-	private constant integer AOE_TYPE = ENUM_DAMAGE_AOE
-	private constant integer ONHIT_TYPE = ENUM_DAMAGE_ONHIT
-	private constant integer RANGE_TYPE = ENUM_DAMAGE_RANGED
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXMP
-	private constant integer DATA_INTEGER1 = 20
-endglobals
-//! endtextmacro
-
-//! textmacro abilityParamC000
-globals
-	private constant integer ID = 'C000'
-	private constant string NAME = "새내기"
-	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNMurgalSlave.blp"
-	private constant integer TIER = 0
-	private constant integer COST = 0
-	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_CHINGHO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
-	private constant real COOLDOWN_MAX = 0.0
-	private constant real COOLDOWN_MIN = 0.0
-	private constant integer MANACOST = 0
-	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_LUCK
-	private constant integer STAT_BONUS2 = ENUM_STAT_HPREGEN
-endglobals
-//! endtextmacro
-
-//! textmacro abilityParamC001
-globals
-	private constant integer ID = 'C001'
-	private constant string NAME = "동인천 역가드"
-	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNSacrifice.blp"
-	private constant integer TIER = 0
-	private constant integer COST = 0
-	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_CHINGHO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
-	private constant real COOLDOWN_MAX = 0.0
-	private constant real COOLDOWN_MIN = 0.0
-	private constant integer MANACOST = 0
-	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ACCURACY
-	private constant integer STAT_BONUS2 = ENUM_STAT_EVASION
-endglobals
-//! endtextmacro
-
-//! textmacro abilityParamC002
-globals
-	private constant integer ID = 'C002'
-	private constant string NAME = "가짜광기"
-	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNBerserkForTrolls.blp"
-	private constant integer TIER = 0
-	private constant integer COST = 0
-	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_CHINGHO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
-	private constant real COOLDOWN_MAX = 0.0
-	private constant real COOLDOWN_MIN = 0.0
-	private constant integer MANACOST = 0
-	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_ATTACK
-	private constant integer STAT_BONUS2 = ENUM_STAT_EVASION
-endglobals
-//! endtextmacro
-
-//! textmacro abilityParamC003
-globals
-	private constant integer ID = 'C003'
-	private constant string NAME = "꿈나무"
-	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNAcorn.blp"
-	private constant integer TIER = 0
-	private constant integer COST = 0
-	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_CHINGHO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
-	private constant real COOLDOWN_MAX = 0.0
-	private constant real COOLDOWN_MIN = 0.0
-	private constant integer MANACOST = 0
-	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAXHP
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXMP
-endglobals
-//! endtextmacro
-
-//! textmacro abilityParamC004
-globals
-	private constant integer ID = 'C004'
-	private constant string NAME = "아이돌"
-	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNSorceress.blp"
-	private constant integer TIER = 0
-	private constant integer COST = 0
-	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_CHINGHO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
-	private constant real COOLDOWN_MAX = 0.0
-	private constant real COOLDOWN_MIN = 0.0
-	private constant integer MANACOST = 0
-	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_SPELL_BOOST
-	private constant integer STAT_BONUS2 = ENUM_STAT_MPREGEN
-endglobals
-//! endtextmacro
-
-//! textmacro abilityParamC005
-globals
-	private constant integer ID = 'C005'
-	private constant string NAME = "정의의 사도"
-	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNRacoon.blp"
-	private constant integer TIER = 0
-	private constant integer COST = 0
-	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_CHINGHO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
-	private constant real COOLDOWN_MAX = 0.0
-	private constant real COOLDOWN_MIN = 0.0
-	private constant integer MANACOST = 0
-	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_DEFENSE
-	private constant integer STAT_BONUS2 = ENUM_STAT_RESISTANCE
-endglobals
-//! endtextmacro
-
-//! textmacro abilityParamC006
-globals
-	private constant integer ID = 'C006'
-	private constant string NAME = "치유계"
-	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNFountainOfLife.blp"
-	private constant integer TIER = 0
-	private constant integer COST = 0
-	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_CHINGHO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
-	private constant real COOLDOWN_MAX = 0.0
-	private constant real COOLDOWN_MIN = 0.0
-	private constant integer MANACOST = 0
-	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_HPREGEN
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAGICPOWER
-endglobals
-//! endtextmacro
-
-//! textmacro abilityParamC007
-globals
-	private constant integer ID = 'C007'
-	private constant string NAME = "패셔니스타"
-	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNRobeOfTheMagi.blp"
-	private constant integer TIER = 0
-	private constant integer COST = 0
-	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_CHINGHO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
-	private constant real COOLDOWN_MAX = 0.0
-	private constant real COOLDOWN_MIN = 0.0
-	private constant integer MANACOST = 0
-	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_EVASION
-	private constant integer STAT_BONUS2 = ENUM_STAT_MAXHP
-endglobals
-//! endtextmacro
-
-//! textmacro abilityParamC008
-globals
-	private constant integer ID = 'C008'
-	private constant string NAME = "밤의 일족"
-	private constant string ICON_PATH = "ReplaceableTextures\\CommandButtons\\BTNElunesBlessing.blp"
-	private constant integer TIER = 0
-	private constant integer COST = 0
-	private constant integer CAST_TYPE = ENUM_CAST_TYPE_PASSIVE
-	private constant integer TAG1 = ENUM_ABILITY_TAG_CHINGHO
-	private constant integer TAG2 = -1
-	private constant integer TAG3 = -1
-	private constant integer TAG4 = -1
-	private constant real COOLDOWN_MAX = 0.0
-	private constant real COOLDOWN_MIN = 0.0
-	private constant integer MANACOST = 0
-	private constant boolean IS_WEAPON = false
-	private constant boolean USE_DAMAGE_FLAG = false
-	private constant integer STAT_BONUS1 = ENUM_STAT_MAGICPOWER
-	private constant integer STAT_BONUS2 = ENUM_STAT_RESISTANCE
+	private constant real DAMAGE_AMPLIFIER1 = 0.55
+	private constant integer DAMAGE_ID_1 = '5010'
+	private constant integer DATA_INTEGER_1 = 20
 endglobals
 //! endtextmacro
